@@ -6,12 +6,12 @@
   <title>ZUKHRUF — Trust-First Authentic Skincare & Showroom POS ERP</title>
   <meta name="description" content="ZUKHRUF — বাংলাদেশি অথেনটিক স্কিনকেয়ার অনলাইন স্টোর ও টিকাটুলি শোরুম। ব্যাচ কোড ও মেয়াদ যাচাই করে কিনুন। সারা দেশে ক্যাশ অন ডেলিভারি।" />
 
-  <!-- Official ZUKHRUF Favicon (Browser Tab Icon) & Social Share Preview -->
-  <link id="zukFavicon" rel="icon" type="image/png" href="https://github.com/zukhrufbd.png" />
-  <link id="zukAppleIcon" rel="apple-touch-icon" href="https://github.com/zukhrufbd.png" />
+  <!-- Official ZUKHRUF Clean Round Emblem Favicon (No text inside circle) -->
+  <link id="zukFavicon" rel="icon" type="image/svg+xml" href="" />
+  <link id="zukAppleIcon" rel="apple-touch-icon" href="" />
   <meta property="og:title" content="ZUKHRUF — 100% Authentic Batch-Verified Skincare" />
   <meta property="og:description" content="প্রতিটি প্রোডাক্টের ছবি, দাম, মূল উপাদান, ব্যবহারবিধি ও রিভিউ দেখে নিজেই অর্ডার করুন। ২৪/৭ AI অ্যাসিস্ট্যান্ট ও সারা দেশে ক্যাশ অন ডেলিভারি।" />
-  <meta property="og:image" content="https://github.com/zukhrufbd.png" />
+  <meta property="og:image" content="https://www.zukhruf.shop/logo.png" />
   <meta property="og:url" content="https://www.zukhruf.shop" />
   <!-- Google Fonts: Hind Siliguri (Bangla) + Plus Jakarta Sans (English) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -55,8 +55,9 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     /* Smooth Brand Identity Text Carousel in Sticky Header */
+    /* Smooth Subtitle Tagline Carousel underneath Big ZUKHRUF Title */
     .brand-carousel-viewport {
-      height: 44px;
+      height: 18px;
       overflow: hidden;
       position: relative;
     }
@@ -67,10 +68,9 @@
       will-change: transform;
     }
     .brand-carousel-slide {
-      height: 44px;
+      height: 18px;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
+      align-items: center;
       flex-shrink: 0;
     }
     @media print {
@@ -108,33 +108,30 @@
 
     <!-- Main Sticky Header -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-warmBorder shadow-xs">
-      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-        <!-- Brand Logo (Red Box #2) & Animated Brand Text Carousel -->
-        <div class="flex items-center gap-2.5 text-left group" onmouseenter="pauseBrandCarousel()" onmouseleave="resumeBrandCarousel()">
-          <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="ZUKHRUF হোম" class="zuk-logo-slot w-12 h-12 shrink-0 inline-flex items-center justify-center rounded-full bg-white ring-1 ring-warmBorder shadow-xs overflow-hidden p-0.5 cursor-pointer"></button>
-          <div class="w-[180px] sm:w-[240px]">
-            <div onclick="nextBrandCarouselSlide()" title="পরবর্তী স্লাইড দেখতে ক্লিক করুন" class="brand-carousel-viewport cursor-pointer select-none">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <!-- Big Clean Round Emblem Logo + Large ZUKHRUF & Moving Tagline Carousel -->
+        <div class="flex items-center gap-3 text-left group" onmouseenter="pauseBrandCarousel()" onmouseleave="resumeBrandCarousel()">
+          <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="ZUKHRUF হোম" class="zuk-logo-slot w-12 h-12 sm:w-14 sm:h-14 shrink-0 inline-flex items-center justify-center rounded-full bg-white shadow-sm overflow-hidden p-0 cursor-pointer transition-transform group-hover:scale-105"></button>
+          <div class="w-[185px] sm:w-[250px]">
+            <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="block font-en font-extrabold text-xl sm:text-2xl tracking-wider text-forest leading-none hover:text-forestDark transition">ZUKHRUF</button>
+            <div onclick="nextBrandCarouselSlide()" title="পরবর্তী স্লাইড দেখতে ক্লিক করুন" class="brand-carousel-viewport cursor-pointer select-none mt-1">
               <div id="brandTextCarouselTrack" class="brand-carousel-track">
                 <div class="brand-carousel-slide">
-                  <div class="font-en font-extrabold text-lg sm:text-xl tracking-wider text-forest leading-none">ZUKHRUF</div>
-                  <div class="text-[9px] sm:text-[10px] font-en font-semibold tracking-widest text-burnt uppercase mt-0.5 truncate">Trust-First Authentic Skin Care</div>
+                  <span class="text-[9.5px] sm:text-[10.5px] font-en font-bold tracking-wider text-burnt uppercase truncate">Trust-First Authentic Skin Care</span>
                 </div>
                 <div class="brand-carousel-slide">
-                  <div class="font-en font-extrabold text-lg sm:text-xl tracking-wider text-forest leading-none">ZUKHRUF <span class="text-burnt text-xs">AUTHENTIC</span></div>
-                  <div class="text-[10px] sm:text-[11px] font-bold text-burnt mt-0.5 truncate">১০০% ব্যাচ ও মেয়াদ যাচাইকৃত স্কিনকেয়ার</div>
+                  <span class="text-[10px] sm:text-[11px] font-bold text-burnt truncate">১০০% ব্যাচ ও মেয়াদ যাচাইকৃত স্কিনকেয়ার</span>
                 </div>
                 <div class="brand-carousel-slide">
-                  <div class="font-en font-extrabold text-lg sm:text-xl tracking-wider text-forest leading-none">ZUKHRUF <span class="text-burnt text-xs">SHOWROOM</span></div>
-                  <div class="text-[10px] sm:text-[11px] font-bold text-burnt mt-0.5 truncate">টিকাটুলি, ঢাকা • 01344625350</div>
+                  <span class="text-[10px] sm:text-[11px] font-bold text-burnt truncate">টিকাটুলি শোরুম, ঢাকা • 01344625350</span>
                 </div>
                 <div class="brand-carousel-slide">
-                  <div class="font-en font-extrabold text-lg sm:text-xl tracking-wider text-forest leading-none">ZUKHRUF <span class="text-burnt text-xs">EXPRESS</span></div>
-                  <div class="text-[10px] sm:text-[11px] font-bold text-burnt mt-0.5 truncate">ঢাকা ৳৬০ • সারা দেশে ৳১২০ ক্যাশ অন ডেলিভারি</div>
+                  <span class="text-[10px] sm:text-[11px] font-bold text-burnt truncate">ঢাকা ৳৬০ • সারা দেশে ৳১২০ ক্যাশ অন ডেলিভারি</span>
                 </div>
               </div>
             </div>
             <!-- Minimal Carousel Indicator Dots -->
-            <div id="brandCarouselDots" class="flex items-center gap-1 mt-0.5">
+            <div id="brandCarouselDots" class="flex items-center gap-1 mt-1">
               <button type="button" onclick="goToBrandCarouselSlide(0)" aria-label="Slide 1" class="h-1 w-4 rounded-full bg-burnt transition-all"></button>
               <button type="button" onclick="goToBrandCarouselSlide(1)" aria-label="Slide 2" class="h-1 w-1.5 rounded-full bg-forest/25 hover:bg-forest/50 transition-all"></button>
               <button type="button" onclick="goToBrandCarouselSlide(2)" aria-label="Slide 3" class="h-1 w-1.5 rounded-full bg-forest/25 hover:bg-forest/50 transition-all"></button>
@@ -243,11 +240,11 @@
     <footer class="bg-forest text-cream pt-10 pb-6 px-3 sm:px-6">
       <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 pb-8 border-b border-white/15 text-xs">
         <div class="space-y-3">
-          <div class="flex items-center gap-2.5">
-            <span class="zuk-logo-slot w-10 h-10 inline-flex bg-white rounded-full p-0.5"></span>
+          <div class="flex items-center gap-3">
+            <span class="zuk-logo-slot w-12 h-12 inline-flex bg-white rounded-full p-0 overflow-hidden shadow"></span>
             <div>
-              <div class="font-en font-extrabold text-lg text-white leading-none">ZUKHRUF</div>
-              <div class="text-[10px] font-en text-amber-200 tracking-wider uppercase mt-0.5">Trust-First Authentic Skin Care</div>
+              <div class="font-en font-extrabold text-xl text-white leading-none tracking-wider">ZUKHRUF</div>
+              <div class="text-[9.5px] font-en font-semibold text-amber-200 tracking-wider uppercase mt-1">Trust-First Authentic Skin Care</div>
             </div>
           </div>
           <p class="text-cream/80 leading-relaxed">প্রতিটি প্রোডাক্টের অফিশিয়াল ব্যাচ ও মেয়াদ নিশ্চিত করে বাংলাদেশের ক্রেতাদের হাতে পৌঁছে দেওয়াই আমাদের অঙ্গীকার।</p>
@@ -310,10 +307,13 @@
   <div id="landingView" class="hidden min-h-screen bg-offwhite pb-12">
     <div class="bg-forest text-white py-3 px-4 sticky top-0 z-40 shadow">
       <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span class="zuk-logo-slot w-8 h-8 inline-flex bg-white rounded-full p-0.5"></span>
-          <span class="font-en font-extrabold tracking-wide">ZUKHRUF</span>
-          <span class="text-[11px] bg-burnt px-2 py-0.5 rounded-full font-bold">১-ক্লিক অর্ডার</span>
+        <div class="flex items-center gap-2.5">
+          <span class="zuk-logo-slot w-10 h-10 inline-flex bg-white rounded-full p-0 overflow-hidden"></span>
+          <div class="leading-tight">
+            <div class="font-en font-extrabold text-base tracking-wider leading-none">ZUKHRUF</div>
+            <div class="text-[9px] font-en text-amber-200 uppercase tracking-wider">Trust-First Authentic Skin Care</div>
+          </div>
+          <span class="text-[10px] bg-burnt px-2 py-0.5 rounded-full font-bold">১-ক্লিক অর্ডার</span>
         </div>
         <button onclick="closeLandingView()" class="rounded-full bg-white/15 hover:bg-white/25 px-3 py-1.5 text-xs font-bold">← সব প্রোডাক্ট দেখুন</button>
       </div>
@@ -329,7 +329,7 @@
     <div class="bg-forest text-white sticky top-0 z-40 shadow-md">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
-          <span class="zuk-logo-slot w-10 h-10 inline-flex bg-white rounded-full p-0.5"></span>
+          <span class="zuk-logo-slot w-11 h-11 inline-flex bg-white rounded-full p-0 overflow-hidden shadow"></span>
           <div>
             <div class="flex items-center gap-2">
               <span class="font-en font-extrabold text-base tracking-wide">ZUKHRUF ERP v3.0</span>
@@ -370,7 +370,7 @@
     <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-warmBorder overflow-hidden flex flex-col max-h-[88vh]">
       <div class="bg-gradient-to-r from-forest to-forestDark text-white p-4 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-          <span class="zuk-logo-slot w-9 h-9 inline-flex rounded-full bg-white p-0.5 overflow-hidden shrink-0"></span>
+          <span class="zuk-logo-slot w-10 h-10 inline-flex rounded-full bg-white p-0 overflow-hidden shrink-0 shadow"></span>
           <div>
             <div class="flex items-center gap-1.5">
               <h3 class="font-bold text-sm">ZUKHRUF AI অ্যাসিস্ট্যান্ট</h3>
@@ -472,7 +472,7 @@
   <!-- Admin Login Modal (Quick Demo PIN + Live Supabase Email/Password) -->
   <div id="pinModal" class="fixed inset-0 z-[160] hidden bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-warmBorder text-center space-y-4">
-      <span class="zuk-logo-slot inline-flex w-14 h-14 mx-auto"></span>
+      <span class="zuk-logo-slot inline-flex w-16 h-16 mx-auto rounded-full bg-white p-0 overflow-hidden shadow-sm"></span>
       <div>
         <h3 class="font-bold text-forest text-lg">শোরুম POS ও ERP লগইন</h3>
         <p class="text-xs text-slate-500 mt-0.5">লাইভ নিরাপত্তার জন্য Supabase অ্যাকাউন্ট অথবা প্রিভিউ ডেমো পিন ব্যবহার করুন</p>
@@ -633,32 +633,34 @@
     'use strict';
 
     // -----------------------------------------------------------------------
-    // 1. GLOBAL APPLICATION STATE (ZUKHRUF STORE + POS + A-TO-Z ERP)
+    // 1. CENTRAL APPLICATION STATE (STOREFRONT + POS + ERP + CRM + PIXEL)
     // -----------------------------------------------------------------------
     const STATE = {
-      adminPin: '1234',
       customLogoSrc: '',
+      hostedLogoUrl: '',
+      adminPin: '1234',
       adminUnlocked: false,
       adminLoginMode: 'pin',
       authUser: null,
       activeErpTab: 'pos',
+      activeBranchId: 'BR-01',
       activeCategory: 'সব প্রোডাক্ট',
       activeHeroIndex: 0,
       heroTimer: null,
       brandCarouselIndex: 0,
-      brandCarouselTimer: null,
       brandCarouselPaused: false,
-      activeBranchId: 'BR-01',
-      activeAiCallOrderId: null,
+      brandCarouselTimer: null,
       activeLandingProductId: null,
       chatContextProductId: null,
+      activeAiCallOrderId: null,
       scannerMode: 'pos',
       html5QrInstance: null,
       supabaseClient: null,
       cart: [],
-      wishlist: [],
       posCart: [],
+      wishlist: [],
       recentOrderTimestamps: {},
+      blacklist: ['01700000000'],
       config: {
         deliveryDhaka: 60,
         deliveryOutside: 120,
@@ -668,12 +670,11 @@
         bankAccName: 'Zukhruf',
         bankAccNo: '2050 311 01 00242000',
         bankBranch: 'Motijheel, Routing Number: 125274245',
-        metaPixelId: '1539782367330817', // Official Zukhrufbd pixel ID
-        capiAccessToken: '', // Stored securely in ERP / localStorage / Supabase (never hardcoded in public GitHub)
+        metaPixelId: '1539782367330817',
+        capiAccessToken: '',
         capiTestEventCode: '',
         capiEndpointUrl: '',
-        geminiApiKey: '', // Optional Google Gemini API key for live AI chat on custom domain
-        fbCommentWebhookUrl: '', // Optional Meta Page Comment Auto-Reply Webhook
+        geminiApiKey: '',
         ga4Id: 'G-ZUKHRUF2026',
         supabaseUrl: 'https://exxlpulmdjitjeedrutp.supabase.co',
         supabaseKey: 'sb_publishable_ZLn2bLe_8vOwxKZioDRThA_Rf5x1k9O',
@@ -700,253 +701,219 @@
           status: 'Active'
         }
       ],
+      wallets: { cash: 4200, bkash: 1710, bank: 0, codPending: 1630 },
       banners: [
         {
-          id: 'bn1',
-          tag: 'ব্যাচ-ভেরিফায়েড অথেনটিক স্কিনকেয়ার • ZUKHRUF',
-          title: 'ত্বকের যত্নে আপসহীন বিশ্বাস — ১০০% আসল স্কিনকেয়ার।',
-          subtitle: 'নকল পণ্যের ঝুঁকি এড়িয়ে সরাসরি সোর্সিং ও ব্যাচ কোড যাচাইকৃত সিরাম, ক্লিনজার, ময়েশ্চারাইজার ও সানস্ক্রিন।',
-          cta: 'কালেকশন দেখুন',
-          bg: 'from-[#143B2B] via-[#1B4D38] to-[#0D2A1E]',
-          image: ''
-        },
-        {
-          id: 'bn2',
+          id: 'bn_1',
           tag: 'ডিসেম্বর স্পেশাল কালেকশন • শোরুম ও অনলাইন',
           title: 'শীতের শুষ্কতায় গভীর আর্দ্রতা ও ন্যাচারাল গ্লো।',
           subtitle: 'COSRX, AXIS-Y, Beauty of Joseon এবং Dr. Althea-এর বাছাইকৃত অরিজিনাল পণ্য এখন স্টকে।',
           cta: 'অফার দেখুন',
-          bg: 'from-[#143B2B] via-[#2B3D2C] to-[#7C3610]',
+          bg: 'from-[#143B2B] via-[#1B4A35] to-[#5E3515]',
           image: ''
         },
         {
-          id: 'bn3',
-          tag: 'টিকাটুলি ফিজিক্যাল শোরুম • ঢাকা',
-          title: 'সরাসরি শোরুমে এসে ব্যাচ দেখে কেনার সুবিধা।',
-          subtitle: 'ঢাকার ভেতরে ৳৬০ ও সারা দেশে ৳১২০ ক্যাশ অন ডেলিভারি। পার্সেল হাতে পেয়ে যাচাই করে পেমেন্ট করুন।',
-          cta: 'ব্যাচ যাচাই করুন',
-          bg: 'from-[#0D2A1E] via-[#143B2B] to-[#235942]',
-          image: ''
-        },
-        {
-          id: 'bn4',
+          id: 'bn_2',
           tag: 'K-BEAUTY AUTHENTIC CURATION',
           title: 'কোরিয়ান ও গ্লোবাল ডার্মাটোলজিস্ট ব্র্যান্ড।',
           subtitle: 'সংবেদনশীল ও তৈলাক্ত ত্বকের জন্য হালকা, নিরাপদ ও উপাদান-যাচাইকৃত স্কিনকেয়ার রুটিন।',
           cta: 'সিরাম দেখুন',
-          bg: 'from-[#1D4032] via-[#143B2B] to-[#3A281A]',
+          bg: 'from-[#143B2B] via-[#16412F] to-[#3B2616]',
           image: ''
         },
         {
-          id: 'bn5',
-          tag: 'SUN PROTECTION ESSENTIALS',
-          title: 'প্রতিদিনের রোদ থেকে ত্বকের নিরাপদ সুরক্ষা।',
-          subtitle: 'হোয়াইট কাস্ট ছাড়া লাইটওয়েট SPF50+ সানস্ক্রিন কালেকশন—সব ধরনের ত্বকের জন্য উপযোগী।',
+          id: 'bn_3',
+          tag: '১০০% ব্যাচ ও মেয়াদ যাচাইকৃত',
+          title: 'ত্বকের যত্নে আপসহীন বিশ্বাস — নকল পণ্যের ঝুঁকিমুক্ত।',
+          subtitle: 'প্রতিটি পণ্যের বক্সের ব্যাচ কোড ওয়েবসাইটে যাচাই করে তবেই ক্যাশ অন ডেলিভারিতে পেমেন্ট করুন।',
+          cta: 'কালেকশন দেখুন',
+          bg: 'from-[#0D2A1E] via-[#143B2B] to-[#1E563F]',
+          image: ''
+        },
+        {
+          id: 'bn_4',
+          tag: 'DAILY SUN PROTECTION',
+          title: 'হোয়াইট-কাস্টহীন হালকা কোরিয়ান সানস্ক্রিন।',
+          subtitle: 'রোদ ও ট্যান থেকে দৈনন্দিন সুরক্ষায় SPF50+ PA++++ ভেরিফায়েড সানস্ক্রিন কালেকশন।',
           cta: 'সানস্ক্রিন দেখুন',
-          bg: 'from-[#143B2B] via-[#22543D] to-[#943E10]',
+          bg: 'from-[#143B2B] via-[#214B35] to-[#8C3E12]',
           image: ''
         },
         {
-          id: 'bn6',
-          tag: 'TRUST-FIRST GUARANTEE',
-          title: 'প্রতিটি পণ্যে স্পষ্ট উপাদান ও সঠিক ব্যবহারবিধি।',
-          subtitle: 'কোনো অতিরঞ্জিত দাবি নয়—সঠিক তথ্য জেনে, প্যাচ টেস্ট করে নিশ্চিন্তে আপনার স্কিনকেয়ার বেছে নিন।',
-          cta: 'এখনই শপিং করুন',
-          bg: 'from-[#0F2F22] via-[#143B2B] to-[#1E4A37]',
+          id: 'bn_5',
+          tag: 'ফিজিক্যাল শোরুম • টিকাটুলি, ঢাকা',
+          title: 'সরাসরি শোরুমে এসে দেখে ও যাচাই করে কিনুন।',
+          subtitle: 'আমাদের টিকাটুলি শোরুম ও অনলাইন স্টোর—উভয় জায়গায় একই অফিশিয়াল প্রাইস ও ব্যাচ গ্যারান্টি।',
+          cta: 'প্রোডাক্ট দেখুন',
+          bg: 'from-[#0F3123] via-[#1A4B37] to-[#4A2D14]',
+          image: ''
+        },
+        {
+          id: 'bn_6',
+          tag: 'সারা বাংলাদেশে দ্রুত হোম ডেলিভারি',
+          title: 'ঢাকার ভেতরে ৳৬০ ও সারা দেশে ৳১২০ ক্যাশ অন ডেলিভারি।',
+          subtitle: 'অর্ডার কনফার্ম হলেই দ্রুত Pathao ও Steadfast কুরিয়ারে নিরাপদ প্যাকেজিংয়ে ডেলিভারি।',
+          cta: 'অর্ডার করুন',
+          bg: 'from-[#143B2B] via-[#1D4E39] to-[#6B3310]',
           image: ''
         }
       ],
       products: [
         {
           id: 'p1',
-          sku: 'ZUK-COS-92',
-          barcode: '8809598450011',
+          sku: 'ZUK-COS-092',
+          barcode: '8809416470009',
           brand: 'COSRX',
           category: 'Moisturizer',
-          name: 'COSRX Advanced Snail 92 All in One Cream (100g)',
+          name: 'COSRX Advanced Snail 92 All in One Cream (100ml)',
           batch: 'COS-2026-92B',
-          expiry: '2028-04-30',
-          costPrice: 1220,
+          expiry: '2028-05-15',
+          costPrice: 1180,
           regularPrice: 1850,
           price: 1650,
-          stock: 20,
+          stock: 18,
           image: '',
-          ingredients: 'Snail Secretion Filtrate (92%), Betaine, Caprylic/Capric Triglyceride, Sodium Hyaluronate, Allantoin, Panthenol, Adenosine, Arginine',
-          usage: 'ক্লিনজিং ও টোনার ব্যবহারের পর পরিমাণমতো ক্রিম চোখ ও ঠোঁটের চারপাশ বাদ দিয়ে পুরো মুখে ও গলায় লাগান এবং হালকা ট্যাপ করুন। দিনের বেলায় সানস্ক্রিন ব্যবহার করুন।'
+          ingredients: 'Snail Secretion Filtrate 92%, Betaine, Sodium Hyaluronate, Panthenol, Allantoin',
+          usage: 'ক্লিনজার ও সিরাম ব্যবহারের পর পরিমিত ক্রিম নিয়ে পুরো মুখে হালকাভাবে ম্যাসাজ করে লাগান। সকাল ও রাতে ব্যবহারযোগ্য।'
         },
         {
           id: 'p2',
-          sku: 'ZUK-AXY-50',
-          barcode: '8809634610055',
+          sku: 'ZUK-AXY-050',
+          barcode: '8809634610063',
           brand: 'AXIS-Y',
           category: 'Serum',
           name: 'AXIS-Y Dark Spot Correcting Glow Serum (50ml)',
           batch: 'AXY-2026-50G',
-          expiry: '2028-02-28',
-          costPrice: 1050,
+          expiry: '2028-04-20',
+          costPrice: 1020,
           regularPrice: 1650,
           price: 1450,
-          stock: 16,
+          stock: 22,
           image: '',
-          ingredients: 'Niacinamide (5%), Squalane, Hippophae Rhamnoides (Sea Buckthorn) Fruit Extract, Rice Bran Extract, Papaya Extract, Calendula Extract, Sodium Hyaluronate',
-          usage: 'মুখ পরিষ্কার ও টোনারের পর পরিমাণমতো সিরাম নিয়ে কালচে দাগ বা পুরো মুখে আলতোভাবে লাগান। দিনের বেলায় ময়েশ্চারাইজার ও সানস্ক্রিন ব্যবহার করুন।'
+          ingredients: 'Niacinamide 5%, Squalane, Sea Buckthorn, Rice Bran, Papaya Extract, Calendula',
+          usage: 'ত্বক পরিষ্কার করে ২-৩ ফোঁটা সিরাম নিয়ে কালচে দাগ বা পুরো মুখে আলতোভাবে লাগান। দিনে অবশ্যই সানস্ক্রিন ব্যবহার করুন।'
         },
         {
           id: 'p3',
-          sku: 'ZUK-BOJ-50',
+          sku: 'ZUK-BOJ-041',
           barcode: '8809738312636',
           brand: 'Beauty of Joseon',
           category: 'Sunscreen',
           name: 'Beauty of Joseon Relief Sun: Rice + Probiotics SPF50+ PA++++ (50ml)',
           batch: 'BOJ-2026-41K',
-          expiry: '2028-06-15',
-          costPrice: 980,
-          regularPrice: 1500,
+          expiry: '2028-07-10',
+          costPrice: 950,
+          regularPrice: 1550,
           price: 1350,
-          stock: 18,
+          stock: 25,
           image: '',
-          ingredients: 'Oryza Sativa (Rice) Extract (30%), Grain Fermented Extracts, Niacinamide, Adenosine, Green Tea Leaf Extract, Vitamin E',
-          usage: 'স্কিনকেয়ারের শেষ ধাপে রোদে যাওয়ার ১৫-২০ মিনিট আগে ২ আঙুল পরিমাণ সানস্ক্রিন মুখ ও গলায় সমানভাবে লাগান। প্রতি ২-৩ ঘণ্টা পর পুনরায় ব্যবহার করুন।'
+          ingredients: 'Rice Extract 30%, Grain Probiotics Complex, Niacinamide, Adenosine, Vitamin E',
+          usage: 'রোদে বের হওয়ার ১৫-২০ মিনিট আগে দুই আঙুল পরিমাণ সানস্ক্রিন মুখ ও গলায় লাগান। ২-৩ ঘণ্টা পরপর রি-অ্যাপ্লাই করুন।'
         },
         {
           id: 'p4',
-          sku: 'ZUK-CRV-236',
+          sku: 'ZUK-CRV-019',
           barcode: '3337875597357',
           brand: 'CeraVe',
           category: 'Cleanser',
           name: 'CeraVe Foaming Facial Cleanser for Normal to Oily Skin (236ml)',
           batch: 'CRV-2026-19U',
-          expiry: '2027-11-30',
-          costPrice: 1380,
-          regularPrice: 1900,
+          expiry: '2028-03-30',
+          costPrice: 1280,
+          regularPrice: 1950,
           price: 1750,
-          stock: 11,
+          stock: 14,
           image: '',
-          ingredients: 'Ceramides (NP, AP, EOP), Niacinamide, Hyaluronic Acid, Glycerin, Gentle Surfactants (Fragrance-Free)',
-          usage: 'কুসুম গরম পানি দিয়ে মুখ ভিজিয়ে পরিমাণমতো ক্লিনজার নিয়ে ৩০ সেকেন্ড আলতোভাবে ম্যাসাজ করুন এবং পরিষ্কার পানি দিয়ে ধুয়ে ফেলুন।'
+          ingredients: '3 Essential Ceramides (1, 3, 6-II), Niacinamide, Hyaluronic Acid, Fragrance-Free',
+          usage: 'ভেজা ত্বকে অল্প ক্লিনজার নিয়ে ৩০-৬০ সেকেন্ড আলতোভাবে ফেনা তৈরি করে পরিষ্কার পানি দিয়ে ধুয়ে ফেলুন।'
         },
         {
           id: 'p5',
-          sku: 'ZUK-SKN-100',
+          sku: 'ZUK-SKN-073',
           barcode: '8809576261141',
           brand: 'SKIN1004',
           category: 'Serum',
           name: 'SKIN1004 Madagascar Centella Tone Brightening Capsule Ampoule (100ml)',
           batch: 'SKN-2026-73M',
-          expiry: '2028-05-20',
-          costPrice: 1420,
+          expiry: '2028-08-18',
+          costPrice: 1320,
           regularPrice: 2050,
           price: 1850,
-          stock: 14,
+          stock: 12,
           image: '',
-          ingredients: 'Centella Asiatica Extract (77%), Niacinamide (4%), Tranexamic Acid (2%), Madecassoside Capsules, 3-O-Ethyl Ascorbic Acid',
-          usage: 'টোনারের পর ড্রপার দিয়ে ২-৩ ফোঁটা অ্যাম্পিউল মুখে লাগিয়ে ক্যাপসুলগুলো মিশে যাওয়া পর্যন্ত আলতোভাবে ট্যাপ করুন।'
+          ingredients: 'Centella Asiatica Extract 77%, Niacinamide 4%, Tranexamic Acid 2%, Madecassoside',
+          usage: 'টোনার ব্যবহারের পর ৩-৪ ফোঁটা অ্যাম্পিউল মুখে দিয়ে হালকা থাপড়ে শোষণ হতে দিন।'
         },
         {
           id: 'p6',
-          sku: 'ZUK-ALV-135',
-          barcode: '4806518330012',
-          brand: 'Dr. Alvin',
-          category: 'Soap & Body',
-          name: 'Dr. Alvin Kojic Acid Soap — Professional Skin Care Formula',
-          batch: 'ALV-2026-12D',
-          expiry: '2027-12-31',
-          costPrice: 480,
-          regularPrice: 850,
-          price: 700,
-          stock: 25,
+          sku: 'ZUK-COS-088',
+          barcode: '8809416470016',
+          brand: 'COSRX',
+          category: 'Serum',
+          name: 'COSRX Advanced Snail 96 Mucin Power Essence (100ml)',
+          batch: 'COS-2026-88A',
+          expiry: '2028-06-25',
+          costPrice: 1080,
+          regularPrice: 1690,
+          price: 1490,
+          stock: 20,
           image: '',
-          ingredients: 'Kojic Acid, Coconut Oil, Glycerin, Sodium Lactate, Purified Water',
-          usage: 'হাতে ফেনা তৈরি করে মুখে সর্বোচ্চ ৩০ সেকেন্ড হালকা ম্যাসাজ করে ধুয়ে ফেলুন। এরপর অবশ্যই ময়েশ্চারাইজার এবং দিনের বেলায় সানস্ক্রিন ব্যবহার করুন।'
+          ingredients: 'Snail Secretion Filtrate 96%, Betaine, Panthenol, Arginine, Sodium Hyaluronate',
+          usage: 'হালকা ভেজা ত্বকে ১-২ পাম্প এসেন্স নিয়ে মুখে আলতোভাবে লাগান এবং এরপর ময়েশ্চারাইজার ব্যবহার করুন।'
         },
         {
           id: 'p7',
-          sku: 'ZUK-VAS-20',
-          barcode: '8712561482011',
+          sku: 'ZUK-VAS-007',
+          barcode: '305210042240',
           brand: 'Vaseline',
           category: 'Lip & Foot Care',
-          name: 'Vaseline Lip Therapy Cocoa Butter Tin (20g)',
-          batch: 'VAS-2026-20C',
-          expiry: '2028-01-15',
+          name: 'Vaseline Lip Therapy Cocoa Butter Mini Jar (7g)',
+          batch: 'VAS-2026-07C',
+          expiry: '2028-09-12',
           costPrice: 210,
           regularPrice: 380,
           price: 320,
-          stock: 30,
+          stock: 35,
           image: '',
-          ingredients: 'Triple-Purified Petrolatum, Theobroma Cacao (Cocoa) Seed Butter, Natural Aroma',
-          usage: 'শুষ্ক ও ফাটা ঠোঁটের যত্নে প্রয়োজন অনুযায়ী দিনে ও রাতে ঘুমানোর আগে আলতোভাবে ঠোঁটে লাগান।'
+          ingredients: 'Triple-Purified Petroleum Jelly, Cocoa Seed Butter, Shea Butter',
+          usage: 'শুষ্ক ও ফাটা ঠোঁটে দিন-রাত প্রয়োজনমতো হালকা করে লাগান।'
         },
         {
           id: 'p8',
-          sku: 'ZUK-KVB-80',
-          barcode: '6971234500802',
-          brand: 'Kovboy Beauty',
+          sku: 'ZUK-BNM-032',
+          barcode: '8850722014512',
+          brand: 'Banana Milk',
           category: 'Lip & Foot Care',
-          name: 'Banana Milk Cracked Heel & Foot Cream (80g)',
-          batch: 'KVB-2026-80B',
-          expiry: '2027-10-30',
-          costPrice: 180,
-          regularPrice: 400,
+          name: 'Banana Milk Cracked Heel & Foot Repair Cream (50g)',
+          batch: 'BNM-2026-32F',
+          expiry: '2028-02-28',
+          costPrice: 195,
+          regularPrice: 390,
           price: 320,
-          stock: 22,
+          stock: 28,
           image: '',
-          ingredients: 'Banana Fruit Extract, Milk Protein, Glycerin, Shea Butter, Vitamin E',
-          usage: 'প্রতি রাতে পা ধুয়ে ভালো করে মুছে গোড়ালিতে ক্রিম ম্যাসাজ করুন এবং সুতির মোজা পরে ঘুমান।'
+          ingredients: 'Banana Peel Extract, Olive Oil, Vitamin E, Shea Butter, Glycerin',
+          usage: 'রাতে পা পরিষ্কার করে মুছে গোড়ালিতে ভালোভাবে ম্যাসাজ করুন।'
         }
       ],
       reviews: [
-        { name: 'তানজিলা আক্তার', city: 'ধানমন্ডি, ঢাকা', batch: 'COS-2026-92B', text: 'বক্সের গায়ে থাকা ব্যাচ কোড ওয়েবসাইটে চেক করে কনফার্ম হয়েছি। প্যাকেজিং ও ডেলিভারি সার্ভিস খুবই প্রফেশনাল।' },
-        { name: 'ফারহানা ইসলাম', city: 'চট্টগ্রাম', batch: 'BOJ-2026-41K', text: 'আগে অনলাইনে সানস্ক্রিন কিনতে ভয় লাগত। ZUKHRUF থেকে নিয়ে মেয়াদ ও সোর্সিং দেখে নিশ্চিন্তে ব্যবহার করছি।' },
-        { name: 'রাফিয়া সুলতানা', city: 'উত্তরা, ঢাকা', batch: 'CRV-2026-19U', text: 'খুব দ্রুত ডেলিভারি পেয়েছি এবং ক্যাশ অন ডেলিভারিতে পার্সেল চেক করে পেমেন্ট করার সুবিধাটা দারুণ লেগেছে।' }
-      ],
-      orders: [
         {
-          id: 'ZUK-261201',
-          date: '2026-12-06 10:15',
-          source: 'Online Store',
-          branchId: 'BR-01',
-          branchName: 'টিকাটুলি মেইন শোরুম',
-          customerName: 'ফারজানা আক্তার',
-          phone: '01711223344',
-          address: 'বাড়ি ১২, রোড ৫, বনশ্রী, ঢাকা',
-          area: 'dhaka',
-          paymentMethod: 'COD',
-          trxId: '',
-          items: [{ id: 'p1', name: 'COSRX Advanced Snail 92 All in One Cream (100g)', qty: 1, price: 1650, costPrice: 1220 }],
-          subtotal: 1650,
-          deliveryFee: 60,
-          discount: 0,
-          total: 1710,
-          status: 'AI Call Confirmed (1)',
-          courier: 'Pathao',
-          consignmentId: 'PTH-482910',
-          risk: 'Low Risk',
-          pixelPurchaseSent: true,
-          needsCallback: false
+          name: 'তানজিলা আক্তার',
+          city: 'ধানমন্ডি, ঢাকা',
+          batch: 'COS-2026-92B',
+          text: 'বক্সের গায়ে থাকা ব্যাচ কোড ওয়েবসাইটে চেক করে কনফার্ম হয়েছি। প্যাকেজিং ও ডেলিভারি সার্ভিস খুবই প্রফেশনাল।'
         },
         {
-          id: 'ZUK-261202',
-          date: '2026-12-06 11:30',
-          source: '1-Click Landing',
-          branchId: 'BR-01',
-          branchName: 'টিকাটুলি মেইন শোরুম',
-          customerName: 'সাদিয়া ইসলাম',
-          phone: '01819445566',
-          address: 'জিন্দাবাজার, সিলেট',
-          area: 'outside',
-          paymentMethod: 'bKash',
-          trxId: 'BKS982341A',
-          items: [{ id: 'p2', name: 'AXIS-Y Dark Spot Correcting Glow Serum (50ml)', qty: 1, price: 1450, costPrice: 1050 }],
-          subtotal: 1450,
-          deliveryFee: 120,
-          discount: 0,
-          total: 1570,
-          status: 'Pending AI Call',
-          courier: 'Awaiting Verification',
-          consignmentId: '',
-          risk: 'Low Risk',
-          pixelPurchaseSent: false,
-          needsCallback: false
+          name: 'ফারহানা ইসলাম',
+          city: 'চট্টগ্রাম',
+          batch: 'BOJ-2026-41K',
+          text: 'আগে অনলাইনে সানস্ক্রিন কিনতে ভয় লাগত। ZUKHRUF থেকে নিয়ে মেয়াদ ও সোর্সিং দেখে নিশ্চিন্তে ব্যবহার করছি।'
+        },
+        {
+          name: 'রাফিয়া সুলতানা',
+          city: 'উত্তরা, ঢাকা',
+          batch: 'CRV-2026-19U',
+          text: 'খুব দ্রুত ডেলিভারি পেয়েছি এবং ক্যাশ অন ডেলিভারিতে পার্সেল চেক করে পেমেন্ট করার সুবিধাটা দারুণ লেগেছে।'
         }
       ],
       customers: [
@@ -959,9 +926,9 @@
           orderCount: 2,
           totalSpent: 3200,
           lastOrderDate: '2026-12-06',
-          lastProduct: 'COSRX Advanced Snail 92 All in One Cream (100g)',
-          history: ['COSRX Advanced Snail 92 All in One Cream (100g)', 'Beauty of Joseon Relief Sun SPF50+'],
-          note: 'নিয়মিত ক্রেতা'
+          lastProduct: 'COSRX Advanced Snail 92 All in One Cream (100ml)',
+          history: ['COSRX Advanced Snail 92 All in One Cream (100ml)', 'Beauty of Joseon Relief Sun SPF50+'],
+          note: 'শুষ্ক ত্বক — নিয়মিত ক্রেতা'
         },
         {
           phone: '01819445566',
@@ -977,76 +944,214 @@
           note: 'সিলেট অনলাইন ক্রেতা'
         }
       ],
-      expenses: [
-        { id: 'EX-01', date: '2026-12-06', category: 'Facebook / Meta Ads', note: 'ডিসেম্বর স্কিনকেয়ার ক্যাম্পেইন', amount: 650, wallet: 'bkash' },
-        { id: 'EX-02', date: '2026-12-06', category: 'প্যাকেজিং ও স্টিকার', note: 'বাবল র‍্যাপ ও ZUKHRUF বক্স', amount: 300, wallet: 'cash' }
+      orders: [
+        {
+          id: 'ZUK-261201',
+          date: '2026-12-06 10:15',
+          source: 'Online Store',
+          branchId: 'BR-01',
+          branchName: 'টিকাটুলি মেইন শোরুম',
+          customerName: 'ফারজানা আক্তার',
+          phone: '01711223344',
+          address: 'বাড়ি ১২, রোড ৫, বনশ্রী, ঢাকা',
+          area: 'dhaka',
+          paymentMethod: 'bKash',
+          trxId: 'BKH902184',
+          items: [{ id: 'p1', name: 'COSRX Advanced Snail 92 All in One Cream (100ml)', price: 1650, costPrice: 1180, qty: 1 }],
+          subtotal: 1650,
+          deliveryFee: 60,
+          discount: 0,
+          total: 1710,
+          status: 'AI Call Confirmed (1)',
+          courier: 'Pathao',
+          consignmentId: 'PTH-849201',
+          risk: 'Low Risk',
+          pixelPurchaseSent: true,
+          needsCallback: false
+        },
+        {
+          id: 'ZUK-261202',
+          date: '2026-12-06 11:40',
+          source: '1-Click Landing',
+          branchId: 'BR-01',
+          branchName: 'টিকাটুলি মেইন শোরুম',
+          customerName: 'সাদিয়া ইসলাম',
+          phone: '01819445566',
+          address: 'জিন্দাবাজার, সিলেট',
+          area: 'outside',
+          paymentMethod: 'COD',
+          trxId: '',
+          items: [{ id: 'p2', name: 'AXIS-Y Dark Spot Correcting Glow Serum (50ml)', price: 1450, costPrice: 1020, qty: 1 }],
+          subtotal: 1450,
+          deliveryFee: 120,
+          discount: 0,
+          total: 1570,
+          status: 'Pending AI Call',
+          courier: 'Awaiting Verification',
+          consignmentId: '',
+          risk: 'Low Risk',
+          pixelPurchaseSent: false,
+          needsCallback: false
+        }
       ],
-      wallets: {
-        cash: 4500,
-        bkash: 1570,
-        bank: 0,
-        codPending: 1710
-      },
-      blacklist: ['01700000000'],
+      expenses: [
+        {
+          id: 'EX-101',
+          date: '2026-12-06',
+          category: 'Facebook / Meta Ads',
+          note: 'Winter Skincare Carousel Campaign',
+          amount: 1200,
+          wallet: 'bank'
+        },
+        {
+          id: 'EX-102',
+          date: '2026-12-06',
+          category: 'প্যাকেজিং ও স্টিকার',
+          note: 'বাবেল র‍্যাপ ও ZUKHRUF থার্মাল রোল',
+          amount: 450,
+          wallet: 'cash'
+        }
+      ],
       pixelEvents: [
-        { time: '10:15:22', event: 'Purchase', orderId: 'ZUK-261201', channel: 'Pixel + CAPI', note: 'ভেরিফায়েড অর্ডার কনফার্ম (৳1,710)' }
+        {
+          time: '10:15:22',
+          event: 'Purchase',
+          orderId: 'ZUK-261201',
+          channel: 'Pixel + CAPI',
+          note: 'ভেরিফায়েড অর্ডার কনফার্ম (৳1,710) — Meta-তে পাঠানো হয়েছে'
+        }
       ]
     };
 
     // -----------------------------------------------------------------------
-    // 2. CORE UTILITIES (OFFICIAL LOGO, FAVICON, CURRENCY, TOAST, MODALS)
+    // 2. CORE UTILITIES (CLEAN ROUND EMBLEM LOGO, FAVICON, CURRENCY, MODALS)
     // -----------------------------------------------------------------------
-    const OFFICIAL_LOGO_URL = 'https://github.com/zukhrufbd.png';
-
-    function getFallbackLogoSvg() {
+    function buildRoundEmblemSvg(uid = '0') {
       return `
-        <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ZUKHRUF Official Logo">
+        <svg viewBox="0 0 200 200" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ZUKHRUF Official Round Emblem">
           <defs>
-            <linearGradient id="zukGreenRing" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#1E5941"/>
-              <stop offset="50%" stop-color="#143B2B"/>
-              <stop offset="100%" stop-color="#0B2218"/>
+            <!-- Glossy 3D Metallic Emerald Outer Ring Gradients -->
+            <linearGradient id="zrRing_${uid}" x1="10%" y1="8%" x2="90%" y2="92%">
+              <stop offset="0%" stop-color="#1D6E43"/>
+              <stop offset="22%" stop-color="#072D18"/>
+              <stop offset="48%" stop-color="#1F7A4A"/>
+              <stop offset="76%" stop-color="#052111"/>
+              <stop offset="100%" stop-color="#175D38"/>
             </linearGradient>
-            <linearGradient id="zukOrangeMark" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#E8651E"/>
-              <stop offset="55%" stop-color="#B95017"/>
-              <stop offset="100%" stop-color="#8A3509"/>
+            <linearGradient id="zrRimHi_${uid}" x1="15%" y1="0%" x2="85%" y2="100%">
+              <stop offset="0%" stop-color="#6EE7B7" stop-opacity="0.78"/>
+              <stop offset="35%" stop-color="#042010" stop-opacity="0.1"/>
+              <stop offset="70%" stop-color="#A7F3D0" stop-opacity="0.62"/>
+              <stop offset="100%" stop-color="#02150A" stop-opacity="0.45"/>
             </linearGradient>
+            <radialGradient id="zrGlint_${uid}" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+              <stop offset="42%" stop-color="#FEF08A" stop-opacity="0.82"/>
+              <stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/>
+            </radialGradient>
+
+            <!-- Glossy 3D Fiery-Orange Twin-Curve Flame Gradients -->
+            <linearGradient id="zrOrangeTop_${uid}" x1="18%" y1="12%" x2="82%" y2="88%">
+              <stop offset="0%" stop-color="#FF9A28"/>
+              <stop offset="32%" stop-color="#EC5C08"/>
+              <stop offset="72%" stop-color="#C83E00"/>
+              <stop offset="100%" stop-color="#8C2300"/>
+            </linearGradient>
+            <linearGradient id="zrOrangeBot_${uid}" x1="82%" y1="88%" x2="18%" y2="12%">
+              <stop offset="0%" stop-color="#FF9A28"/>
+              <stop offset="32%" stop-color="#EC5C08"/>
+              <stop offset="72%" stop-color="#C83E00"/>
+              <stop offset="100%" stop-color="#8C2300"/>
+            </linearGradient>
+            <radialGradient id="zrCrestShine_${uid}" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFF7ED" stop-opacity="0.95"/>
+              <stop offset="50%" stop-color="#FDBA74" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#FB923C" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="zrShadow_${uid}" x="-12%" y="-12%" width="124%" height="124%">
+              <feDropShadow dx="0" dy="2.5" stdDeviation="2.2" flood-color="#4A1700" flood-opacity="0.3"/>
+            </filter>
           </defs>
-          <circle cx="60" cy="60" r="54" fill="#FFFFFF" stroke="url(#zukGreenRing)" stroke-width="6.5"/>
-          <path d="M28 33 C42 40, 62 35, 86 33 C92 43, 87 56, 70 61 C61 63, 46 62, 39 58 C53 56, 67 55, 73 48 C61 45, 42 48, 28 33 Z" fill="url(#zukOrangeMark)"/>
-          <path d="M92 87 C78 80, 58 85, 34 87 C28 77, 33 64, 50 59 C59 57, 74 58, 81 62 C67 64, 53 65, 47 72 C59 75, 78 72, 92 87 Z" fill="url(#zukOrangeMark)"/>
+
+          <!-- Pure White Circular Base + Thick 3D Metallic Emerald Outer Ring (NO TEXT INSIDE) -->
+          <circle cx="100" cy="100" r="95" fill="#FFFFFF"/>
+          <circle cx="100" cy="100" r="90.5" fill="none" stroke="#031A0D" stroke-width="11.5"/>
+          <circle cx="100" cy="100" r="90.5" fill="none" stroke="url(#zrRing_${uid})" stroke-width="9.2"/>
+          <circle cx="100" cy="100" r="90.5" fill="none" stroke="url(#zrRimHi_${uid})" stroke-width="2.6"/>
+
+          <!-- Bright Specular Glints Matching Official 3D Emerald Ring -->
+          <ellipse cx="147" cy="24" rx="15" ry="4.4" transform="rotate(30 147 24)" fill="url(#zrGlint_${uid})"/>
+          <ellipse cx="12" cy="94" rx="4.6" ry="16" transform="rotate(3 12 94)" fill="url(#zrGlint_${uid})"/>
+          <ellipse cx="38" cy="166" rx="14" ry="4.2" transform="rotate(42 38 166)" fill="url(#zrGlint_${uid})"/>
+          <ellipse cx="187" cy="108" rx="3.8" ry="12" transform="rotate(-6 187 108)" fill="url(#zrGlint_${uid})" opacity="0.65"/>
+
+          <!-- Bold 3D Fiery-Orange Symmetrical Sweeping Z Flame Emblem (Fills Round Shape Cleanly) -->
+          <g filter="url(#zrShadow_${uid})">
+            <!-- Upper Flame Wave -->
+            <path d="M36 41 C34 64, 52 75, 86 75 C114 75, 130 78, 130 91 C130 102, 118 110, 99 114 C132 114, 156 93, 156 71 C156 50, 137 44, 108 44 C88 44, 75 47, 62 43 C70 53, 84 57, 102 58 C68 61, 47 56, 36 41 Z" fill="url(#zrOrangeTop_${uid})" stroke="#7C1E00" stroke-width="1.4" stroke-linejoin="round"/>
+            <!-- Glossy Specular Crest & Edge Highlights on Upper Wave -->
+            <ellipse cx="139" cy="56" rx="11" ry="5" transform="rotate(36 139 56)" fill="url(#zrCrestShine_${uid})"/>
+            <path d="M74 48 C96 48, 122 46, 138 54 C147 59, 151 67, 149 78" fill="none" stroke="#FFE4BE" stroke-width="2.6" stroke-linecap="round" opacity="0.72"/>
+            <path d="M40 50 C48 63, 66 68, 98 68" fill="none" stroke="#FFD6A0" stroke-width="2" stroke-linecap="round" opacity="0.58"/>
+
+            <!-- Lower 180-Degree Symmetrical Flame Wave -->
+            <g transform="rotate(180 100 100)">
+              <path d="M36 41 C34 64, 52 75, 86 75 C114 75, 130 78, 130 91 C130 102, 118 110, 99 114 C132 114, 156 93, 156 71 C156 50, 137 44, 108 44 C88 44, 75 47, 62 43 C70 53, 84 57, 102 58 C68 61, 47 56, 36 41 Z" fill="url(#zrOrangeBot_${uid})" stroke="#7C1E00" stroke-width="1.4" stroke-linejoin="round"/>
+              <ellipse cx="139" cy="56" rx="11" ry="5" transform="rotate(36 139 56)" fill="url(#zrCrestShine_${uid})" opacity="0.82"/>
+              <path d="M74 48 C96 48, 122 46, 138 54 C147 59, 151 67, 149 78" fill="none" stroke="#FFE4BE" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+              <path d="M40 50 C48 63, 66 68, 98 68" fill="none" stroke="#FFD6A0" stroke-width="2" stroke-linecap="round" opacity="0.52"/>
+            </g>
+          </g>
         </svg>`;
     }
 
-    function getOfficialLogoSvg() {
-      const logoUrl = STATE.customLogoSrc || OFFICIAL_LOGO_URL;
-      return `<img src="${logoUrl}" alt="ZUKHRUF Official Logo" onerror="this.onerror=null;this.parentNode.innerHTML=getFallbackLogoSvg();" class="w-full h-full object-contain rounded-full" />`;
+    function getOfficialLogoSvg(uid = '0') {
+      const imgSrc = STATE.customLogoSrc || STATE.hostedLogoUrl;
+      if (imgSrc) {
+        return `<img src="${imgSrc}" alt="ZUKHRUF Official Round Emblem" onerror="this.onerror=null;this.parentNode.innerHTML=buildRoundEmblemSvg('${uid}');" class="w-full h-full object-contain rounded-full block bg-white" />`;
+      }
+      return buildRoundEmblemSvg(uid);
+    }
+
+    function probeHostedLogo() {
+      try {
+        if (STATE.customLogoSrc) return;
+        if (!window.location.protocol.startsWith('http')) return;
+        const testImg = new Image();
+        testImg.onload = () => {
+          STATE.hostedLogoUrl = './logo.png';
+          renderAllLogos();
+        };
+        testImg.src = './logo.png';
+      } catch (e) {}
     }
 
     function updateFavicon(url) {
-      const target = url || STATE.customLogoSrc || OFFICIAL_LOGO_URL;
+      const target = url || STATE.customLogoSrc || STATE.hostedLogoUrl || ('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(buildRoundEmblemSvg('fav').trim()));
       const fav = document.getElementById('zukFavicon');
       const apple = document.getElementById('zukAppleIcon');
-      if (fav) fav.href = target;
+      if (fav) {
+        fav.type = target.startsWith('data:image/svg') ? 'image/svg+xml' : 'image/png';
+        fav.href = target;
+      }
       if (apple) apple.href = target;
     }
 
     function renderAllLogos() {
-      document.querySelectorAll('.zuk-logo-slot').forEach(el => {
-        el.innerHTML = getOfficialLogoSvg();
+      document.querySelectorAll('.zuk-logo-slot').forEach((el, idx) => {
+        el.innerHTML = getOfficialLogoSvg('s' + idx);
       });
       updateFavicon();
     }
 
-    // Smooth Header Brand Text Carousel Controls
+    // Smooth Header Brand Tagline Carousel Controls
     const BRAND_CAROUSEL_COUNT = 4;
 
     function updateBrandCarouselUI() {
       const track = document.getElementById('brandTextCarouselTrack');
       const dotsWrap = document.getElementById('brandCarouselDots');
       if (track) {
-        track.style.transform = `translateY(-${STATE.brandCarouselIndex * 44}px)`;
+        track.style.transform = `translateY(-${STATE.brandCarouselIndex * 18}px)`;
       }
       if (dotsWrap) {
         Array.from(dotsWrap.children).forEach((dot, idx) => {
@@ -1168,11 +1273,8 @@
               </div>
             </div>
             <div class="hidden md:flex md:col-span-4 justify-end">
-              <div class="rounded-3xl bg-white/10 border border-white/20 backdrop-blur-sm p-5 text-center space-y-2.5 max-w-[240px]">
-                <span class="zuk-logo-slot w-20 h-20 inline-flex items-center justify-center mx-auto bg-white rounded-full p-1 shadow-lg overflow-hidden"></span>
-                <div class="font-en font-extrabold text-sm tracking-widest">ZUKHRUF AUTHENTIC</div>
-                <div class="text-[11px] text-cream/85">১০০% ব্যাচ ও মেয়াদ যাচাইকৃত</div>
-                <div class="text-[11px] font-en font-bold text-amber-200">Hotline: 01344625350</div>
+              <div class="rounded-full bg-white/10 border border-white/25 backdrop-blur-sm p-3.5 shadow-2xl">
+                <span class="zuk-logo-slot w-40 h-40 lg:w-44 lg:h-44 inline-flex items-center justify-center bg-white rounded-full p-0 shadow-xl overflow-hidden"></span>
               </div>
             </div>
           </div>
@@ -3457,11 +3559,12 @@ RULES:
 
             <div class="rounded-2xl bg-white border border-warmBorder p-4 space-y-2.5">
               <div class="flex items-center justify-between">
-                <h3 class="font-bold text-forest text-sm">🎨 অফিশিয়াল লোগো (হেডার, হিরো ও Favicon)</h3>
-                <span class="zuk-logo-slot w-10 h-10 inline-flex rounded-full bg-cream p-0.5 overflow-hidden border border-warmBorder"></span>
+                <h3 class="font-bold text-forest text-sm">🎨 অফিশিয়াল রাউন্ড লোগো (হেডার, হিরো ও Favicon)</h3>
+                <span class="zuk-logo-slot w-12 h-12 inline-flex rounded-full bg-white p-0 overflow-hidden border border-warmBorder shadow-xs"></span>
               </div>
-              <p class="text-[11px] text-slate-500">বর্তমানে আপনার GitHub অফিশিয়াল লোগো অটো-কানেক্টেড। চাইলে এখান থেকে নতুন লোগো PNG আপলোড করে স্থায়ীভাবে সেভ করতে পারেন:</p>
+              <p class="text-[11px] text-slate-500">বর্তমানে ক্লিন বড় রাউন্ড এমব্লেম লোগো (নিচে লেখা ছাড়া) সব জায়গায় সেট করা আছে। চাইলে আপনার আসল PNG লোগো এখান থেকে আপলোড করুন অথবা GitHub-এ <strong>logo.png</strong> নামে আপলোড করলেই অটোমেটিক সব জায়গায় বসে যাবে:</p>
               <input type="file" accept="image/*" onchange="uploadCustomLogo(event)" class="w-full text-[11px]" />
+              ${STATE.customLogoSrc ? `<button type="button" onclick="resetDefaultRoundLogo()" class="w-full rounded-xl bg-cream hover:bg-warmBorder/70 border border-warmBorder text-forest py-2 font-bold">🔄 ডিফল্ট ক্লিন রাউন্ড লোগো ফিরিয়ে আনুন</button>` : ''}
             </div>
           </div>
         </div>`;
@@ -3505,9 +3608,19 @@ RULES:
         try { localStorage.setItem('zuk_custom_logo', r.result); } catch (e) {}
         renderAllLogos();
         saveFullStateToSupabaseSilent();
+        if (STATE.adminUnlocked && STATE.activeErpTab === 'banners') renderErpTabContent();
         showToast('✓ অফিশিয়াল লোগো ও ব্রাউজার Favicon স্থায়ীভাবে আপডেট হয়েছে!');
       };
       r.readAsDataURL(f);
+    }
+
+    function resetDefaultRoundLogo() {
+      STATE.customLogoSrc = '';
+      try { localStorage.removeItem('zuk_custom_logo'); } catch (e) {}
+      renderAllLogos();
+      saveFullStateToSupabaseSilent();
+      if (STATE.adminUnlocked && STATE.activeErpTab === 'banners') renderErpTabContent();
+      showToast('✓ ক্লিন বড় রাউন্ড লোগো (লেখা ছাড়া) পুনরায় সেট করা হয়েছে!');
     }
 
     // -----------------------------------------------------------------------
@@ -3874,6 +3987,7 @@ RULES:
         captureAdClickId();
         initMobileAppPwa();
         renderAllLogos();
+        probeHostedLogo();
         initBrandTextCarousel();
         renderBranchSelector();
         renderHeroCarousel();
