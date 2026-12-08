@@ -6,13 +6,13 @@
   <title>ZUKHRUF — Trust-First Authentic Skincare & Showroom POS ERP</title>
   <meta name="description" content="ZUKHRUF — বাংলাদেশি অথেনটিক স্কিনকেয়ার অনলাইন স্টোর ও টিকাটুলি শোরুম। ব্যাচ কোড ও মেয়াদ যাচাই করে কিনুন। সারা দেশে ক্যাশ অন ডেলিভারি।" />
 
-  <!-- Mobile App (PWA) Meta Tags -->
-  <meta name="theme-color" content="#143B2B" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="ZUKHRUF" />
-
+  <!-- Official ZUKHRUF Clean Round Emblem Favicon (No text inside circle) -->
+  <link id="zukFavicon" rel="icon" type="image/svg+xml" href="" />
+  <link id="zukAppleIcon" rel="apple-touch-icon" href="" />
+  <meta property="og:title" content="ZUKHRUF — 100% Authentic Batch-Verified Skincare" />
+  <meta property="og:description" content="প্রতিটি প্রোডাক্টের ছবি, দাম, মূল উপাদান, ব্যবহারবিধি ও রিভিউ দেখে নিজেই অর্ডার করুন। ২৪/৭ AI অ্যাসিস্ট্যান্ট ও সারা দেশে ক্যাশ অন ডেলিভারি।" />
+  <meta property="og:image" content="https://www.zukhruf.shop/logo.png" />
+  <meta property="og:url" content="https://www.zukhruf.shop" />
   <!-- Google Fonts: Hind Siliguri (Bangla) + Plus Jakarta Sans (English) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -54,6 +54,25 @@
     body { background-color: #F6F4EF; color: #1E293B; overflow-x: hidden; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    /* Smooth Brand Identity Text Carousel in Sticky Header */
+    /* Smooth Subtitle Tagline Carousel underneath Big ZUKHRUF Title */
+    .brand-carousel-viewport {
+      height: 18px;
+      overflow: hidden;
+      position: relative;
+    }
+    .brand-carousel-track {
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .brand-carousel-slide {
+      height: 18px;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
     @media print {
       body * { visibility: hidden !important; }
       #printAreaTarget, #printAreaTarget * { visibility: visible !important; }
@@ -76,6 +95,8 @@
           <span>প্রতিটি প্রোডাক্টের ব্যাচ কোড ও মেয়াদ যাচাই করে কিনুন • সারা দেশে ক্যাশ অন ডেলিভারি</span>
         </div>
         <div class="flex items-center gap-3 font-semibold">
+          <button onclick="openSkinQuizModal()" class="hover:text-amber-200 underline underline-offset-2">✨ AI রুটিন ফাইন্ডার</button>
+          <span class="opacity-40">|</span>
           <button onclick="openModal('batchModal')" class="hover:text-amber-200 underline underline-offset-2">ব্যাচ কোড যাচাই</button>
           <span class="opacity-40">|</span>
           <button onclick="openModal('trackModal')" class="hover:text-amber-200 underline underline-offset-2">অর্ডার ট্র্যাক</button>
@@ -87,53 +108,79 @@
 
     <!-- Main Sticky Header -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-warmBorder shadow-xs">
-      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
-        <!-- Brand Logo & Name -->
-        <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="flex items-center gap-2.5 text-left group">
-          <span class="zuk-logo-slot w-11 h-11 shrink-0 inline-flex"></span>
-          <div>
-            <div class="font-en font-extrabold text-xl tracking-wider text-forest leading-none">ZUKHRUF</div>
-            <div class="text-[10px] font-en font-semibold tracking-widest text-burnt uppercase mt-0.5">Trust-First Authentic Skin Care</div>
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <!-- Big Clean Round Emblem Logo + Large ZUKHRUF & Moving Tagline Carousel -->
+        <div class="flex items-center gap-3 text-left group" onmouseenter="pauseBrandCarousel()" onmouseleave="resumeBrandCarousel()">
+          <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="ZUKHRUF হোম" class="zuk-logo-slot w-12 h-12 sm:w-14 sm:h-14 shrink-0 inline-flex items-center justify-center rounded-full bg-white shadow-sm overflow-hidden p-0 cursor-pointer transition-transform group-hover:scale-105"></button>
+          <div class="w-[185px] sm:w-[250px]">
+            <button type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})" class="block font-en font-extrabold text-xl sm:text-2xl tracking-wider text-forest leading-none hover:text-forestDark transition">ZUKHRUF</button>
+            <div onclick="nextBrandCarouselSlide()" title="পরবর্তী স্লাইড দেখতে ক্লিক করুন" class="brand-carousel-viewport cursor-pointer select-none mt-1">
+              <div id="brandTextCarouselTrack" class="brand-carousel-track">
+                <div class="brand-carousel-slide">
+                  <span class="text-[9.5px] sm:text-[10.5px] font-en font-bold tracking-wider text-burnt uppercase truncate">Trust-First Authentic Skin Care</span>
+                </div>
+                <div class="brand-carousel-slide">
+                  <span class="text-[10px] sm:text-[11px] font-bold text-burnt truncate">১০০% ব্যাচ ও মেয়াদ যাচাইকৃত স্কিনকেয়ার</span>
+                </div>
+                <div class="brand-carousel-slide">
+                  <span class="text-[10px] sm:text-[11px] font-bold text-burnt truncate">টিকাটুলি শোরুম, ঢাকা • 01344625350</span>
+                </div>
+                <div class="brand-carousel-slide">
+                  <span class="text-[10px] sm:text-[11px] font-bold text-burnt truncate">ঢাকা ৳৬০ • সারা দেশে ৳১২০ ক্যাশ অন ডেলিভারি</span>
+                </div>
+              </div>
+            </div>
+            <!-- Minimal Carousel Indicator Dots -->
+            <div id="brandCarouselDots" class="flex items-center gap-1 mt-1">
+              <button type="button" onclick="goToBrandCarouselSlide(0)" aria-label="Slide 1" class="h-1 w-4 rounded-full bg-burnt transition-all"></button>
+              <button type="button" onclick="goToBrandCarouselSlide(1)" aria-label="Slide 2" class="h-1 w-1.5 rounded-full bg-forest/25 hover:bg-forest/50 transition-all"></button>
+              <button type="button" onclick="goToBrandCarouselSlide(2)" aria-label="Slide 3" class="h-1 w-1.5 rounded-full bg-forest/25 hover:bg-forest/50 transition-all"></button>
+              <button type="button" onclick="goToBrandCarouselSlide(3)" aria-label="Slide 4" class="h-1 w-1.5 rounded-full bg-forest/25 hover:bg-forest/50 transition-all"></button>
+            </div>
           </div>
-        </button>
-
-        <!-- Live Search Bar -->
-        <div class="order-3 md:order-2 w-full md:flex-1 md:max-w-md relative">
-          <input id="storeSearchInput" type="text" oninput="renderCatalog()" placeholder="সিরাম, সানস্ক্রিন, ক্লিনজার বা ব্র্যান্ড খুঁজুন..." class="w-full rounded-full bg-offwhite border border-warmBorder pl-10 pr-4 py-2 text-xs sm:text-sm focus:border-forest focus:bg-white focus:outline-none transition" />
-          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
         </div>
 
-        <!-- Header Actions -->
+        <!-- Live Search Bar + AI Voice Search (Chrome Autofill Protected) -->
+        <div class="order-3 md:order-2 w-full md:flex-1 md:max-w-md relative">
+          <input id="storeSearchInput" name="zuk_product_search_field" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="renderCatalog()" placeholder="সিরাম, সানস্ক্রিন, ক্লিনজার বা ব্র্যান্ড খুঁজুন..." class="w-full rounded-full bg-offwhite border border-warmBorder pl-10 pr-16 py-2 text-xs sm:text-sm focus:border-forest focus:bg-white focus:outline-none transition" />
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+          <button id="clearSearchBtn" type="button" onclick="clearStoreSearch()" title="সার্চ মুছুন" class="hidden absolute right-9 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full hover:bg-cream text-slate-500 flex items-center justify-center text-xs font-bold transition">✕</button>
+          <button type="button" onclick="startVoiceSearch()" title="ভয়েস দিয়ে প্রোডাক্ট খুঁজুন (বাংলা/ইংরেজি)" class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full hover:bg-cream text-forest flex items-center justify-center text-sm transition">🎤</button>
+        </div>
+
+        <!-- Header Actions (Wishlist, Cart Bag, Protected Showroom POS & ERP) -->
         <div class="order-2 md:order-3 flex items-center gap-2">
+          <button onclick="openWishlistDrawer()" title="পছন্দের তালিকা" class="relative rounded-full bg-offwhite hover:bg-cream border border-warmBorder text-forest p-2 text-xs font-bold flex items-center justify-center transition">
+            <span>❤️</span>
+            <span id="wishlistCountBadge" class="hidden absolute -top-1 -right-1 rounded-full bg-burnt text-white px-1.5 py-0.2 text-[9px] font-en font-extrabold">0</span>
+          </button>
           <button onclick="openCartDrawer()" class="relative rounded-full bg-cream hover:bg-warmBorder/70 border border-warmBorder text-forest px-3.5 py-2 text-xs font-bold flex items-center gap-1.5 transition">
             <span>🛍️</span>
-            <span class="hidden sm:inline">ব্যাগ</span>
+            <span>ব্যাগ</span>
             <span id="cartCountBadge" class="rounded-full bg-burnt text-white px-1.5 py-0.5 text-[10px] font-en font-extrabold">0</span>
           </button>
-          <button onclick="openAdminGate()" class="rounded-full bg-forest hover:bg-forestDark text-white px-3.5 py-2 text-xs font-bold shadow-sm flex items-center gap-1.5 transition">
+          <button onclick="openAdminGate()" class="rounded-full bg-forest hover:bg-forestDark text-white px-3.5 py-2 text-xs font-bold shadow-xs flex items-center gap-1.5 transition">
             <span>🔒</span>
             <span class="hidden sm:inline">শোরুম POS ও ERP</span>
-            <span class="sm:hidden">ERP</span>
+            <span class="sm:hidden">POS/ERP</span>
           </button>
         </div>
       </div>
     </header>
 
-    <!-- 6-Slide Editable Hero Banner Carousel -->
+    <!-- 6-Slide Editable Hero Carousel & Trust Strip -->
     <section class="max-w-7xl w-full mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
-      <div class="relative rounded-3xl overflow-hidden shadow-lg border border-warmBorder bg-forest">
-        <div id="heroCarouselTrack" class="min-h-[260px] sm:min-h-[340px] transition-all duration-500"></div>
-
-        <!-- Carousel Controls -->
-        <button onclick="moveHeroSlide(-1)" aria-label="Previous Slide" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/35 hover:bg-black/60 text-white flex items-center justify-center text-lg transition">‹</button>
-        <button onclick="moveHeroSlide(1)" aria-label="Next Slide" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/35 hover:bg-black/60 text-white flex items-center justify-center text-lg transition">›</button>
-        <div id="heroCarouselDots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/25 px-3 py-1.5 rounded-full backdrop-blur-xs"></div>
+      <div class="relative rounded-3xl overflow-hidden shadow-lg border border-warmBorder">
+        <div id="heroCarouselTrack"></div>
+        <button onclick="moveHeroSlide(-1)" aria-label="Previous Slide" class="absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/30 hover:bg-black/50 text-white font-bold flex items-center justify-center transition">❮</button>
+        <button onclick="moveHeroSlide(1)" aria-label="Next Slide" class="absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-black/30 hover:bg-black/50 text-white font-bold flex items-center justify-center transition">❯</button>
+        <div id="heroCarouselDots" class="absolute bottom-3.5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5"></div>
       </div>
 
-      <!-- Trust Highlights Strip -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 mt-4">
+      <!-- Trust Badges Bar -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mt-4">
         <div class="rounded-2xl bg-white border border-warmBorder p-3 flex items-center gap-2.5">
-          <span class="w-9 h-9 rounded-xl bg-cream text-forest flex items-center justify-center text-base shrink-0">✅</span>
+          <span class="w-9 h-9 rounded-xl bg-emerald-50 text-forest flex items-center justify-center text-base shrink-0">✅</span>
           <div>
             <div class="font-bold text-xs text-forest">ব্যাচ-ভেরিফায়েড</div>
             <div class="text-[11px] text-slate-500">প্রতিটি পণ্যে অফিশিয়াল ব্যাচ</div>
@@ -194,11 +241,11 @@
     <footer class="bg-forest text-cream pt-10 pb-6 px-3 sm:px-6">
       <div class="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7 pb-8 border-b border-white/15 text-xs">
         <div class="space-y-3">
-          <div class="flex items-center gap-2.5">
-            <span class="zuk-logo-slot w-10 h-10 inline-flex bg-white rounded-full p-0.5"></span>
+          <div class="flex items-center gap-3">
+            <span class="zuk-logo-slot w-12 h-12 inline-flex bg-white rounded-full p-0 overflow-hidden shadow"></span>
             <div>
-              <div class="font-en font-extrabold text-lg text-white leading-none">ZUKHRUF</div>
-              <div class="text-[10px] font-en text-amber-200 tracking-wider uppercase mt-0.5">Trust-First Authentic Skin Care</div>
+              <div class="font-en font-extrabold text-xl text-white leading-none tracking-wider">ZUKHRUF</div>
+              <div class="text-[9.5px] font-en font-semibold text-amber-200 tracking-wider uppercase mt-1">Trust-First Authentic Skin Care</div>
             </div>
           </div>
           <p class="text-cream/80 leading-relaxed">প্রতিটি প্রোডাক্টের অফিশিয়াল ব্যাচ ও মেয়াদ নিশ্চিত করে বাংলাদেশের ক্রেতাদের হাতে পৌঁছে দেওয়াই আমাদের অঙ্গীকার।</p>
@@ -239,11 +286,20 @@
       </div>
     </footer>
 
-    <!-- Floating AI Skincare Guide Button -->
-    <button onclick="openModal('aiChatModal')" class="fixed bottom-4 right-4 z-30 rounded-full bg-forest hover:bg-forestDark text-white px-4 py-3 text-xs font-bold shadow-xl border border-white/20 flex items-center gap-2 transition">
-      <span>✨</span>
-      <span>AI স্কিনকেয়ার পরামর্শ</span>
-    </button>
+    <!-- Floating 24/7 AI Sales & Skincare Assistant Buttons -->
+    <div class="fixed bottom-4 right-4 z-30 flex flex-col items-end gap-2">
+      <button onclick="openSkinQuizModal()" class="rounded-full bg-white hover:bg-cream text-forest px-3.5 py-2 text-[11px] font-bold shadow-lg border border-warmBorder flex items-center gap-1.5 transition">
+        <span>🧬</span>
+        <span>AI স্কিন রুটিন খুঁজুন</span>
+      </button>
+      <button onclick="openAiAssistant()" class="rounded-full bg-forest hover:bg-forestDark text-white px-4 py-3 text-xs font-bold shadow-2xl border border-white/25 flex items-center gap-2 transition">
+        <span class="relative flex h-2.5 w-2.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+        </span>
+        <span>🤖 ২৪/৭ AI অ্যাসিস্ট্যান্ট ও অটো-অর্ডার</span>
+      </button>
+    </div>
   </div>
 
   <!-- ===================================================================== -->
@@ -252,10 +308,13 @@
   <div id="landingView" class="hidden min-h-screen bg-offwhite pb-12">
     <div class="bg-forest text-white py-3 px-4 sticky top-0 z-40 shadow">
       <div class="max-w-4xl mx-auto flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span class="zuk-logo-slot w-8 h-8 inline-flex bg-white rounded-full p-0.5"></span>
-          <span class="font-en font-extrabold tracking-wide">ZUKHRUF</span>
-          <span class="text-[11px] bg-burnt px-2 py-0.5 rounded-full font-bold">১-ক্লিক অর্ডার</span>
+        <div class="flex items-center gap-2.5">
+          <span class="zuk-logo-slot w-10 h-10 inline-flex bg-white rounded-full p-0 overflow-hidden"></span>
+          <div class="leading-tight">
+            <div class="font-en font-extrabold text-base tracking-wider leading-none">ZUKHRUF</div>
+            <div class="text-[9px] font-en text-amber-200 uppercase tracking-wider">Trust-First Authentic Skin Care</div>
+          </div>
+          <span class="text-[10px] bg-burnt px-2 py-0.5 rounded-full font-bold">১-ক্লিক অর্ডার</span>
         </div>
         <button onclick="closeLandingView()" class="rounded-full bg-white/15 hover:bg-white/25 px-3 py-1.5 text-xs font-bold">← সব প্রোডাক্ট দেখুন</button>
       </div>
@@ -271,7 +330,7 @@
     <div class="bg-forest text-white sticky top-0 z-40 shadow-md">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
-          <span class="zuk-logo-slot w-10 h-10 inline-flex bg-white rounded-full p-0.5"></span>
+          <span class="zuk-logo-slot w-11 h-11 inline-flex bg-white rounded-full p-0 overflow-hidden shadow"></span>
           <div>
             <div class="flex items-center gap-2">
               <span class="font-en font-extrabold text-base tracking-wide">ZUKHRUF ERP v3.0</span>
@@ -288,6 +347,9 @@
           <button onclick="openCameraScanner('pos')" class="rounded-full bg-burnt hover:bg-burntDark text-white px-3.5 py-1.5 text-xs font-bold shadow transition flex items-center gap-1.5">
             <span>📷</span><span>ক্যামেরা স্ক্যান (POS)</span>
           </button>
+          <button onclick="changePOSPassword()" class="rounded-full bg-[#6E3516] hover:bg-burntDark text-white px-3.5 py-1.5 text-xs font-bold shadow transition flex items-center gap-1.5">
+            <span>🔑</span><span>POS পাসওয়ার্ড</span>
+          </button>
           <button onclick="downloadCleanIndexHtml()" class="rounded-full bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-1.5 text-xs font-bold shadow transition flex items-center gap-1.5">
             <span>⬇️</span><span>index.html ডাউনলোড</span>
           </button>
@@ -296,33 +358,111 @@
       </div>
     </div>
 
+    <!-- ERP Main Workspace -->
     <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-5 space-y-5">
-      <!-- 4 Executive KPI Cards -->
       <div id="erpKpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
-
-      <!-- 8 ERP Module Tabs -->
       <div id="erpTabsBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-
-      <!-- Active ERP Tab Container -->
       <div id="erpTabContent"></div>
     </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODALS & DRAWERS (CART, PRODUCT DETAIL, LOGIN, AI CALL, RECEIPT, ETC) -->
+  <!-- DRAWERS & MODALS                                                      -->
   <!-- ===================================================================== -->
+  <!-- AI 24/7 Smart Sales & Skincare Assistant Modal (Instant Reply + In-Chat Auto-Order) -->
+  <div id="aiChatModal" class="fixed inset-0 z-[150] hidden bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-2.5 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-warmBorder overflow-hidden flex flex-col max-h-[88vh]">
+      <div class="bg-gradient-to-r from-forest to-forestDark text-white p-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="zuk-logo-slot w-10 h-10 inline-flex rounded-full bg-white p-0 overflow-hidden shrink-0 shadow"></span>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <h3 class="font-bold text-sm">ZUKHRUF AI অ্যাসিস্ট্যান্ট</h3>
+              <span class="rounded-full bg-emerald-400/25 border border-emerald-300/40 px-2 py-0.5 text-[9px] font-en font-bold text-emerald-200">● Online 24/7</span>
+            </div>
+            <p class="text-[11px] text-cream/80">তাৎক্ষণিক উত্তর, উপাদান যাচাই ও নিজেই অর্ডার কনফার্ম</p>
+          </div>
+        </div>
+        <button onclick="closeModal('aiChatModal')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 font-bold">✕</button>
+      </div>
+
+      <div id="aiChatMessages" class="p-4 space-y-2.5 bg-offwhite overflow-y-auto flex-1 text-xs min-h-[240px]">
+        <div class="rounded-2xl bg-white border border-warmBorder p-3 mr-6 text-slate-700 leading-relaxed shadow-xs">
+          আসসালামু আলাইকুম! 🌿 আমি <strong>ZUKHRUF ২৪/৭ AI অ্যাসিস্ট্যান্ট</strong>। যেকোনো প্রোডাক্টের দাম, উপাদান, ডেলিভারি বা COD জানতে প্রশ্ন করুন অথবা সরাসরি লিখুন <strong>“অর্ডার করতে চাই”</strong>—আমি সাথে সাথেই অর্ডার কনফার্ম করে দেব!
+        </div>
+      </div>
+
+      <div class="px-3 pt-2 pb-1 bg-white border-t border-warmBorder flex flex-wrap gap-1.5 text-[10px]">
+        <button type="button" onclick="askAiQuick('COD আছে?')" class="rounded-full bg-cream hover:bg-warmBorder/70 text-forest px-2.5 py-1 font-bold">💵 COD আছে?</button>
+        <button type="button" onclick="askAiQuick('ডেলিভারি কবে পাব?')" class="rounded-full bg-cream hover:bg-warmBorder/70 text-forest px-2.5 py-1 font-bold">🚚 ডেলিভারি কবে পাব?</button>
+        <button type="button" onclick="askAiQuick('দাম কত?')" class="rounded-full bg-cream hover:bg-warmBorder/70 text-forest px-2.5 py-1 font-bold">🏷️ দাম কত?</button>
+        <button type="button" onclick="askAiQuick('অর্ডার করতে চাই')" class="rounded-full bg-burnt text-white px-2.5 py-1 font-bold">✅ অর্ডার করতে চাই</button>
+      </div>
+
+      <div class="p-3 bg-white flex gap-2">
+        <input id="aiChatInput" type="text" onkeydown="if(event.key==='Enter') sendAiChat()" placeholder="আপনার প্রশ্ন লিখুন (যেমন: দাম কত? / COD আছে?)..." class="flex-1 rounded-xl border border-warmBorder bg-offwhite px-3 py-2.5 text-xs focus:border-forest focus:bg-white focus:outline-none" />
+        <button type="button" onclick="sendAiChat()" class="rounded-xl bg-forest hover:bg-forestDark text-white px-4 py-2.5 text-xs font-bold shrink-0">পাঠান</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Shopping Cart & 1-Click Checkout Drawer -->
   <div id="cartDrawer" class="fixed inset-0 z-[120] hidden bg-black/55 backdrop-blur-xs flex justify-end">
     <div class="bg-white w-full max-w-md h-full overflow-y-auto shadow-2xl flex flex-col">
       <div class="p-4 bg-forest text-white flex items-center justify-between sticky top-0 z-10">
-        <div>
-          <h3 class="font-bold text-base">🛍️ আপনার শপিং ব্যাগ ও দ্রুত চেকআউট</h3>
-          <p class="text-[11px] text-cream/80">ব্যাচ-ভেরিফায়েড ১০০% অথেনটিক স্কিনকেয়ার</p>
-        </div>
+        <h3 class="font-bold text-sm">🛍️ আপনার শপিং ব্যাগ ও দ্রুত চেকআউট</h3>
         <button onclick="closeDrawer('cartDrawer')" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 font-bold">✕</button>
       </div>
       <div id="cartDrawerBody" class="p-4 space-y-4 flex-1 text-xs"></div>
+    </div>
+  </div>
+
+  <!-- AI Skincare Routine Finder Quiz Modal -->
+  <div id="skinQuizModal" class="fixed inset-0 z-[155] hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[88vh] overflow-y-auto p-5 sm:p-6 shadow-2xl border border-warmBorder space-y-4 text-xs">
+      <div class="flex items-center justify-between border-b border-warmBorder pb-3">
+        <div>
+          <div class="text-[10px] font-en font-extrabold text-burnt uppercase tracking-wider">Smart Skincare Match</div>
+          <h3 class="font-extrabold text-forest text-lg">🧬 AI স্কিনকেয়ার রুটিন ফাইন্ডার</h3>
+        </div>
+        <button onclick="closeModal('skinQuizModal')" class="w-8 h-8 rounded-full bg-cream font-bold">✕</button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label class="font-bold text-forest block mb-1.5">১. আপনার ত্বকের ধরন কী?</label>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <label class="cursor-pointer rounded-xl border border-warmBorder p-2.5 text-center font-bold has-[:checked]:bg-forest has-[:checked]:text-white"><input type="radio" name="qzType" value="oily" checked class="hidden" />তৈলাক্ত (Oily)</label>
+            <label class="cursor-pointer rounded-xl border border-warmBorder p-2.5 text-center font-bold has-[:checked]:bg-forest has-[:checked]:text-white"><input type="radio" name="qzType" value="dry" class="hidden" />শুষ্ক (Dry)</label>
+            <label class="cursor-pointer rounded-xl border border-warmBorder p-2.5 text-center font-bold has-[:checked]:bg-forest has-[:checked]:text-white"><input type="radio" name="qzType" value="combo" class="hidden" />মিশ্র (Combo)</label>
+            <label class="cursor-pointer rounded-xl border border-warmBorder p-2.5 text-center font-bold has-[:checked]:bg-forest has-[:checked]:text-white"><input type="radio" name="qzType" value="sensitive" class="hidden" />সংবেদনশীল</label>
+          </div>
+        </div>
+        <div>
+          <label class="font-bold text-forest block mb-1.5">২. ত্বকের প্রধান লক্ষ্য বা সমস্যা কী?</label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="cursor-pointer rounded-xl border border-warmBorder p-2.5 text-center font-bold has-[:checked]:bg-burnt has-[:checked]:text-white"><input type="radio" name="qzGoal" value="spot" checked class="hidden" />✨ কালচে দাগ ও অসম টোন</label>
+            <label class="cursor-pointer rounded-xl border border-warmBorder p-2.5 text-center font-bold has-[:checked]:bg-burnt has-[:checked]:text-white"><input type="radio" name="qzGoal" value="hydration" class="hidden" />💧 শুষ্কতা ও আর্দ্রতা</label>
+            <label class="cursor-pointer rounded-xl border border-warmBorder p-2.5 text-center font-bold has-[:checked]:bg-burnt has-[:checked]:text-white"><input type="radio" name="qzGoal" value="sun" class="hidden" />☀️ রোদ ও ট্যান সুরক্ষা</label>
+            <label class="cursor-pointer rounded-xl border border-warmBorder p-2.5 text-center font-bold has-[:checked]:bg-burnt has-[:checked]:text-white"><input type="radio" name="qzGoal" value="cleansing" class="hidden" />🫧 গভীর পরিষ্কার ও অয়েল কন্ট্রোল</label>
+          </div>
+        </div>
+        <button onclick="runSkinQuizRecommendation()" class="w-full rounded-xl bg-forest hover:bg-forestDark text-white py-3 font-extrabold shadow transition">✨ আমার ব্যক্তিগত স্কিনকেয়ার রুটিন দেখুন</button>
+      </div>
+
+      <div id="skinQuizResult" class="space-y-2.5"></div>
+      <p class="text-[10px] text-slate-500">সতর্কতা: এটি সাধারণ স্কিনকেয়ার রুটিন পরামর্শ—কোনো চিকিৎসা পরামর্শ নয়। নতুন পণ্য ব্যবহারের আগে প্যাচ টেস্ট করে নিন।</p>
+    </div>
+  </div>
+
+  <!-- Wishlist Drawer -->
+  <div id="wishlistDrawer" class="fixed inset-0 z-[125] hidden bg-black/55 backdrop-blur-xs flex justify-end">
+    <div class="bg-white w-full max-w-sm h-full overflow-y-auto shadow-2xl flex flex-col">
+      <div class="p-4 bg-forest text-white flex items-center justify-between sticky top-0 z-10">
+        <h3 class="font-bold text-sm">❤️ আপনার পছন্দের তালিকা (Wishlist)</h3>
+        <button onclick="closeDrawer('wishlistDrawer')" class="w-8 h-8 rounded-full bg-white/15 font-bold">✕</button>
+      </div>
+      <div id="wishlistDrawerBody" class="p-4 space-y-3 flex-1 text-xs"></div>
     </div>
   </div>
 
@@ -336,7 +476,7 @@
   <!-- Admin Login Modal (Quick Demo PIN + Live Supabase Email/Password) -->
   <div id="pinModal" class="fixed inset-0 z-[160] hidden bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-warmBorder text-center space-y-4">
-      <span class="zuk-logo-slot inline-flex w-14 h-14 mx-auto"></span>
+      <span class="zuk-logo-slot inline-flex w-16 h-16 mx-auto rounded-full bg-white p-0 overflow-hidden shadow-sm"></span>
       <div>
         <h3 class="font-bold text-forest text-lg">শোরুম POS ও ERP লগইন</h3>
         <p class="text-xs text-slate-500 mt-0.5">লাইভ নিরাপত্তার জন্য Supabase অ্যাকাউন্ট অথবা প্রিভিউ ডেমো পিন ব্যবহার করুন</p>
@@ -348,8 +488,8 @@
       </div>
 
       <div id="adminPinPanel" class="space-y-3">
-        <p class="text-[11px] text-slate-500">ডেমো পিন: <strong class="font-en text-burnt">1234</strong> (লাইভে গেলে ERP থেকে এটি লক করা যাবে)</p>
-        <input id="adminPinInput" type="password" maxlength="6" placeholder="••••" onkeydown="if(event.key==='Enter') verifyAdminPin()" class="w-full text-center tracking-[0.5em] text-xl font-bold rounded-xl border border-warmBorder py-2.5 focus:border-forest focus:outline-none" />
+        <p id="pinHintText" class="text-[11px] text-slate-500">ডিফল্ট পিন: <strong class="font-en text-burnt">1234</strong> (ERP থেকে যেকোনো সময় পরিবর্তন করা যাবে)</p>
+        <input id="adminPinInput" type="password" autocomplete="new-password" maxlength="20" placeholder="••••" onkeydown="if(event.key==='Enter') verifyAdminPin()" class="w-full text-center tracking-[0.35em] text-xl font-bold rounded-xl border border-warmBorder py-2.5 focus:border-forest focus:outline-none" />
       </div>
 
       <div id="adminEmailPanel" class="hidden space-y-2.5 text-left text-xs">
@@ -474,28 +614,6 @@
     </div>
   </div>
 
-  <!-- AI Skincare Chat Modal -->
-  <div id="aiChatModal" class="fixed inset-0 z-[150] hidden bg-black/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-3 sm:p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-warmBorder overflow-hidden flex flex-col max-h-[82vh]">
-      <div class="bg-forest text-white p-4 flex items-center justify-between">
-        <div>
-          <h3 class="font-bold text-sm">✨ ZUKHRUF AI স্কিনকেয়ার পরামর্শ</h3>
-          <p class="text-[11px] text-cream/80">আপনার ত্বকের ধরন অনুযায়ী সঠিক রুটিন জানুন</p>
-        </div>
-        <button onclick="closeModal('aiChatModal')" class="w-8 h-8 rounded-full bg-white/15 font-bold">✕</button>
-      </div>
-      <div id="aiChatMessages" class="p-4 space-y-2.5 overflow-y-auto flex-1 text-xs bg-offwhite">
-        <div class="rounded-2xl bg-white border border-warmBorder p-3 text-slate-700 leading-relaxed">
-          আসসালামু আলাইকুম! 🌿 আমি ZUKHRUF স্কিনকেয়ার গাইড। আপনার ত্বক কি <strong>তৈলাক্ত (Oily)</strong>, <strong>শুষ্ক (Dry)</strong>, <strong>ব্রণ/দাগযুক্ত</strong> নাকি <strong>সানস্ক্রিন</strong> খুঁজছেন? নিচে লিখুন, আমি সঠিক পণ্য সাজেস্ট করছি।
-        </div>
-      </div>
-      <div class="p-3 bg-white border-t border-warmBorder flex gap-2">
-        <input id="aiChatInput" placeholder="যেমন: আমার ত্বক শুষ্ক / সানস্ক্রিন চাই..." onkeydown="if(event.key==='Enter') sendAiChat()" class="flex-1 rounded-xl border border-warmBorder px-3 py-2 text-xs focus:border-forest focus:outline-none" />
-        <button onclick="sendAiChat()" class="rounded-xl bg-forest hover:bg-forestDark text-white px-4 py-2 text-xs font-bold">পাঠান</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Legal / Policy Info Modal -->
   <div id="policyModal" class="fixed inset-0 z-[150] hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-warmBorder space-y-4">
@@ -519,27 +637,34 @@
     'use strict';
 
     // -----------------------------------------------------------------------
-    // 1. GLOBAL APPLICATION STATE (ZUKHRUF STORE + POS + A-TO-Z ERP)
+    // 1. CENTRAL APPLICATION STATE (STOREFRONT + POS + ERP + CRM + PIXEL)
     // -----------------------------------------------------------------------
     const STATE = {
-      adminPin: '1234',
       customLogoSrc: '',
+      hostedLogoUrl: '',
+      adminPin: '1234',
       adminUnlocked: false,
       adminLoginMode: 'pin',
       authUser: null,
       activeErpTab: 'pos',
+      activeBranchId: 'BR-01',
       activeCategory: 'সব প্রোডাক্ট',
       activeHeroIndex: 0,
       heroTimer: null,
-      activeBranchId: 'BR-01',
-      activeAiCallOrderId: null,
+      brandCarouselIndex: 0,
+      brandCarouselPaused: false,
+      brandCarouselTimer: null,
       activeLandingProductId: null,
+      chatContextProductId: null,
+      activeAiCallOrderId: null,
       scannerMode: 'pos',
       html5QrInstance: null,
       supabaseClient: null,
       cart: [],
       posCart: [],
+      wishlist: [],
       recentOrderTimestamps: {},
+      blacklist: ['01700000000'],
       config: {
         deliveryDhaka: 60,
         deliveryOutside: 120,
@@ -549,10 +674,11 @@
         bankAccName: 'Zukhruf',
         bankAccNo: '2050 311 01 00242000',
         bankBranch: 'Motijheel, Routing Number: 125274245',
-        metaPixelId: '1539782367330817', // Official Zukhrufbd pixel ID
-        capiAccessToken: '', // Stored securely in ERP / localStorage / Supabase (never hardcoded in public GitHub)
+        metaPixelId: '1539782367330817',
+        capiAccessToken: '',
         capiTestEventCode: '',
         capiEndpointUrl: '',
+        geminiApiKey: '',
         ga4Id: 'G-ZUKHRUF2026',
         supabaseUrl: 'https://exxlpulmdjitjeedrutp.supabase.co',
         supabaseKey: 'sb_publishable_ZLn2bLe_8vOwxKZioDRThA_Rf5x1k9O',
@@ -579,253 +705,219 @@
           status: 'Active'
         }
       ],
+      wallets: { cash: 4200, bkash: 1710, bank: 0, codPending: 1630 },
       banners: [
         {
-          id: 'bn1',
-          tag: 'ব্যাচ-ভেরিফায়েড অথেনটিক স্কিনকেয়ার • ZUKHRUF',
-          title: 'ত্বকের যত্নে আপসহীন বিশ্বাস — ১০০% আসল স্কিনকেয়ার।',
-          subtitle: 'নকল পণ্যের ঝুঁকি এড়িয়ে সরাসরি সোর্সিং ও ব্যাচ কোড যাচাইকৃত সিরাম, ক্লিনজার, ময়েশ্চারাইজার ও সানস্ক্রিন।',
-          cta: 'কালেকশন দেখুন',
-          bg: 'from-[#143B2B] via-[#1B4D38] to-[#0D2A1E]',
-          image: ''
-        },
-        {
-          id: 'bn2',
+          id: 'bn_1',
           tag: 'ডিসেম্বর স্পেশাল কালেকশন • শোরুম ও অনলাইন',
           title: 'শীতের শুষ্কতায় গভীর আর্দ্রতা ও ন্যাচারাল গ্লো।',
           subtitle: 'COSRX, AXIS-Y, Beauty of Joseon এবং Dr. Althea-এর বাছাইকৃত অরিজিনাল পণ্য এখন স্টকে।',
           cta: 'অফার দেখুন',
-          bg: 'from-[#143B2B] via-[#2B3D2C] to-[#7C3610]',
+          bg: 'from-[#143B2B] via-[#1B4A35] to-[#5E3515]',
           image: ''
         },
         {
-          id: 'bn3',
-          tag: 'টিকাটুলি ফিজিক্যাল শোরুম • ঢাকা',
-          title: 'সরাসরি শোরুমে এসে ব্যাচ দেখে কেনার সুবিধা।',
-          subtitle: 'ঢাকার ভেতরে ৳৬০ ও সারা দেশে ৳১২০ ক্যাশ অন ডেলিভারি। পার্সেল হাতে পেয়ে যাচাই করে পেমেন্ট করুন।',
-          cta: 'ব্যাচ যাচাই করুন',
-          bg: 'from-[#0D2A1E] via-[#143B2B] to-[#235942]',
-          image: ''
-        },
-        {
-          id: 'bn4',
+          id: 'bn_2',
           tag: 'K-BEAUTY AUTHENTIC CURATION',
           title: 'কোরিয়ান ও গ্লোবাল ডার্মাটোলজিস্ট ব্র্যান্ড।',
           subtitle: 'সংবেদনশীল ও তৈলাক্ত ত্বকের জন্য হালকা, নিরাপদ ও উপাদান-যাচাইকৃত স্কিনকেয়ার রুটিন।',
           cta: 'সিরাম দেখুন',
-          bg: 'from-[#1D4032] via-[#143B2B] to-[#3A281A]',
+          bg: 'from-[#143B2B] via-[#16412F] to-[#3B2616]',
           image: ''
         },
         {
-          id: 'bn5',
-          tag: 'SUN PROTECTION ESSENTIALS',
-          title: 'প্রতিদিনের রোদ থেকে ত্বকের নিরাপদ সুরক্ষা।',
-          subtitle: 'হোয়াইট কাস্ট ছাড়া লাইটওয়েট SPF50+ সানস্ক্রিন কালেকশন—সব ধরনের ত্বকের জন্য উপযোগী।',
+          id: 'bn_3',
+          tag: '১০০% ব্যাচ ও মেয়াদ যাচাইকৃত',
+          title: 'ত্বকের যত্নে আপসহীন বিশ্বাস — নকল পণ্যের ঝুঁকিমুক্ত।',
+          subtitle: 'প্রতিটি পণ্যের বক্সের ব্যাচ কোড ওয়েবসাইটে যাচাই করে তবেই ক্যাশ অন ডেলিভারিতে পেমেন্ট করুন।',
+          cta: 'কালেকশন দেখুন',
+          bg: 'from-[#0D2A1E] via-[#143B2B] to-[#1E563F]',
+          image: ''
+        },
+        {
+          id: 'bn_4',
+          tag: 'DAILY SUN PROTECTION',
+          title: 'হোয়াইট-কাস্টহীন হালকা কোরিয়ান সানস্ক্রিন।',
+          subtitle: 'রোদ ও ট্যান থেকে দৈনন্দিন সুরক্ষায় SPF50+ PA++++ ভেরিফায়েড সানস্ক্রিন কালেকশন।',
           cta: 'সানস্ক্রিন দেখুন',
-          bg: 'from-[#143B2B] via-[#22543D] to-[#943E10]',
+          bg: 'from-[#143B2B] via-[#214B35] to-[#8C3E12]',
           image: ''
         },
         {
-          id: 'bn6',
-          tag: 'TRUST-FIRST GUARANTEE',
-          title: 'প্রতিটি পণ্যে স্পষ্ট উপাদান ও সঠিক ব্যবহারবিধি।',
-          subtitle: 'কোনো অতিরঞ্জিত দাবি নয়—সঠিক তথ্য জেনে, প্যাচ টেস্ট করে নিশ্চিন্তে আপনার স্কিনকেয়ার বেছে নিন।',
-          cta: 'এখনই শপিং করুন',
-          bg: 'from-[#0F2F22] via-[#143B2B] to-[#1E4A37]',
+          id: 'bn_5',
+          tag: 'ফিজিক্যাল শোরুম • টিকাটুলি, ঢাকা',
+          title: 'সরাসরি শোরুমে এসে দেখে ও যাচাই করে কিনুন।',
+          subtitle: 'আমাদের টিকাটুলি শোরুম ও অনলাইন স্টোর—উভয় জায়গায় একই অফিশিয়াল প্রাইস ও ব্যাচ গ্যারান্টি।',
+          cta: 'প্রোডাক্ট দেখুন',
+          bg: 'from-[#0F3123] via-[#1A4B37] to-[#4A2D14]',
+          image: ''
+        },
+        {
+          id: 'bn_6',
+          tag: 'সারা বাংলাদেশে দ্রুত হোম ডেলিভারি',
+          title: 'ঢাকার ভেতরে ৳৬০ ও সারা দেশে ৳১২০ ক্যাশ অন ডেলিভারি।',
+          subtitle: 'অর্ডার কনফার্ম হলেই দ্রুত Pathao ও Steadfast কুরিয়ারে নিরাপদ প্যাকেজিংয়ে ডেলিভারি।',
+          cta: 'অর্ডার করুন',
+          bg: 'from-[#143B2B] via-[#1D4E39] to-[#6B3310]',
           image: ''
         }
       ],
       products: [
         {
           id: 'p1',
-          sku: 'ZUK-COS-92',
-          barcode: '8809598450011',
+          sku: 'ZUK-COS-092',
+          barcode: '8809416470009',
           brand: 'COSRX',
           category: 'Moisturizer',
-          name: 'COSRX Advanced Snail 92 All in One Cream (100g)',
+          name: 'COSRX Advanced Snail 92 All in One Cream (100ml)',
           batch: 'COS-2026-92B',
-          expiry: '2028-04-30',
-          costPrice: 1220,
+          expiry: '2028-05-15',
+          costPrice: 1180,
           regularPrice: 1850,
           price: 1650,
-          stock: 20,
+          stock: 18,
           image: '',
-          ingredients: 'Snail Secretion Filtrate (92%), Betaine, Caprylic/Capric Triglyceride, Sodium Hyaluronate, Allantoin, Panthenol, Adenosine, Arginine',
-          usage: 'ক্লিনজিং ও টোনার ব্যবহারের পর পরিমাণমতো ক্রিম চোখ ও ঠোঁটের চারপাশ বাদ দিয়ে পুরো মুখে ও গলায় লাগান এবং হালকা ট্যাপ করুন। দিনের বেলায় সানস্ক্রিন ব্যবহার করুন।'
+          ingredients: 'Snail Secretion Filtrate 92%, Betaine, Sodium Hyaluronate, Panthenol, Allantoin',
+          usage: 'ক্লিনজার ও সিরাম ব্যবহারের পর পরিমিত ক্রিম নিয়ে পুরো মুখে হালকাভাবে ম্যাসাজ করে লাগান। সকাল ও রাতে ব্যবহারযোগ্য।'
         },
         {
           id: 'p2',
-          sku: 'ZUK-AXY-50',
-          barcode: '8809634610055',
+          sku: 'ZUK-AXY-050',
+          barcode: '8809634610063',
           brand: 'AXIS-Y',
           category: 'Serum',
           name: 'AXIS-Y Dark Spot Correcting Glow Serum (50ml)',
           batch: 'AXY-2026-50G',
-          expiry: '2028-02-28',
-          costPrice: 1050,
+          expiry: '2028-04-20',
+          costPrice: 1020,
           regularPrice: 1650,
           price: 1450,
-          stock: 16,
+          stock: 22,
           image: '',
-          ingredients: 'Niacinamide (5%), Squalane, Hippophae Rhamnoides (Sea Buckthorn) Fruit Extract, Rice Bran Extract, Papaya Extract, Calendula Extract, Sodium Hyaluronate',
-          usage: 'মুখ পরিষ্কার ও টোনারের পর পরিমাণমতো সিরাম নিয়ে কালচে দাগ বা পুরো মুখে আলতোভাবে লাগান। দিনের বেলায় ময়েশ্চারাইজার ও সানস্ক্রিন ব্যবহার করুন।'
+          ingredients: 'Niacinamide 5%, Squalane, Sea Buckthorn, Rice Bran, Papaya Extract, Calendula',
+          usage: 'ত্বক পরিষ্কার করে ২-৩ ফোঁটা সিরাম নিয়ে কালচে দাগ বা পুরো মুখে আলতোভাবে লাগান। দিনে অবশ্যই সানস্ক্রিন ব্যবহার করুন।'
         },
         {
           id: 'p3',
-          sku: 'ZUK-BOJ-50',
+          sku: 'ZUK-BOJ-041',
           barcode: '8809738312636',
           brand: 'Beauty of Joseon',
           category: 'Sunscreen',
           name: 'Beauty of Joseon Relief Sun: Rice + Probiotics SPF50+ PA++++ (50ml)',
           batch: 'BOJ-2026-41K',
-          expiry: '2028-06-15',
-          costPrice: 980,
-          regularPrice: 1500,
+          expiry: '2028-07-10',
+          costPrice: 950,
+          regularPrice: 1550,
           price: 1350,
-          stock: 18,
+          stock: 25,
           image: '',
-          ingredients: 'Oryza Sativa (Rice) Extract (30%), Grain Fermented Extracts, Niacinamide, Adenosine, Green Tea Leaf Extract, Vitamin E',
-          usage: 'স্কিনকেয়ারের শেষ ধাপে রোদে যাওয়ার ১৫-২০ মিনিট আগে ২ আঙুল পরিমাণ সানস্ক্রিন মুখ ও গলায় সমানভাবে লাগান। প্রতি ২-৩ ঘণ্টা পর পুনরায় ব্যবহার করুন।'
+          ingredients: 'Rice Extract 30%, Grain Probiotics Complex, Niacinamide, Adenosine, Vitamin E',
+          usage: 'রোদে বের হওয়ার ১৫-২০ মিনিট আগে দুই আঙুল পরিমাণ সানস্ক্রিন মুখ ও গলায় লাগান। ২-৩ ঘণ্টা পরপর রি-অ্যাপ্লাই করুন।'
         },
         {
           id: 'p4',
-          sku: 'ZUK-CRV-236',
+          sku: 'ZUK-CRV-019',
           barcode: '3337875597357',
           brand: 'CeraVe',
           category: 'Cleanser',
           name: 'CeraVe Foaming Facial Cleanser for Normal to Oily Skin (236ml)',
           batch: 'CRV-2026-19U',
-          expiry: '2027-11-30',
-          costPrice: 1380,
-          regularPrice: 1900,
+          expiry: '2028-03-30',
+          costPrice: 1280,
+          regularPrice: 1950,
           price: 1750,
-          stock: 11,
+          stock: 14,
           image: '',
-          ingredients: 'Ceramides (NP, AP, EOP), Niacinamide, Hyaluronic Acid, Glycerin, Gentle Surfactants (Fragrance-Free)',
-          usage: 'কুসুম গরম পানি দিয়ে মুখ ভিজিয়ে পরিমাণমতো ক্লিনজার নিয়ে ৩০ সেকেন্ড আলতোভাবে ম্যাসাজ করুন এবং পরিষ্কার পানি দিয়ে ধুয়ে ফেলুন।'
+          ingredients: '3 Essential Ceramides (1, 3, 6-II), Niacinamide, Hyaluronic Acid, Fragrance-Free',
+          usage: 'ভেজা ত্বকে অল্প ক্লিনজার নিয়ে ৩০-৬০ সেকেন্ড আলতোভাবে ফেনা তৈরি করে পরিষ্কার পানি দিয়ে ধুয়ে ফেলুন।'
         },
         {
           id: 'p5',
-          sku: 'ZUK-SKN-100',
+          sku: 'ZUK-SKN-073',
           barcode: '8809576261141',
           brand: 'SKIN1004',
           category: 'Serum',
           name: 'SKIN1004 Madagascar Centella Tone Brightening Capsule Ampoule (100ml)',
           batch: 'SKN-2026-73M',
-          expiry: '2028-05-20',
-          costPrice: 1420,
+          expiry: '2028-08-18',
+          costPrice: 1320,
           regularPrice: 2050,
           price: 1850,
-          stock: 14,
+          stock: 12,
           image: '',
-          ingredients: 'Centella Asiatica Extract (77%), Niacinamide (4%), Tranexamic Acid (2%), Madecassoside Capsules, 3-O-Ethyl Ascorbic Acid',
-          usage: 'টোনারের পর ড্রপার দিয়ে ২-৩ ফোঁটা অ্যাম্পিউল মুখে লাগিয়ে ক্যাপসুলগুলো মিশে যাওয়া পর্যন্ত আলতোভাবে ট্যাপ করুন।'
+          ingredients: 'Centella Asiatica Extract 77%, Niacinamide 4%, Tranexamic Acid 2%, Madecassoside',
+          usage: 'টোনার ব্যবহারের পর ৩-৪ ফোঁটা অ্যাম্পিউল মুখে দিয়ে হালকা থাপড়ে শোষণ হতে দিন।'
         },
         {
           id: 'p6',
-          sku: 'ZUK-ALV-135',
-          barcode: '4806518330012',
-          brand: 'Dr. Alvin',
-          category: 'Soap & Body',
-          name: 'Dr. Alvin Kojic Acid Soap — Professional Skin Care Formula',
-          batch: 'ALV-2026-12D',
-          expiry: '2027-12-31',
-          costPrice: 480,
-          regularPrice: 850,
-          price: 700,
-          stock: 25,
+          sku: 'ZUK-COS-088',
+          barcode: '8809416470016',
+          brand: 'COSRX',
+          category: 'Serum',
+          name: 'COSRX Advanced Snail 96 Mucin Power Essence (100ml)',
+          batch: 'COS-2026-88A',
+          expiry: '2028-06-25',
+          costPrice: 1080,
+          regularPrice: 1690,
+          price: 1490,
+          stock: 20,
           image: '',
-          ingredients: 'Kojic Acid, Coconut Oil, Glycerin, Sodium Lactate, Purified Water',
-          usage: 'হাতে ফেনা তৈরি করে মুখে সর্বোচ্চ ৩০ সেকেন্ড হালকা ম্যাসাজ করে ধুয়ে ফেলুন। এরপর অবশ্যই ময়েশ্চারাইজার এবং দিনের বেলায় সানস্ক্রিন ব্যবহার করুন।'
+          ingredients: 'Snail Secretion Filtrate 96%, Betaine, Panthenol, Arginine, Sodium Hyaluronate',
+          usage: 'হালকা ভেজা ত্বকে ১-২ পাম্প এসেন্স নিয়ে মুখে আলতোভাবে লাগান এবং এরপর ময়েশ্চারাইজার ব্যবহার করুন।'
         },
         {
           id: 'p7',
-          sku: 'ZUK-VAS-20',
-          barcode: '8712561482011',
+          sku: 'ZUK-VAS-007',
+          barcode: '305210042240',
           brand: 'Vaseline',
           category: 'Lip & Foot Care',
-          name: 'Vaseline Lip Therapy Cocoa Butter Tin (20g)',
-          batch: 'VAS-2026-20C',
-          expiry: '2028-01-15',
+          name: 'Vaseline Lip Therapy Cocoa Butter Mini Jar (7g)',
+          batch: 'VAS-2026-07C',
+          expiry: '2028-09-12',
           costPrice: 210,
           regularPrice: 380,
           price: 320,
-          stock: 30,
+          stock: 35,
           image: '',
-          ingredients: 'Triple-Purified Petrolatum, Theobroma Cacao (Cocoa) Seed Butter, Natural Aroma',
-          usage: 'শুষ্ক ও ফাটা ঠোঁটের যত্নে প্রয়োজন অনুযায়ী দিনে ও রাতে ঘুমানোর আগে আলতোভাবে ঠোঁটে লাগান।'
+          ingredients: 'Triple-Purified Petroleum Jelly, Cocoa Seed Butter, Shea Butter',
+          usage: 'শুষ্ক ও ফাটা ঠোঁটে দিন-রাত প্রয়োজনমতো হালকা করে লাগান।'
         },
         {
           id: 'p8',
-          sku: 'ZUK-KVB-80',
-          barcode: '6971234500802',
-          brand: 'Kovboy Beauty',
+          sku: 'ZUK-BNM-032',
+          barcode: '8850722014512',
+          brand: 'Banana Milk',
           category: 'Lip & Foot Care',
-          name: 'Banana Milk Cracked Heel & Foot Cream (80g)',
-          batch: 'KVB-2026-80B',
-          expiry: '2027-10-30',
-          costPrice: 180,
-          regularPrice: 400,
+          name: 'Banana Milk Cracked Heel & Foot Repair Cream (50g)',
+          batch: 'BNM-2026-32F',
+          expiry: '2028-02-28',
+          costPrice: 195,
+          regularPrice: 390,
           price: 320,
-          stock: 22,
+          stock: 28,
           image: '',
-          ingredients: 'Banana Fruit Extract, Milk Protein, Glycerin, Shea Butter, Vitamin E',
-          usage: 'প্রতি রাতে পা ধুয়ে ভালো করে মুছে গোড়ালিতে ক্রিম ম্যাসাজ করুন এবং সুতির মোজা পরে ঘুমান।'
+          ingredients: 'Banana Peel Extract, Olive Oil, Vitamin E, Shea Butter, Glycerin',
+          usage: 'রাতে পা পরিষ্কার করে মুছে গোড়ালিতে ভালোভাবে ম্যাসাজ করুন।'
         }
       ],
       reviews: [
-        { name: 'তানজিলা আক্তার', city: 'ধানমন্ডি, ঢাকা', batch: 'COS-2026-92B', text: 'বক্সের গায়ে থাকা ব্যাচ কোড ওয়েবসাইটে চেক করে কনফার্ম হয়েছি। প্যাকেজিং ও ডেলিভারি সার্ভিস খুবই প্রফেশনাল।' },
-        { name: 'ফারহানা ইসলাম', city: 'চট্টগ্রাম', batch: 'BOJ-2026-41K', text: 'আগে অনলাইনে সানস্ক্রিন কিনতে ভয় লাগত। ZUKHRUF থেকে নিয়ে মেয়াদ ও সোর্সিং দেখে নিশ্চিন্তে ব্যবহার করছি।' },
-        { name: 'রাফিয়া সুলতানা', city: 'উত্তরা, ঢাকা', batch: 'CRV-2026-19U', text: 'খুব দ্রুত ডেলিভারি পেয়েছি এবং ক্যাশ অন ডেলিভারিতে পার্সেল চেক করে পেমেন্ট করার সুবিধাটা দারুণ লেগেছে।' }
-      ],
-      orders: [
         {
-          id: 'ZUK-261201',
-          date: '2026-12-06 10:15',
-          source: 'Online Store',
-          branchId: 'BR-01',
-          branchName: 'টিকাটুলি মেইন শোরুম',
-          customerName: 'ফারজানা আক্তার',
-          phone: '01711223344',
-          address: 'বাড়ি ১২, রোড ৫, বনশ্রী, ঢাকা',
-          area: 'dhaka',
-          paymentMethod: 'COD',
-          trxId: '',
-          items: [{ id: 'p1', name: 'COSRX Advanced Snail 92 All in One Cream (100g)', qty: 1, price: 1650, costPrice: 1220 }],
-          subtotal: 1650,
-          deliveryFee: 60,
-          discount: 0,
-          total: 1710,
-          status: 'AI Call Confirmed (1)',
-          courier: 'Pathao',
-          consignmentId: 'PTH-482910',
-          risk: 'Low Risk',
-          pixelPurchaseSent: true,
-          needsCallback: false
+          name: 'তানজিলা আক্তার',
+          city: 'ধানমন্ডি, ঢাকা',
+          batch: 'COS-2026-92B',
+          text: 'বক্সের গায়ে থাকা ব্যাচ কোড ওয়েবসাইটে চেক করে কনফার্ম হয়েছি। প্যাকেজিং ও ডেলিভারি সার্ভিস খুবই প্রফেশনাল।'
         },
         {
-          id: 'ZUK-261202',
-          date: '2026-12-06 11:30',
-          source: '1-Click Landing',
-          branchId: 'BR-01',
-          branchName: 'টিকাটুলি মেইন শোরুম',
-          customerName: 'সাদিয়া ইসলাম',
-          phone: '01819445566',
-          address: 'জিন্দাবাজার, সিলেট',
-          area: 'outside',
-          paymentMethod: 'bKash',
-          trxId: 'BKS982341A',
-          items: [{ id: 'p2', name: 'AXIS-Y Dark Spot Correcting Glow Serum (50ml)', qty: 1, price: 1450, costPrice: 1050 }],
-          subtotal: 1450,
-          deliveryFee: 120,
-          discount: 0,
-          total: 1570,
-          status: 'Pending AI Call',
-          courier: 'Awaiting Verification',
-          consignmentId: '',
-          risk: 'Low Risk',
-          pixelPurchaseSent: false,
-          needsCallback: false
+          name: 'ফারহানা ইসলাম',
+          city: 'চট্টগ্রাম',
+          batch: 'BOJ-2026-41K',
+          text: 'আগে অনলাইনে সানস্ক্রিন কিনতে ভয় লাগত। ZUKHRUF থেকে নিয়ে মেয়াদ ও সোর্সিং দেখে নিশ্চিন্তে ব্যবহার করছি।'
+        },
+        {
+          name: 'রাফিয়া সুলতানা',
+          city: 'উত্তরা, ঢাকা',
+          batch: 'CRV-2026-19U',
+          text: 'খুব দ্রুত ডেলিভারি পেয়েছি এবং ক্যাশ অন ডেলিভারিতে পার্সেল চেক করে পেমেন্ট করার সুবিধাটা দারুণ লেগেছে।'
         }
       ],
       customers: [
@@ -838,9 +930,9 @@
           orderCount: 2,
           totalSpent: 3200,
           lastOrderDate: '2026-12-06',
-          lastProduct: 'COSRX Advanced Snail 92 All in One Cream (100g)',
-          history: ['COSRX Advanced Snail 92 All in One Cream (100g)', 'Beauty of Joseon Relief Sun SPF50+'],
-          note: 'নিয়মিত ক্রেতা'
+          lastProduct: 'COSRX Advanced Snail 92 All in One Cream (100ml)',
+          history: ['COSRX Advanced Snail 92 All in One Cream (100ml)', 'Beauty of Joseon Relief Sun SPF50+'],
+          note: 'শুষ্ক ত্বক — নিয়মিত ক্রেতা'
         },
         {
           phone: '01819445566',
@@ -856,53 +948,249 @@
           note: 'সিলেট অনলাইন ক্রেতা'
         }
       ],
-      expenses: [
-        { id: 'EX-01', date: '2026-12-06', category: 'Facebook / Meta Ads', note: 'ডিসেম্বর স্কিনকেয়ার ক্যাম্পেইন', amount: 650, wallet: 'bkash' },
-        { id: 'EX-02', date: '2026-12-06', category: 'প্যাকেজিং ও স্টিকার', note: 'বাবল র‍্যাপ ও ZUKHRUF বক্স', amount: 300, wallet: 'cash' }
+      orders: [
+        {
+          id: 'ZUK-261201',
+          date: '2026-12-06 10:15',
+          source: 'Online Store',
+          branchId: 'BR-01',
+          branchName: 'টিকাটুলি মেইন শোরুম',
+          customerName: 'ফারজানা আক্তার',
+          phone: '01711223344',
+          address: 'বাড়ি ১২, রোড ৫, বনশ্রী, ঢাকা',
+          area: 'dhaka',
+          paymentMethod: 'bKash',
+          trxId: 'BKH902184',
+          items: [{ id: 'p1', name: 'COSRX Advanced Snail 92 All in One Cream (100ml)', price: 1650, costPrice: 1180, qty: 1 }],
+          subtotal: 1650,
+          deliveryFee: 60,
+          discount: 0,
+          total: 1710,
+          status: 'AI Call Confirmed (1)',
+          courier: 'Pathao',
+          consignmentId: 'PTH-849201',
+          risk: 'Low Risk',
+          pixelPurchaseSent: true,
+          needsCallback: false
+        },
+        {
+          id: 'ZUK-261202',
+          date: '2026-12-06 11:40',
+          source: '1-Click Landing',
+          branchId: 'BR-01',
+          branchName: 'টিকাটুলি মেইন শোরুম',
+          customerName: 'সাদিয়া ইসলাম',
+          phone: '01819445566',
+          address: 'জিন্দাবাজার, সিলেট',
+          area: 'outside',
+          paymentMethod: 'COD',
+          trxId: '',
+          items: [{ id: 'p2', name: 'AXIS-Y Dark Spot Correcting Glow Serum (50ml)', price: 1450, costPrice: 1020, qty: 1 }],
+          subtotal: 1450,
+          deliveryFee: 120,
+          discount: 0,
+          total: 1570,
+          status: 'Pending AI Call',
+          courier: 'Awaiting Verification',
+          consignmentId: '',
+          risk: 'Low Risk',
+          pixelPurchaseSent: false,
+          needsCallback: false
+        }
       ],
-      wallets: {
-        cash: 4500,
-        bkash: 1570,
-        bank: 0,
-        codPending: 1710
-      },
-      blacklist: ['01700000000'],
+      expenses: [
+        {
+          id: 'EX-101',
+          date: '2026-12-06',
+          category: 'Facebook / Meta Ads',
+          note: 'Winter Skincare Carousel Campaign',
+          amount: 1200,
+          wallet: 'bank'
+        },
+        {
+          id: 'EX-102',
+          date: '2026-12-06',
+          category: 'প্যাকেজিং ও স্টিকার',
+          note: 'বাবেল র‍্যাপ ও ZUKHRUF থার্মাল রোল',
+          amount: 450,
+          wallet: 'cash'
+        }
+      ],
       pixelEvents: [
-        { time: '10:15:22', event: 'Purchase', orderId: 'ZUK-261201', channel: 'Pixel + CAPI', note: 'ভেরিফায়েড অর্ডার কনফার্ম (৳1,710)' }
+        {
+          time: '10:15:22',
+          event: 'Purchase',
+          orderId: 'ZUK-261201',
+          channel: 'Pixel + CAPI',
+          note: 'ভেরিফায়েড অর্ডার কনফার্ম (৳1,710) — Meta-তে পাঠানো হয়েছে'
+        }
       ]
     };
 
     // -----------------------------------------------------------------------
-    // 2. CORE UTILITIES (BRAND LOGO, CURRENCY, TOAST, CLIPBOARD, MODALS)
+    // 2. CORE UTILITIES (CLEAN ROUND EMBLEM LOGO, FAVICON, CURRENCY, MODALS)
     // -----------------------------------------------------------------------
-    function getOfficialLogoSvg() {
-      if (STATE.customLogoSrc) {
-        return `<img src="${STATE.customLogoSrc}" alt="ZUKHRUF" class="w-full h-full object-contain rounded-full" />`;
-      }
+    function buildRoundEmblemSvg(uid = '0') {
       return `
-        <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ZUKHRUF Official Logo">
+        <svg viewBox="0 0 200 200" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="ZUKHRUF Official Round Emblem">
           <defs>
-            <linearGradient id="zukGreenRing" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#1E5941"/>
-              <stop offset="50%" stop-color="#143B2B"/>
-              <stop offset="100%" stop-color="#0B2218"/>
+            <!-- Glossy 3D Metallic Emerald Outer Ring Gradients -->
+            <linearGradient id="zrRing_${uid}" x1="10%" y1="8%" x2="90%" y2="92%">
+              <stop offset="0%" stop-color="#1D6E43"/>
+              <stop offset="22%" stop-color="#072D18"/>
+              <stop offset="48%" stop-color="#1F7A4A"/>
+              <stop offset="76%" stop-color="#052111"/>
+              <stop offset="100%" stop-color="#175D38"/>
             </linearGradient>
-            <linearGradient id="zukOrangeMark" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="#E8651E"/>
-              <stop offset="55%" stop-color="#B95017"/>
-              <stop offset="100%" stop-color="#8A3509"/>
+            <linearGradient id="zrRimHi_${uid}" x1="15%" y1="0%" x2="85%" y2="100%">
+              <stop offset="0%" stop-color="#6EE7B7" stop-opacity="0.78"/>
+              <stop offset="35%" stop-color="#042010" stop-opacity="0.1"/>
+              <stop offset="70%" stop-color="#A7F3D0" stop-opacity="0.62"/>
+              <stop offset="100%" stop-color="#02150A" stop-opacity="0.45"/>
             </linearGradient>
+            <radialGradient id="zrGlint_${uid}" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+              <stop offset="42%" stop-color="#FEF08A" stop-opacity="0.82"/>
+              <stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/>
+            </radialGradient>
+
+            <!-- Glossy 3D Fiery-Orange Twin-Curve Flame Gradients -->
+            <linearGradient id="zrOrangeTop_${uid}" x1="18%" y1="12%" x2="82%" y2="88%">
+              <stop offset="0%" stop-color="#FF9A28"/>
+              <stop offset="32%" stop-color="#EC5C08"/>
+              <stop offset="72%" stop-color="#C83E00"/>
+              <stop offset="100%" stop-color="#8C2300"/>
+            </linearGradient>
+            <linearGradient id="zrOrangeBot_${uid}" x1="82%" y1="88%" x2="18%" y2="12%">
+              <stop offset="0%" stop-color="#FF9A28"/>
+              <stop offset="32%" stop-color="#EC5C08"/>
+              <stop offset="72%" stop-color="#C83E00"/>
+              <stop offset="100%" stop-color="#8C2300"/>
+            </linearGradient>
+            <radialGradient id="zrCrestShine_${uid}" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFF7ED" stop-opacity="0.95"/>
+              <stop offset="50%" stop-color="#FDBA74" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#FB923C" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="zrShadow_${uid}" x="-12%" y="-12%" width="124%" height="124%">
+              <feDropShadow dx="0" dy="2.5" stdDeviation="2.2" flood-color="#4A1700" flood-opacity="0.3"/>
+            </filter>
           </defs>
-          <circle cx="60" cy="60" r="54" fill="#FFFFFF" stroke="url(#zukGreenRing)" stroke-width="6.5"/>
-          <path d="M28 33 C42 40, 62 35, 86 33 C92 43, 87 56, 70 61 C61 63, 46 62, 39 58 C53 56, 67 55, 73 48 C61 45, 42 48, 28 33 Z" fill="url(#zukOrangeMark)"/>
-          <path d="M92 87 C78 80, 58 85, 34 87 C28 77, 33 64, 50 59 C59 57, 74 58, 81 62 C67 64, 53 65, 47 72 C59 75, 78 72, 92 87 Z" fill="url(#zukOrangeMark)"/>
+
+          <!-- Pure White Circular Base + Thick 3D Metallic Emerald Outer Ring (NO TEXT INSIDE) -->
+          <circle cx="100" cy="100" r="95" fill="#FFFFFF"/>
+          <circle cx="100" cy="100" r="90.5" fill="none" stroke="#031A0D" stroke-width="11.5"/>
+          <circle cx="100" cy="100" r="90.5" fill="none" stroke="url(#zrRing_${uid})" stroke-width="9.2"/>
+          <circle cx="100" cy="100" r="90.5" fill="none" stroke="url(#zrRimHi_${uid})" stroke-width="2.6"/>
+
+          <!-- Bright Specular Glints Matching Official 3D Emerald Ring -->
+          <ellipse cx="147" cy="24" rx="15" ry="4.4" transform="rotate(30 147 24)" fill="url(#zrGlint_${uid})"/>
+          <ellipse cx="12" cy="94" rx="4.6" ry="16" transform="rotate(3 12 94)" fill="url(#zrGlint_${uid})"/>
+          <ellipse cx="38" cy="166" rx="14" ry="4.2" transform="rotate(42 38 166)" fill="url(#zrGlint_${uid})"/>
+          <ellipse cx="187" cy="108" rx="3.8" ry="12" transform="rotate(-6 187 108)" fill="url(#zrGlint_${uid})" opacity="0.65"/>
+
+          <!-- Bold 3D Fiery-Orange Symmetrical Sweeping Z Flame Emblem (Fills Round Shape Cleanly) -->
+          <g filter="url(#zrShadow_${uid})">
+            <!-- Upper Flame Wave -->
+            <path d="M36 41 C34 64, 52 75, 86 75 C114 75, 130 78, 130 91 C130 102, 118 110, 99 114 C132 114, 156 93, 156 71 C156 50, 137 44, 108 44 C88 44, 75 47, 62 43 C70 53, 84 57, 102 58 C68 61, 47 56, 36 41 Z" fill="url(#zrOrangeTop_${uid})" stroke="#7C1E00" stroke-width="1.4" stroke-linejoin="round"/>
+            <!-- Glossy Specular Crest & Edge Highlights on Upper Wave -->
+            <ellipse cx="139" cy="56" rx="11" ry="5" transform="rotate(36 139 56)" fill="url(#zrCrestShine_${uid})"/>
+            <path d="M74 48 C96 48, 122 46, 138 54 C147 59, 151 67, 149 78" fill="none" stroke="#FFE4BE" stroke-width="2.6" stroke-linecap="round" opacity="0.72"/>
+            <path d="M40 50 C48 63, 66 68, 98 68" fill="none" stroke="#FFD6A0" stroke-width="2" stroke-linecap="round" opacity="0.58"/>
+
+            <!-- Lower 180-Degree Symmetrical Flame Wave -->
+            <g transform="rotate(180 100 100)">
+              <path d="M36 41 C34 64, 52 75, 86 75 C114 75, 130 78, 130 91 C130 102, 118 110, 99 114 C132 114, 156 93, 156 71 C156 50, 137 44, 108 44 C88 44, 75 47, 62 43 C70 53, 84 57, 102 58 C68 61, 47 56, 36 41 Z" fill="url(#zrOrangeBot_${uid})" stroke="#7C1E00" stroke-width="1.4" stroke-linejoin="round"/>
+              <ellipse cx="139" cy="56" rx="11" ry="5" transform="rotate(36 139 56)" fill="url(#zrCrestShine_${uid})" opacity="0.82"/>
+              <path d="M74 48 C96 48, 122 46, 138 54 C147 59, 151 67, 149 78" fill="none" stroke="#FFE4BE" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
+              <path d="M40 50 C48 63, 66 68, 98 68" fill="none" stroke="#FFD6A0" stroke-width="2" stroke-linecap="round" opacity="0.52"/>
+            </g>
+          </g>
         </svg>`;
     }
 
+    function getOfficialLogoSvg(uid = '0') {
+      const imgSrc = STATE.customLogoSrc || STATE.hostedLogoUrl;
+      if (imgSrc) {
+        return `<img src="${imgSrc}" alt="ZUKHRUF Official Round Emblem" onerror="this.onerror=null;this.parentNode.innerHTML=buildRoundEmblemSvg('${uid}');" class="w-full h-full object-contain rounded-full block bg-white" />`;
+      }
+      return buildRoundEmblemSvg(uid);
+    }
+
+    function probeHostedLogo() {
+      try {
+        if (STATE.customLogoSrc) return;
+        if (!window.location.protocol.startsWith('http')) return;
+        const testImg = new Image();
+        testImg.onload = () => {
+          STATE.hostedLogoUrl = './logo.png';
+          renderAllLogos();
+        };
+        testImg.src = './logo.png';
+      } catch (e) {}
+    }
+
+    function updateFavicon(url) {
+      const target = url || STATE.customLogoSrc || STATE.hostedLogoUrl || ('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(buildRoundEmblemSvg('fav').trim()));
+      const fav = document.getElementById('zukFavicon');
+      const apple = document.getElementById('zukAppleIcon');
+      if (fav) {
+        fav.type = target.startsWith('data:image/svg') ? 'image/svg+xml' : 'image/png';
+        fav.href = target;
+      }
+      if (apple) apple.href = target;
+    }
+
     function renderAllLogos() {
-      document.querySelectorAll('.zuk-logo-slot').forEach(el => {
-        el.innerHTML = getOfficialLogoSvg();
+      document.querySelectorAll('.zuk-logo-slot').forEach((el, idx) => {
+        el.innerHTML = getOfficialLogoSvg('s' + idx);
       });
+      updateFavicon();
+    }
+
+    // Smooth Header Brand Tagline Carousel Controls
+    const BRAND_CAROUSEL_COUNT = 4;
+
+    function updateBrandCarouselUI() {
+      const track = document.getElementById('brandTextCarouselTrack');
+      const dotsWrap = document.getElementById('brandCarouselDots');
+      if (track) {
+        track.style.transform = `translateY(-${STATE.brandCarouselIndex * 18}px)`;
+      }
+      if (dotsWrap) {
+        Array.from(dotsWrap.children).forEach((dot, idx) => {
+          dot.className = idx === STATE.brandCarouselIndex
+            ? 'h-1 w-4 rounded-full bg-burnt transition-all'
+            : 'h-1 w-1.5 rounded-full bg-forest/25 hover:bg-forest/50 transition-all';
+        });
+      }
+    }
+
+    function goToBrandCarouselSlide(index) {
+      STATE.brandCarouselIndex = ((index % BRAND_CAROUSEL_COUNT) + BRAND_CAROUSEL_COUNT) % BRAND_CAROUSEL_COUNT;
+      updateBrandCarouselUI();
+    }
+
+    function nextBrandCarouselSlide() {
+      goToBrandCarouselSlide(STATE.brandCarouselIndex + 1);
+    }
+
+    function pauseBrandCarousel() {
+      STATE.brandCarouselPaused = true;
+    }
+
+    function resumeBrandCarousel() {
+      STATE.brandCarouselPaused = false;
+    }
+
+    function initBrandTextCarousel() {
+      updateBrandCarouselUI();
+      clearInterval(STATE.brandCarouselTimer);
+      STATE.brandCarouselTimer = setInterval(() => {
+        if (!STATE.brandCarouselPaused && !document.getElementById('storefrontView')?.classList.contains('hidden')) {
+          nextBrandCarouselSlide();
+        }
+      }, 3200);
     }
 
     function formatBDT(num) {
@@ -989,11 +1277,8 @@
               </div>
             </div>
             <div class="hidden md:flex md:col-span-4 justify-end">
-              <div class="rounded-3xl bg-white/10 border border-white/20 backdrop-blur-sm p-5 text-center space-y-2 max-w-[230px]">
-                <span class="zuk-logo-slot w-16 h-16 inline-flex mx-auto bg-white rounded-full p-1 shadow-lg"></span>
-                <div class="font-en font-extrabold text-sm tracking-widest">ZUKHRUF AUTHENTIC</div>
-                <div class="text-[11px] text-cream/85">১০০% ব্যাচ ও মেয়াদ যাচাইকৃত</div>
-                <div class="text-[11px] font-en font-bold text-amber-200">Hotline: 01344625350</div>
+              <div class="rounded-full bg-white/10 border border-white/25 backdrop-blur-sm p-3.5 shadow-2xl">
+                <span class="zuk-logo-slot w-40 h-40 lg:w-44 lg:h-44 inline-flex items-center justify-center bg-white rounded-full p-0 shadow-xl overflow-hidden"></span>
               </div>
             </div>
           </div>
@@ -1029,10 +1314,39 @@
       `).join('');
     }
 
+    function clearStoreSearch() {
+      const inp = document.getElementById('storeSearchInput');
+      if (inp) inp.value = '';
+      STATE.activeCategory = 'সব প্রোডাক্ট';
+      renderCategories();
+      renderCatalog();
+    }
+
+    function guardSearchAutofill() {
+      const inp = document.getElementById('storeSearchInput');
+      if (!inp) return;
+      const val = (inp.value || '').trim();
+      if (!val) return;
+      // If browser autofilled a long numeric ID/phone/pixel number that matches no product, clear it automatically
+      if (/^\d{6,}$/.test(val)) {
+        const hasMatch = STATE.products.some(p => (p.barcode || '').includes(val) || (p.batch || '').includes(val));
+        if (!hasMatch) {
+          inp.value = '';
+          renderCatalog();
+        }
+      }
+    }
+
     function renderCatalog() {
       const grid = document.getElementById('productGrid');
       if (!grid) return;
-      const q = (document.getElementById('storeSearchInput')?.value || '').trim().toLowerCase();
+      const searchEl = document.getElementById('storeSearchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      const q = (searchEl?.value || '').trim().toLowerCase();
+      if (clearBtn) {
+        if (q) clearBtn.classList.remove('hidden');
+        else clearBtn.classList.add('hidden');
+      }
       const filtered = STATE.products.filter(p => {
         const matchCat = STATE.activeCategory === 'সব প্রোডাক্ট' || p.category === STATE.activeCategory;
         const matchQ = !q || p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.batch.toLowerCase().includes(q);
@@ -1040,22 +1354,26 @@
       });
 
       if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-full rounded-3xl bg-white border border-warmBorder p-10 text-center text-sm text-slate-500">কোনো প্রোডাক্ট পাওয়া যায়নি। অন্য নাম দিয়ে খুঁজুন।</div>`;
+        grid.innerHTML = `<div class="col-span-full rounded-3xl bg-white border border-warmBorder p-10 text-center space-y-3"><div class="text-sm text-slate-500">কোনো প্রোডাক্ট পাওয়া যায়নি। অন্য নাম দিয়ে খুঁজুন।</div><button type="button" onclick="clearStoreSearch()" class="rounded-full bg-forest hover:bg-forestDark text-white px-5 py-2 text-xs font-bold shadow transition">🔄 সব প্রোডাক্ট দেখুন</button></div>`;
         return;
       }
 
       grid.innerHTML = filtered.map(p => {
         const inStock = p.stock > 0;
         const hasDiscount = p.regularPrice && p.regularPrice > p.price;
+        const isWished = STATE.wishlist.includes(p.id);
         return `
           <article class="rounded-3xl bg-white border border-warmBorder overflow-hidden shadow-xs hover:shadow-md transition flex flex-col">
-            <div onclick="openProductDetail('${p.id}')" class="cursor-pointer relative aspect-[4/3] bg-cream overflow-hidden">
-              ${getProductThumbHtml(p)}
-              <span class="absolute top-2.5 left-2.5 rounded-full bg-white/95 border border-warmBorder px-2.5 py-0.5 text-[10px] font-en font-bold text-forest shadow-xs">Batch: ${p.batch}</span>
-              ${hasDiscount ? `<span class="absolute bottom-2.5 left-2.5 rounded-full bg-burnt text-white px-2.5 py-0.5 text-[10px] font-bold shadow">সাশ্রয় ${formatBDT(p.regularPrice - p.price)}</span>` : ''}
+            <div class="relative aspect-[4/3] bg-cream overflow-hidden">
+              <div onclick="openOneClickLanding('${p.id}')" class="cursor-pointer w-full h-full">
+                ${getProductThumbHtml(p)}
+              </div>
+              <span class="absolute top-2.5 left-2.5 rounded-full bg-white/95 border border-warmBorder px-2.5 py-0.5 text-[10px] font-en font-bold text-forest shadow-xs pointer-events-none">Batch: ${p.batch}</span>
+              <button onclick="toggleWishlist('${p.id}')" title="পছন্দের তালিকায় রাখুন" class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white/95 border border-warmBorder flex items-center justify-center text-xs shadow-xs hover:scale-105 transition">${isWished ? '❤️' : '🤍'}</button>
+              ${hasDiscount ? `<span class="absolute bottom-2.5 left-2.5 rounded-full bg-burnt text-white px-2.5 py-0.5 text-[10px] font-bold shadow pointer-events-none">সাশ্রয় ${formatBDT(p.regularPrice - p.price)}</span>` : ''}
             </div>
             <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-3">
-              <div onclick="openProductDetail('${p.id}')" class="cursor-pointer space-y-1">
+              <div onclick="openOneClickLanding('${p.id}')" class="cursor-pointer space-y-1">
                 <div class="flex items-center justify-between gap-1 text-[10px] font-en font-bold uppercase">
                   <span class="text-burnt">${p.brand}</span>
                   <span class="text-slate-400">${p.category}</span>
@@ -1075,7 +1393,7 @@
 
                 <div class="grid grid-cols-2 gap-1.5">
                   <button ${inStock ? '' : 'disabled'} onclick="addToCart('${p.id}')" class="rounded-xl bg-cream hover:bg-warmBorder/80 border border-warmBorder text-forest py-2 text-[11px] sm:text-xs font-bold disabled:opacity-40 transition">🛍️ ব্যাগে যোগ</button>
-                  <button ${inStock ? '' : 'disabled'} onclick="openOneClickLanding('${p.id}')" class="rounded-xl bg-burnt hover:bg-burntDark text-white py-2 text-[11px] sm:text-xs font-bold disabled:opacity-40 transition">অর্ডার করুন</button>
+                  <button ${inStock ? '' : 'disabled'} onclick="openOneClickLanding('${p.id}')" class="rounded-xl bg-burnt hover:bg-burntDark text-white py-2 text-[11px] sm:text-xs font-bold disabled:opacity-40 transition">দেখুন ও অর্ডার</button>
                 </div>
               </div>
             </div>
@@ -1315,50 +1633,199 @@
 
     function openOneClickLanding(productId) {
       const p = STATE.products.find(x => x.id === productId);
-      if (!p || p.stock <= 0) return;
+      if (!p) return;
       STATE.activeLandingProductId = productId;
+      STATE.chatContextProductId = productId;
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.set('product', p.id);
+        window.history.replaceState({}, '', u.toString());
+      } catch (e) {}
+
+      logPixelEvent('ViewContent', p.id, 'Meta Pixel', `অ্যাড ল্যান্ডিং ভিজিট: ${p.name}`, { content_ids: [p.id], content_type: 'product', value: p.price, currency: 'BDT' });
+
       document.getElementById('storefrontView').classList.add('hidden');
       document.getElementById('adminView').classList.add('hidden');
       document.getElementById('landingView').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
+      const inStock = p.stock > 0;
+      const hasDiscount = p.regularPrice && p.regularPrice > p.price;
+      const ingredientPills = (p.ingredients || '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 6);
+      const upsellProducts = STATE.products.filter(x => x.id !== p.id && x.stock > 0).slice(0, 2);
       const lpItems = [{ id: p.id, name: p.name, price: p.price, costPrice: p.costPrice, qty: 1 }];
+
       document.getElementById('landingContent').innerHTML = `
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-          <div class="rounded-3xl bg-white border border-warmBorder p-5 space-y-4 shadow-sm">
-            <div class="aspect-square rounded-2xl overflow-hidden border border-warmBorder">${getProductThumbHtml(p, true)}</div>
-            <div class="space-y-2 text-xs">
-              <div class="flex items-center justify-between">
-                <span class="font-en font-bold text-burnt uppercase">${p.brand}</span>
-                <span class="rounded-full bg-cream px-2.5 py-0.5 font-en font-bold text-forest">Batch: ${p.batch}</span>
+        <!-- Self-Serve Value Strip: নিজেই দেখবে • নিজেই বুঝবে • নিজেই অর্ডার করবে -->
+        <div class="grid grid-cols-3 gap-2 mb-5 text-center text-[11px] sm:text-xs">
+          <div class="rounded-2xl bg-white border border-warmBorder p-2.5 font-bold text-forest">👀 নিজেই দেখুন</div>
+          <div class="rounded-2xl bg-white border border-warmBorder p-2.5 font-bold text-forest">💡 নিজেই বুঝুন</div>
+          <div class="rounded-2xl bg-forest text-white p-2.5 font-bold">🛒 নিজেই অর্ডার করুন</div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left 7 Cols: Product Photo, Price, Tabs (Description / Ingredients / Usage / Reviews) & Instant AI Box -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="rounded-3xl bg-white border border-warmBorder p-4 sm:p-5 space-y-4 shadow-sm">
+              <div class="relative aspect-[4/3] sm:aspect-square rounded-2xl overflow-hidden border border-warmBorder bg-cream">
+                ${getProductThumbHtml(p, true)}
+                <span class="absolute top-3 left-3 rounded-full bg-white/95 border border-warmBorder px-3 py-1 text-[11px] font-en font-bold text-forest shadow-xs">✓ Batch: ${p.batch}</span>
+                ${hasDiscount ? `<span class="absolute bottom-3 left-3 rounded-full bg-burnt text-white px-3 py-1 text-xs font-bold shadow">🔥 সাশ্রয় ${formatBDT(p.regularPrice - p.price)}</span>` : ''}
               </div>
-              <h1 class="text-xl font-extrabold text-forest">${p.name}</h1>
-              <div class="flex items-baseline gap-2 font-en">
-                <span class="text-2xl font-extrabold text-forest">${formatBDT(p.price)}</span>
-                ${p.regularPrice > p.price ? `<span class="text-sm text-slate-400 line-through">${formatBDT(p.regularPrice)}</span>` : ''}
+
+              <div class="space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="rounded-full bg-cream border border-warmBorder px-3 py-0.5 text-[11px] font-en font-extrabold text-burnt uppercase">${p.brand} • ${p.category}</span>
+                  <span class="text-xs font-bold ${inStock ? 'text-emerald-700' : 'text-rose-600'}">${inStock ? '✓ স্টকে আছে (দ্রুত ডেলিভারি)' : '❌ স্টক শেষ'}</span>
+                </div>
+                <h1 class="text-xl sm:text-2xl font-extrabold text-forest leading-snug">${p.name}</h1>
+
+                <div class="flex flex-wrap items-baseline justify-between gap-2 pt-1">
+                  <div class="flex items-baseline gap-2.5 font-en">
+                    <span class="text-3xl font-extrabold text-forest">${formatBDT(p.price)}</span>
+                    ${hasDiscount ? `<span class="text-base text-slate-400 line-through">${formatBDT(p.regularPrice)}</span>` : ''}
+                  </div>
+                  <div class="text-xs font-bold text-amber-500">★★★★★ <span class="text-slate-600 font-sans">(৪.৯/৫ ভেরিফায়েড রেটিং)</span></div>
+                </div>
               </div>
-              <div class="rounded-xl bg-offwhite p-3 border border-warmBorder">
-                <div class="font-bold text-forest mb-1">🧪 মূল উপাদান:</div>
-                <p class="font-en text-[11px] text-slate-600">${p.ingredients}</p>
-              </div>
-              <div class="rounded-xl bg-offwhite p-3 border border-warmBorder">
-                <div class="font-bold text-forest mb-1">📋 ব্যবহারবিধি:</div>
-                <p class="text-slate-700">${p.usage}</p>
+
+              <!-- Highlight Ingredient Chips (Just like Modern Skincare Ad Pages) -->
+              ${ingredientPills.length ? `
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                ${ingredientPills.map(ing => `<span class="rounded-full bg-cream/90 border border-warmBorder px-2.5 py-1 text-[11px] font-en font-semibold text-forest">🌿 ${ing}</span>`).join('')}
+              </div>` : ''}
+
+              <!-- Interactive Info Tabs: Description | Ingredients | Usage | Reviews -->
+              <div class="pt-2">
+                <div class="grid grid-cols-4 gap-1 bg-offwhite p-1 rounded-2xl border border-warmBorder text-[11px] sm:text-xs font-bold">
+                  <button type="button" id="lpTabBtn_desc" onclick="switchLandingInfoTab('desc')" class="rounded-xl py-2 bg-forest text-white transition">বিবরণ</button>
+                  <button type="button" id="lpTabBtn_ing" onclick="switchLandingInfoTab('ing')" class="rounded-xl py-2 text-forest hover:bg-cream transition">উপাদান</button>
+                  <button type="button" id="lpTabBtn_use" onclick="switchLandingInfoTab('use')" class="rounded-xl py-2 text-forest hover:bg-cream transition">ব্যবহারবিধি</button>
+                  <button type="button" id="lpTabBtn_rev" onclick="switchLandingInfoTab('rev')" class="rounded-xl py-2 text-forest hover:bg-cream transition">রিভিউ ⭐</button>
+                </div>
+
+                <div id="lpTabPanel_desc" class="mt-3 rounded-2xl bg-offwhite border border-warmBorder p-4 text-xs text-slate-700 space-y-2 leading-relaxed">
+                  <div class="font-bold text-forest">✨ পণ্যের মূল তথ্য:</div>
+                  <p><strong>${p.name}</strong> — সরাসরি যাচাইকৃত সোর্স থেকে সংগৃহীত এবং অফিশিয়াল ব্যাচ কোড (<strong class="font-en text-forest">${p.batch}</strong>) ও মেয়াদ (<strong class="font-en">${p.expiry}</strong>) নিশ্চিতকৃত।</p>
+                  <ul class="list-disc pl-5 space-y-1">
+                    <li>ঢাকার ভেতরে ডেলিভারি চার্জ মাত্র <strong>৳${STATE.config.deliveryDhaka}</strong> এবং ঢাকার বাইরে <strong>৳${STATE.config.deliveryOutside}</strong>।</li>
+                    <li>সম্পূর্ণ ক্যাশ অন ডেলিভারি—পার্সেল হাতে পেয়ে ব্যাচ কোড যাচাই করে পেমেন্ট করুন।</li>
+                    <li>সরাসরি দেখে কিনতে ভিজিট করুন: <strong>টিকাটুলি শোরুম, ঢাকা</strong>।</li>
+                  </ul>
+                </div>
+
+                <div id="lpTabPanel_ing" class="hidden mt-3 rounded-2xl bg-offwhite border border-warmBorder p-4 text-xs space-y-2">
+                  <div class="font-bold text-forest">🧪 যাচাইকৃত মূল উপাদান (Key Ingredients):</div>
+                  <p class="font-en text-[11px] text-slate-700 leading-relaxed">${p.ingredients || 'অফিশিয়াল প্যাকেজিং অনুযায়ী যাচাইকৃত'}</p>
+                </div>
+
+                <div id="lpTabPanel_use" class="hidden mt-3 rounded-2xl bg-offwhite border border-warmBorder p-4 text-xs space-y-2 leading-relaxed">
+                  <div class="font-bold text-forest">📋 সঠিক ব্যবহারবিধি:</div>
+                  <p class="text-slate-700">${p.usage || 'ত্বক পরিষ্কার করে পরিমিত ব্যবহার করুন।'}</p>
+                  <div class="rounded-xl bg-amber-50 border border-amber-200 p-2.5 text-[11px] text-burnt font-semibold">⚠️ সতর্কতা: যেকোনো নতুন স্কিনকেয়ার পণ্য প্রথমবার ব্যবহারের আগে কানের পেছনে বা চোয়ালের নিচে প্যাচ টেস্ট করে নিন।</div>
+                </div>
+
+                <div id="lpTabPanel_rev" class="hidden mt-3 space-y-2.5 text-xs">
+                  ${STATE.reviews.map(r => `
+                    <div class="rounded-2xl bg-offwhite border border-warmBorder p-3.5 space-y-1">
+                      <div class="flex items-center justify-between">
+                        <strong class="text-forest">${r.name} • ${r.city}</strong>
+                        <span class="text-amber-500">★★★★★</span>
+                      </div>
+                      <p class="text-slate-700">“${r.text}”</p>
+                      <div class="text-[10px] font-en font-bold text-emerald-700">✓ Verified Order • Batch ${r.batch}</div>
+                    </div>`).join('')}
+                </div>
               </div>
             </div>
+
+            <!-- Inline 24/7 AI Instant Q&A Widget (Zero Inbox Fatigue!) -->
+            <div class="rounded-3xl bg-gradient-to-br from-forest to-forestDark text-white p-4 sm:p-5 shadow-md space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-[10px] font-en font-bold text-emerald-300 uppercase tracking-wider">● 24/7 Instant AI Support</div>
+                  <h3 class="font-extrabold text-sm sm:text-base">কোনো প্রশ্ন আছে? AI সাথে সাথেই উত্তর দেবে ⚡</h3>
+                </div>
+                <button onclick="openAiAssistant('${p.id}')" class="rounded-full bg-burnt hover:bg-burntDark text-white px-3.5 py-2 text-xs font-bold shrink-0 shadow">💬 AI চ্যাট খুলুন</button>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-[11px]">
+                <button onclick="openAiAssistant('${p.id}', 'এই প্রোডাক্টের দাম ও ডেলিভারি চার্জ কত?')" class="rounded-full bg-white/15 hover:bg-white/25 px-3 py-1.5 font-semibold">🏷️ দাম ও ডেলিভারি কত?</button>
+                <button onclick="openAiAssistant('${p.id}', 'COD আছে এবং কবে ডেলিভারি পাব?')" class="rounded-full bg-white/15 hover:bg-white/25 px-3 py-1.5 font-semibold">🚚 COD ও ডেলিভারি সময়?</button>
+                <button onclick="openAiAssistant('${p.id}', 'এটার মূল উপাদান ও ব্যবহারবিধি কী?')" class="rounded-full bg-white/15 hover:bg-white/25 px-3 py-1.5 font-semibold">🧪 উপাদান ও ব্যবহারবিধি?</button>
+                <button onclick="openAiAssistant('${p.id}', 'অর্ডার করতে চাই')" class="rounded-full bg-emerald-500 hover:bg-emerald-600 text-white px-3 py-1.5 font-bold">✅ AI দিয়ে অর্ডার করুন</button>
+              </div>
+            </div>
+
+            <!-- Smart Upsell: Frequently Bought Together -->
+            ${upsellProducts.length ? `
+            <div class="rounded-3xl bg-white border border-warmBorder p-4 space-y-3">
+              <div class="font-bold text-forest text-sm">✨ একসাথে রুটিনে দারুণ মানায় (আরও যোগ করুন):</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${upsellProducts.map(up => `
+                  <div class="rounded-2xl bg-offwhite border border-warmBorder p-3 flex items-center justify-between gap-2 text-xs">
+                    <div class="min-w-0">
+                      <div class="font-bold text-forest truncate">${up.name}</div>
+                      <div class="font-en font-extrabold text-burnt">${formatBDT(up.price)}</div>
+                    </div>
+                    <button onclick="addToCart('${up.id}');addToCart('${p.id}');openCartDrawer();" class="shrink-0 rounded-xl bg-forest text-white px-3 py-1.5 font-bold">+ কম্বো</button>
+                  </div>`).join('')}
+              </div>
+            </div>` : ''}
           </div>
 
-          <div class="rounded-3xl bg-white border border-warmBorder p-5 shadow-sm">
-            <h2 class="font-extrabold text-forest text-lg mb-3">⚡ সরাসরি অর্ডার ফর্ম (১-ক্লিক COD)</h2>
-            ${buildCheckoutFormHtml('lp', lpItems)}
+          <!-- Right 5 Cols: 1-Click Direct Self-Serve Order Form -->
+          <div id="lpOrderBox" class="lg:col-span-5 rounded-3xl bg-white border-2 border-forest/20 p-5 shadow-md sticky top-20">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-extrabold text-forest text-lg">⚡ সরাসরি অর্ডার করুন</h2>
+              <span class="rounded-full bg-emerald-100 text-emerald-800 px-2.5 py-0.5 text-[10px] font-bold">ক্যাশ অন ডেলিভারি</span>
+            </div>
+            ${inStock ? buildCheckoutFormHtml('lp', lpItems) : `<div class="rounded-2xl bg-rose-50 border border-rose-200 p-4 text-center text-xs font-bold text-rose-700">দুঃখিত, এই পণ্যটি বর্তমানে স্টকে নেই। রিস্টক জানতে 01344625350 নম্বরে মেসেজ দিন।</div>`}
+          </div>
+        </div>
+
+        <!-- Sticky Mobile Bottom Order Bar -->
+        <div class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-warmBorder p-2.5 flex items-center justify-between gap-2 lg:hidden shadow-2xl">
+          <div class="pl-1">
+            <div class="text-[10px] text-slate-500 font-bold">সর্বমোট মূল্য</div>
+            <div class="font-en text-lg font-extrabold text-forest leading-none">${formatBDT(p.price)}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="openAiAssistant('${p.id}')" class="rounded-xl bg-cream border border-warmBorder text-forest px-3 py-2.5 text-xs font-bold">🤖 AI প্রশ্ন</button>
+            <button onclick="document.getElementById('lpOrderBox')?.scrollIntoView({behavior:'smooth'})" class="rounded-xl bg-burnt text-white px-5 py-2.5 text-xs font-extrabold shadow">🛒 অর্ডার করুন</button>
           </div>
         </div>`;
       renderAllLogos();
     }
 
+    function switchLandingInfoTab(tabKey) {
+      ['desc', 'ing', 'use', 'rev'].forEach(k => {
+        const btn = document.getElementById(`lpTabBtn_${k}`);
+        const panel = document.getElementById(`lpTabPanel_${k}`);
+        if (!btn || !panel) return;
+        if (k === tabKey) {
+          btn.className = 'rounded-xl py-2 bg-forest text-white transition';
+          panel.classList.remove('hidden');
+        } else {
+          btn.className = 'rounded-xl py-2 text-forest hover:bg-cream transition';
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
     function closeLandingView() {
       document.getElementById('landingView').classList.add('hidden');
       document.getElementById('storefrontView').classList.remove('hidden');
+      STATE.chatContextProductId = null;
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.delete('product');
+        window.history.replaceState({}, '', u.toString());
+      } catch (e) {}
+    }
+
+    function getShareableProductAdUrl(productId) {
+      const origin = (window.location.origin && window.location.origin.startsWith('http')) ? window.location.origin : 'https://www.zukhruf.shop';
+      return `${origin}/?product=${encodeURIComponent(productId)}`;
     }
 
     function validateAntiFakeOrder(rawPhone) {
@@ -1520,26 +1987,352 @@
     }
 
     // -----------------------------------------------------------------------
-    // 5. BATCH VERIFICATION, ORDER TRACKING, POLICIES & AI CHAT
+    // 5B. VOICE SEARCH, WISHLIST, AI SKIN ROUTINE QUIZ & 24/7 AI SALES AGENT
     // -----------------------------------------------------------------------
+    function startVoiceSearch() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast('আপনার ব্রাউজারে ভয়েস সার্চ সাপোর্ট নেই—সার্চ বক্সে লিখে খুঁজুন।', true);
+        return;
+      }
+      try {
+        const rec = new SpeechRec();
+        rec.lang = 'bn-BD';
+        rec.interimResults = false;
+        showToast('🎤 এখন বলুন... (যেমন: সিরাম, সানস্ক্রিন, COSRX)');
+        rec.onresult = (ev) => {
+          const transcript = ev.results?.[0]?.[0]?.transcript || '';
+          const inp = document.getElementById('storeSearchInput');
+          if (inp && transcript) {
+            inp.value = transcript;
+            renderCatalog();
+            showToast(`🔍 খোঁজা হচ্ছে: "${transcript}"`);
+          }
+        };
+        rec.onerror = () => showToast('ভয়েস শোনা যায়নি—আবার চেষ্টা করুন।', true);
+        rec.start();
+      } catch (e) {
+        showToast('মাইক্রোফোন পারমিশন দিন।', true);
+      }
+    }
+
+    function toggleWishlist(productId) {
+      if (STATE.wishlist.includes(productId)) {
+        STATE.wishlist = STATE.wishlist.filter(id => id !== productId);
+        showToast('পছন্দের তালিকা থেকে সরানো হয়েছে।');
+      } else {
+        STATE.wishlist.unshift(productId);
+        showToast('❤️ পছন্দের তালিকায় যুক্ত হয়েছে!');
+      }
+      try { localStorage.setItem('zuk_wishlist', JSON.stringify(STATE.wishlist)); } catch (e) {}
+      updateWishlistBadge();
+      renderCatalog();
+    }
+
+    function updateWishlistBadge() {
+      const b = document.getElementById('wishlistCountBadge');
+      if (!b) return;
+      b.textContent = String(STATE.wishlist.length);
+      if (STATE.wishlist.length > 0) b.classList.remove('hidden');
+      else b.classList.add('hidden');
+    }
+
+    function openWishlistDrawer() {
+      const body = document.getElementById('wishlistDrawerBody');
+      const items = STATE.products.filter(p => STATE.wishlist.includes(p.id));
+      if (!items.length) {
+        body.innerHTML = `<div class="rounded-2xl bg-offwhite border border-warmBorder p-8 text-center space-y-2"><div class="text-3xl">🤍</div><div class="font-bold text-forest">পছন্দের তালিকা খালি</div><p class="text-slate-500">যেকোনো প্রোডাক্টের ❤️ বাটনে ক্লিক করে সেভ করুন।</p></div>`;
+      } else {
+        body.innerHTML = items.map(p => `
+          <div class="rounded-2xl bg-offwhite border border-warmBorder p-3 flex items-center justify-between gap-2">
+            <div onclick="closeDrawer('wishlistDrawer');openOneClickLanding('${p.id}');" class="cursor-pointer min-w-0">
+              <div class="font-bold text-forest truncate">${p.name}</div>
+              <div class="font-en font-extrabold text-burnt mt-0.5">${formatBDT(p.price)}</div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="addToCart('${p.id}');closeDrawer('wishlistDrawer');openCartDrawer();" class="rounded-lg bg-forest text-white px-2.5 py-1.5 font-bold">ব্যাগে যোগ</button>
+              <button onclick="toggleWishlist('${p.id}');openWishlistDrawer();" class="rounded-lg bg-white border border-warmBorder px-2 py-1.5">✕</button>
+            </div>
+          </div>`).join('');
+      }
+      document.getElementById('wishlistDrawer')?.classList.remove('hidden');
+    }
+
+    function openSkinQuizModal() {
+      document.getElementById('skinQuizResult').innerHTML = '';
+      openModal('skinQuizModal');
+    }
+
+    function runSkinQuizRecommendation() {
+      const skinType = document.querySelector('input[name="qzType"]:checked')?.value || 'oily';
+      const goal = document.querySelector('input[name="qzGoal"]:checked')?.value || 'spot';
+      const available = STATE.products.filter(p => p.stock > 0);
+      const pick = (fn) => available.find(fn) || available[0];
+
+      const cleanser = pick(p => p.category === 'Cleanser');
+      const serum = goal === 'spot'
+        ? pick(p => p.category === 'Serum' && (p.name.toLowerCase().includes('spot') || p.name.toLowerCase().includes('bright')))
+        : pick(p => p.category === 'Serum');
+      const moist = pick(p => p.category === 'Moisturizer');
+      const sun = pick(p => p.category === 'Sunscreen');
+
+      const routine = [...new Map([cleanser, serum, moist, sun].filter(Boolean).map(p => [p.id, p])).values()];
+      const totalCost = routine.reduce((s, p) => s + p.price, 0);
+      const idsJson = JSON.stringify(routine.map(p => p.id)).replace(/"/g, '&quot;');
+
+      const labels = { oily: 'তৈলাক্ত ত্বক', dry: 'শুষ্ক ত্বক', combo: 'মিশ্র ত্বক', sensitive: 'সংবেদনশীল ত্বক' };
+      document.getElementById('skinQuizResult').innerHTML = `
+        <div class="rounded-2xl bg-cream/70 border border-warmBorder p-4 space-y-3">
+          <div class="font-extrabold text-forest text-sm">🌿 আপনার (${labels[skinType]}) জন্য প্রস্তাবিত অথেনটিক রুটিন:</div>
+          <div class="space-y-2">
+            ${routine.map((p, idx) => `
+              <div class="rounded-xl bg-white border border-warmBorder p-2.5 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-[10px] font-bold text-burnt">ধাপ ${idx + 1} • ${p.category}</div>
+                  <div class="font-bold text-forest truncate">${p.name}</div>
+                </div>
+                <div class="font-en font-extrabold text-forest shrink-0">${formatBDT(p.price)}</div>
+              </div>`).join('')}
+          </div>
+          <button onclick="addRoutineToCart(${idsJson})" class="w-full rounded-xl bg-burnt hover:bg-burntDark text-white py-2.5 font-extrabold shadow">🛍️ সম্পূর্ণ রুটিন ব্যাগে যোগ করুন (${formatBDT(totalCost)})</button>
+        </div>`;
+    }
+
+    function addRoutineToCart(ids) {
+      (ids || []).forEach(id => addToCart(id));
+      closeModal('skinQuizModal');
+      openCartDrawer();
+    }
+
+    function openAiAssistant(productId = null, autoQuestion = '') {
+      if (productId) STATE.chatContextProductId = productId;
+      openModal('aiChatModal');
+      renderAllLogos();
+      if (autoQuestion) {
+        askAiQuick(autoQuestion);
+      }
+    }
+
+    function askAiQuick(text) {
+      const inp = document.getElementById('aiChatInput');
+      if (inp) inp.value = text;
+      sendAiChat();
+    }
+
+    function escapeHtmlSafe(str) {
+      return String(str || '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+    }
+
+    function buildLocalSmartAiReply(userText) {
+      const q = userText.toLowerCase();
+      const ctxProd = STATE.products.find(p => p.id === STATE.chatContextProductId) || STATE.products.find(p => q.includes(p.brand.toLowerCase()) || q.includes(p.category.toLowerCase()) || p.name.toLowerCase().split(' ').some(w => w.length > 3 && q.includes(w)));
+
+      if (q.includes('অর্ডার') || q.includes('order') || q.includes('কিনব') || q.includes('নিব') || q.includes('নিতে চাই')) {
+        return { text: `দারুণ! আমি এখনই আপনার অর্ডারটি কনফার্ম করে দিচ্ছি 😊 নিচের ছোট্ট ফর্মে শুধু আপনার নাম, মোবাইল ও ঠিকানা দিন—সাথে সাথেই অর্ডার কনফার্ম হয়ে যাবে!`, showOrderCard: true, product: ctxProd || STATE.products[0] };
+      }
+      if (q.includes('cod') || q.includes('ক্যাশ অন') || q.includes('cash on') || q.includes('পেমেন্ট')) {
+        return { text: `জি, <strong>১০০% Cash on Delivery (COD)</strong> সুবিধা আছে! 😊 পার্সেল হাতে পেয়ে ব্যাচ কোড যাচাই করে পেমেন্ট করতে পারবেন। চাইলে <strong>bKash (${STATE.config.bkashNumber})</strong> বা <strong>Islami Bank</strong>-এও পেমেন্ট করা যাবে।` };
+      }
+      if (q.includes('ডেলিভারি') || q.includes('delivery') || q.includes('কবে') || q.includes('চার্জ') || q.includes('সময়')) {
+        return { text: `🚚 <strong>অর্ডার কনফার্ম হলেই দ্রুত পাঠিয়ে দেব!</strong><br/>• ঢাকার ভেতরে: মাত্র <strong>৳${STATE.config.deliveryDhaka}</strong> (সাধারণত ২৪–৪৮ ঘণ্টা)<br/>• ঢাকার বাইরে সারা দেশে: <strong>৳${STATE.config.deliveryOutside}</strong> (সাধারণত ২–৪ দিন)।` };
+      }
+      if (q.includes('আসল') || q.includes('original') || q.includes('নকল') || q.includes('ব্যাচ') || q.includes('authentic') || q.includes('শোরুম')) {
+        return { text: `✅ ZUKHRUF-এর প্রতিটি প্রোডাক্ট <strong>ব্যাচ কোড ও মেয়াদ যাচাইকৃত</strong>। আপনি ওয়েবসাইটের “ব্যাচ কোড যাচাই” অপশনে ব্যাচ চেক করতে পারেন অথবা সরাসরি আমাদের <strong>টিকাটুলি, ঢাকা</strong> শোরুমে এসে দেখে নিতে পারেন। হটলাইন: <strong class="font-en">${STATE.config.repHotline}</strong>।` };
+      }
+      if ((q.includes('উপাদান') || q.includes('ingredient') || q.includes('ব্যবহার') || q.includes('usage')) && ctxProd) {
+        return { text: `🧪 <strong>${ctxProd.name}</strong><br/><strong>মূল উপাদান:</strong> <span class="font-en">${ctxProd.ingredients}</span><br/><strong>ব্যবহারবিধি:</strong> ${ctxProd.usage}<br/><span class="text-[11px] text-burnt">প্রথমবার ব্যবহারের আগে প্যাচ টেস্ট করে নিন।</span>` };
+      }
+      if (q.includes('দাম') || q.includes('price') || q.includes('rate') || q.includes('কত') || q.includes('অফার') || q.includes('available')) {
+        if (ctxProd) {
+          return { text: `🏷️ <strong>${ctxProd.name}</strong>-এর বর্তমান মূল্য <strong class="font-en text-burnt">${formatBDT(ctxProd.price)}</strong>${ctxProd.regularPrice > ctxProd.price ? ` (আগের দাম ${formatBDT(ctxProd.regularPrice)})` : ''}। স্ট্যাটাস: <strong>${ctxProd.stock > 0 ? '✓ স্টকে আছে' : 'স্টক শেষ'}</strong>। ব্যাচ: <strong class="font-en">${ctxProd.batch}</strong>। অর্ডার করতে চাইলে লিখুন <strong>“অর্ডার করতে চাই”</strong>!` };
+        }
+        const topList = STATE.products.slice(0, 5).map(p => `• ${p.brand} (${p.category}): <strong class="font-en">${formatBDT(p.price)}</strong>`).join('<br/>');
+        return { text: `🏷️ আমাদের জনপ্রিয় অথেনটিক প্রোডাক্টগুলোর বর্তমান দাম:<br/>${topList}<br/>কোন প্রোডাক্টটি নিতে চান বলুন বা সরাসরি <strong>“অর্ডার করতে চাই”</strong> লিখুন!` };
+      }
+      if (q.includes('শুষ্ক') || q.includes('dry') || q.includes('ফাটা')) {
+        return { text: `শুষ্ক ত্বকের জন্য <strong>COSRX Advanced Snail 92 Cream (৳1,650)</strong>, ঠোঁটের জন্য <strong>Vaseline Cocoa Butter (৳320)</strong> ও পা ফাটার জন্য <strong>Banana Milk Cracked Heel Cream (৳320)</strong> দারুণ কার্যকর। (ব্যবহারের আগে প্যাচ টেস্ট করুন।)` };
+      }
+      if (q.includes('তৈলাক্ত') || q.includes('oily') || q.includes('ব্রণ')) {
+        return { text: `তৈলাক্ত ত্বকের জন্য <strong>CeraVe Foaming Facial Cleanser (৳1,750)</strong> এবং হালকা <strong>Beauty of Joseon Relief Sun SPF50+ (৳1,350)</strong> দিয়ে রুটিন শুরু করতে পারেন। 🌿` };
+      }
+      if (q.includes('দাগ') || q.includes('spot') || q.includes('গ্লো') || q.includes('glow')) {
+        return { text: `কালচে দাগ ও অসম ত্বকের টোনের জন্য <strong>AXIS-Y Dark Spot Correcting Glow Serum (৳1,450)</strong> অথবা <strong>SKIN1004 Tone Brightening Ampoule (৳1,850)</strong> দেখতে পারেন (দিনে অবশ্যই সানস্ক্রিন লাগাবেন)। ✨` };
+      }
+      return { text: `ধন্যবাদ আপনার প্রশ্নের জন্য! 🌿 আমাদের সব প্রোডাক্ট <strong>ব্যাচ-ভেরিফায়েড</strong> এবং সারা দেশে <strong>Cash on Delivery</strong> (ঢাকা ৳${STATE.config.deliveryDhaka}, বাইরে ৳${STATE.config.deliveryOutside}) আছে। নির্দিষ্ট কোনো প্রোডাক্টের দাম/উপাদান জানতে নাম লিখুন অথবা সরাসরি অর্ডার করতে <strong>“অর্ডার করতে চাই”</strong> লিখুন!` };
+    }
+
+    async function callGeminiLiveAi(userText) {
+      const apiKey = (STATE.config.geminiApiKey || '').trim();
+      const catalogSummary = STATE.products.map(p => `${p.name} | Brand: ${p.brand} | Price: ৳${p.price} | InStock: ${p.stock > 0 ? 'Yes' : 'No'} | Batch: ${p.batch} | Ingredients: ${p.ingredients} | Usage: ${p.usage}`).join('\n');
+      const systemPrompt = `You are ZUKHRUF's polite, modest, trust-first 24/7 Bangla & English AI Skincare & Sales Assistant (www.zukhruf.shop, Showroom: Tikatuli, Dhaka, Hotline: ${STATE.config.repHotline}).
+RULES:
+1. Answer strictly in 2-4 concise, helpful sentences in polite Bangla (with English product names).
+2. NEVER invent prices, products, or medical/exaggerated claims ("100% guarantee", "overnight miracle"). Remind users to patch-test new skincare.
+3. Delivery: Dhaka ৳${STATE.config.deliveryDhaka}, Outside Dhaka ৳${STATE.config.deliveryOutside}. 100% Cash on Delivery (COD), bKash Merchant (${STATE.config.bkashNumber}), and Islami Bank available.
+4. REAL CATALOG:\n${catalogSummary}`;
+
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const payload = {
+        contents: [{ parts: [{ text: userText }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] }
+      };
+
+      const delays = [800, 1600];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const res = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+          if (res.ok) {
+            const data = await res.json();
+            const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (txt) return txt.trim();
+          }
+          if (res.status === 400 || res.status === 401 || res.status === 403) return null;
+        } catch (e) {}
+        if (attempt < delays.length) await new Promise(r => setTimeout(r, delays[attempt]));
+      }
+      return null;
+    }
+
+    async function sendAiChat() {
+      const inp = document.getElementById('aiChatInput');
+      const box = document.getElementById('aiChatMessages');
+      const text = (inp?.value || '').trim();
+      if (!text || !box) return;
+      inp.value = '';
+
+      box.innerHTML += `<div class="rounded-2xl bg-forest text-white p-3 ml-10 shadow-xs">${escapeHtmlSafe(text)}</div>`;
+      const typingId = 'aiTyping_' + Date.now();
+      box.innerHTML += `<div id="${typingId}" class="rounded-2xl bg-white border border-warmBorder p-3 mr-10 text-slate-400 italic">⚡ AI উত্তর প্রস্তুত করছে...</div>`;
+      box.scrollTop = box.scrollHeight;
+
+      const localResp = buildLocalSmartAiReply(text);
+      let finalHtml = localResp.text;
+
+      // If not triggering the direct order form, try live Gemini 3 Flash for nuanced skincare questions
+      if (!localResp.showOrderCard) {
+        const aiText = await callGeminiLiveAi(text);
+        if (aiText) {
+          finalHtml = escapeHtmlSafe(aiText).replace(/\n/g, '<br/>');
+        }
+      }
+
+      document.getElementById(typingId)?.remove();
+      box.innerHTML += `<div class="rounded-2xl bg-white border border-warmBorder p-3 mr-6 text-slate-700 leading-relaxed shadow-xs">${finalHtml}</div>`;
+
+      if (localResp.showOrderCard) {
+        const formUid = 'chatOrd_' + Date.now();
+        const defProd = localResp.product || STATE.products[0];
+        box.innerHTML += `
+          <form onsubmit="submitInChatOrder(event, '${formUid}')" class="rounded-2xl bg-cream/80 border-2 border-forest/25 p-3.5 space-y-2 shadow-sm">
+            <div class="font-extrabold text-forest text-xs">⚡ চ্যাটের ভেতরেই অটো-অর্ডার কনফার্ম</div>
+            <select id="${formUid}_prod" class="w-full rounded-xl border border-warmBorder bg-white px-2.5 py-2 text-[11px] font-bold">
+              ${STATE.products.filter(p => p.stock > 0).map(p => `<option value="${p.id}" ${p.id === defProd?.id ? 'selected' : ''}>${p.name} — ${formatBDT(p.price)}</option>`).join('')}
+            </select>
+            <input id="${formUid}_name" required placeholder="আপনার নাম *" class="w-full rounded-xl border border-warmBorder bg-white px-2.5 py-2 text-[11px]" />
+            <input id="${formUid}_phone" required type="tel" placeholder="মোবাইল নম্বর (01XXXXXXXXX) *" class="w-full rounded-xl border border-warmBorder bg-white px-2.5 py-2 text-[11px] font-en" />
+            <input id="${formUid}_addr" required placeholder="সম্পূর্ণ ঠিকানা *" class="w-full rounded-xl border border-warmBorder bg-white px-2.5 py-2 text-[11px]" />
+            <select id="${formUid}_area" class="w-full rounded-xl border border-warmBorder bg-white px-2.5 py-2 text-[11px] font-bold">
+              <option value="dhaka">ঢাকার ভেতরে (ডেলিভারি ৳${STATE.config.deliveryDhaka}) — COD</option>
+              <option value="outside">ঢাকার বাইরে (ডেলিভারি ৳${STATE.config.deliveryOutside}) — COD</option>
+            </select>
+            <button type="submit" class="w-full rounded-xl bg-burnt hover:bg-burntDark text-white py-2.5 text-xs font-extrabold shadow">✅ অর্ডার কনফার্ম করুন</button>
+          </form>`;
+      }
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function submitInChatOrder(event, uid) {
+      event.preventDefault();
+      const prodId = document.getElementById(`${uid}_prod`)?.value;
+      const name = document.getElementById(`${uid}_name`)?.value.trim();
+      const rawPhone = document.getElementById(`${uid}_phone`)?.value.trim();
+      const address = document.getElementById(`${uid}_addr`)?.value.trim();
+      const area = document.getElementById(`${uid}_area`)?.value || 'dhaka';
+
+      const check = validateAntiFakeOrder(rawPhone);
+      if (!check.ok) { showToast(check.reason, true); return; }
+      const p = STATE.products.find(x => x.id === prodId);
+      if (!p || p.stock <= 0) { showToast('পণ্যটি স্টকে নেই।', true); return; }
+
+      p.stock = Math.max(0, p.stock - 1);
+      const deliveryFee = area === 'dhaka' ? STATE.config.deliveryDhaka : STATE.config.deliveryOutside;
+      const total = p.price + deliveryFee;
+      const orderId = 'ZUK-' + String(Date.now()).slice(-6);
+      const activeBranch = getActiveBranch();
+      const tracking = getCustomerTrackingSnapshot(orderId);
+
+      const newOrder = {
+        id: orderId,
+        date: new Date().toLocaleString('en-GB', { hour12: false }).slice(0, 16),
+        source: '24/7 AI Chat Auto-Order',
+        branchId: activeBranch.id,
+        branchName: activeBranch.name,
+        customerName: name,
+        phone: check.phone,
+        address,
+        area,
+        paymentMethod: 'COD',
+        trxId: '',
+        items: [{ id: p.id, name: p.name, price: p.price, costPrice: p.costPrice, qty: 1 }],
+        subtotal: p.price,
+        deliveryFee,
+        discount: 0,
+        total,
+        status: 'AI Chat Confirmed',
+        courier: area === 'dhaka' ? 'Pathao' : 'Steadfast',
+        consignmentId: (area === 'dhaka' ? 'PTH-' : 'STF-') + String(Math.floor(100000 + Math.random() * 899999)),
+        risk: 'Low Risk',
+        pixelPurchaseSent: true,
+        needsCallback: false,
+        tracking
+      };
+
+      STATE.wallets.codPending += total;
+      STATE.orders.unshift(newOrder);
+      upsertCustomerFromOrder(newOrder);
+      STATE.recentOrderTimestamps[check.phone] = Date.now();
+      renderCatalog();
+
+      const purEventId = tracking.purchaseEventId;
+      logPixelEvent('Purchase', orderId, 'AI Auto-Order (Pixel + CAPI)', `২৪/৭ AI চ্যাট থেকে সরাসরি অর্ডার কনফার্ম (${formatBDT(total)})`, { value: total, currency: 'BDT', content_type: 'product', content_ids: [p.id] }, purEventId);
+      sendMetaCapiEvent('Purchase', newOrder, purEventId);
+      saveFullStateToSupabaseSilent();
+
+      const box = document.getElementById('aiChatMessages');
+      event.target.remove();
+      box.innerHTML += `
+        <div class="rounded-2xl bg-emerald-50 border border-emerald-300 p-3.5 text-emerald-950 space-y-1 shadow-xs">
+          <div class="font-extrabold text-sm">✅ Order Confirmed!</div>
+          <div>অর্ডার আইডি: <strong class="font-en">#${orderId}</strong></div>
+          <div>পণ্য: <strong>${p.name}</strong></div>
+          <div>সর্বমোট বিল (COD): <strong class="font-en">${formatBDT(total)}</strong></div>
+          <div>কুরিয়ার: <strong>${newOrder.courier}</strong> (ID: <strong class="font-en">${newOrder.consignmentId}</strong>)</div>
+          <div class="text-[11px] text-emerald-800 pt-1">ধন্যবাদ ${escapeHtmlSafe(name)}! দ্রুত আপনার ঠিকানায় পৌঁছে যাবে 🚚</div>
+        </div>`;
+      box.scrollTop = box.scrollHeight;
+      showToast(`✅ AI চ্যাট অটো-অর্ডার #${orderId} কনফার্ম হয়েছে!`);
+    }
+
     function runBatchVerify() {
       const code = (document.getElementById('batchVerifyInput')?.value || '').trim().toUpperCase();
       const res = document.getElementById('batchVerifyResult');
-      if (!code) { res.innerHTML = `<div class="text-rose-600 font-bold">অনুগ্রহ করে ব্যাচ কোড লিখুন।</div>`; return; }
-      const p = STATE.products.find(x => x.batch.toUpperCase() === code);
+      if (!res) return;
+      if (!code) {
+        res.innerHTML = `<div class="text-rose-600 font-bold">অনুগ্রহ করে একটি ব্যাচ কোড লিখুন।</div>`;
+        return;
+      }
+      const p = STATE.products.find(x => x.batch.toUpperCase() === code || x.sku.toUpperCase() === code);
       if (p) {
         res.innerHTML = `
-          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3.5 space-y-1 text-emerald-900">
-            <div class="font-extrabold">✅ ১০০% অথেনটিক ও ভেরিফায়েড ব্যাচ!</div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-300 p-3.5 text-emerald-950 space-y-1">
+            <div class="font-extrabold text-sm">✅ ১০০% অফিশিয়াল ব্যাচ ভেরিফায়েড!</div>
             <div><strong>প্রোডাক্ট:</strong> ${p.name}</div>
-            <div><strong>ব্র্যান্ড:</strong> ${p.brand} • <strong>মেয়াদ:</strong> <span class="font-en font-bold">${p.expiry}</span></div>
-            <div class="text-[11px] text-emerald-700">সরাসরি ZUKHRUF যাচাইকৃত সোর্স থেকে সংগৃহীত।</div>
+            <div><strong>ব্র্যান্ড:</strong> ${p.brand}</div>
+            <div><strong>ব্যাচ কোড:</strong> <span class="font-en font-bold">${p.batch}</span> • <strong>মেয়াদ:</strong> <span class="font-en font-bold">${p.expiry}</span></div>
+            <div class="text-[11px] text-emerald-800 pt-1">সরবরাহকারী: ZUKHRUF Authentic Skincare (টিকাটুলি, ঢাকা)</div>
           </div>`;
       } else {
-        res.innerHTML = `
-          <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3.5 text-amber-900">
-            ⚠️ এই ব্যাচ কোডটি (<strong class="font-en">${code}</strong>) অনলাইন তালিকায় পাওয়া যায়নি। নিশ্চিত হতে WhatsApp-এ ছবি পাঠান: <strong class="font-en">01344625350</strong>
-          </div>`;
+        res.innerHTML = `<div class="rounded-xl bg-rose-50 border border-rose-200 p-3 text-rose-700 font-semibold">এই ব্যাচ কোডটি তালিকায় পাওয়া যায়নি। যাচাই করতে হোয়াটসঅ্যাপ করুন: 01344625350</div>`;
       }
     }
 
@@ -1578,32 +2371,6 @@
         body.innerHTML = `<p>ZUKHRUF একটি অথেনটিক স্কিনকেয়ার রিটেইল শোরুম ও অনলাইন স্টোর। প্রতিটি পণ্যের ফলাফল ত্বকের ধরন অনুযায়ী ভিন্ন হতে পারে—তাই ব্যবহারের আগে প্যাচ টেস্ট করার পরামর্শ দেওয়া হয়।</p>`;
       }
       openModal('policyModal');
-    }
-
-    function sendAiChat() {
-      const inp = document.getElementById('aiChatInput');
-      const box = document.getElementById('aiChatMessages');
-      const text = (inp?.value || '').trim();
-      if (!text) return;
-      inp.value = '';
-      box.innerHTML += `<div class="rounded-2xl bg-forest text-white p-3 ml-8">${text}</div>`;
-
-      const lower = text.toLowerCase();
-      let reply = 'আপনার ত্বকের ধরন অনুযায়ী প্রতিদিন Gentle Cleanser + Moisturizer + Sunscreen রুটিন মেনে চলুন। আমাদের কালেকশন থেকে COSRX Snail 92 Cream ও Beauty of Joseon Sunscreen দেখতে পারেন। প্রথমবার ব্যবহারের আগে প্যাচ টেস্ট করে নিন। 🌿';
-      if (lower.includes('শুষ্ক') || lower.includes('dry') || lower.includes('ফাটা')) {
-        reply = 'শুষ্ক ত্বকের জন্য <strong>COSRX Advanced Snail 92 Cream</strong>, ঠোঁটের জন্য <strong>Vaseline Cocoa Butter</strong> এবং পা ফাটার জন্য <strong>Banana Milk Cracked Heel Cream</strong> দারুণ কার্যকর! 🌿';
-      } else if (lower.includes('তৈলাক্ত') || lower.includes('oily') || lower.includes('ব্রণ')) {
-        reply = 'তৈলাক্ত ত্বকের জন্য <strong>CeraVe Foaming Facial Cleanser</strong> দিয়ে মুখ পরিষ্কার করে হালকা <strong>Beauty of Joseon Relief Sun SPF50+</strong> ব্যবহার করতে পারেন। 🌿';
-      } else if (lower.includes('দাগ') || lower.includes('spot') || lower.includes('গ্লো') || lower.includes('glow')) {
-        reply = 'দাগ ও অসম ত্বকের টোনের জন্য <strong>AXIS-Y Dark Spot Correcting Glow Serum</strong> অথবা <strong>SKIN1004 Tone Brightening Ampoule</strong> ব্যবহার করে দেখতে পারেন (দিনে অবশ্যই সানস্ক্রিন লাগাবেন)। ✨';
-      } else if (lower.includes('সানস্ক্রিন') || lower.includes('sun')) {
-        reply = 'হালকা ও হোয়াইট-কাস্টমুক্ত সুরক্ষার জন্য <strong>Beauty of Joseon Relief Sun SPF50+ PA++++</strong> আমাদের সবচেয়ে জনপ্রিয় সানস্ক্রিন! ☀️';
-      }
-
-      setTimeout(() => {
-        box.innerHTML += `<div class="rounded-2xl bg-white border border-warmBorder p-3 mr-6 text-slate-700 leading-relaxed">${reply}</div>`;
-        box.scrollTop = box.scrollHeight;
-      }, 250);
     }
 
     // -----------------------------------------------------------------------
@@ -1850,6 +2617,12 @@
       } else {
         document.getElementById('adminPinInput').value = '';
         document.getElementById('pinErrorMsg').classList.add('hidden');
+        const hintEl = document.getElementById('pinHintText');
+        if (hintEl) {
+          hintEl.innerHTML = STATE.adminPin === '1234'
+            ? 'ডিফল্ট পিন: <strong class="font-en text-burnt">1234</strong> (ERP থেকে যেকোনো সময় পরিবর্তন করা যাবে)'
+            : 'আপনার সেট করা ব্যক্তিগত POS পাসওয়ার্ড দিয়ে লগইন করুন';
+        }
         setAdminLoginTab(STATE.config.disableDemoPin ? 'email' : 'pin');
         openModal('pinModal');
         setTimeout(() => document.getElementById(STATE.config.disableDemoPin ? 'adminEmailInput' : 'adminPinInput')?.focus(), 100);
@@ -1862,14 +2635,32 @@
         document.getElementById('pinErrorMsg').classList.remove('hidden');
         return;
       }
-      if (document.getElementById('adminPinInput').value.trim() === STATE.adminPin) {
+      if (document.getElementById('adminPinInput').value.trim() === String(STATE.adminPin)) {
         STATE.adminUnlocked = true;
         closeModal('pinModal');
         enterAdminDashboard();
       } else {
-        document.getElementById('pinErrorMsg').textContent = 'ভুল পিন! সঠিক ডেমো পিন (1234) দিন।';
+        document.getElementById('pinErrorMsg').textContent = 'ভুল পাসওয়ার্ড! সঠিক POS পিন/পাসওয়ার্ড দিন।';
         document.getElementById('pinErrorMsg').classList.remove('hidden');
       }
+    }
+
+    function changePOSPassword() {
+      const newPass = prompt('আপনার নতুন POS ও ERP পাসওয়ার্ড দিন (কমপক্ষে ৪ অক্ষর):');
+      if (newPass === null) return;
+      const cleaned = newPass.trim();
+      if (cleaned.length < 4) {
+        showToast('পাসওয়ার্ড কমপক্ষে ৪ অক্ষরের হতে হবে!', true);
+        return;
+      }
+      STATE.adminPin = cleaned;
+      try {
+        localStorage.setItem('zuk_pos_password', cleaned);
+        localStorage.setItem('pos_password', cleaned);
+      } catch (e) {}
+      saveLocalState();
+      saveFullStateToSupabaseSilent();
+      showToast('🔑 POS ও ERP পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!');
     }
 
     async function verifySupabaseAdminLogin() {
@@ -2466,8 +3257,9 @@
                         </div>
                       </td>
                       <td class="p-3 text-right whitespace-nowrap space-x-1">
+                        <button onclick="copyTextSafe(getShareableProductAdUrl('${p.id}'), '🔗 ফেসবুক অ্যাডের সরাসরি সেলফ-সার্ভ লিংক কপি হয়েছে!')" title="ফেসবুক অ্যাডের সরাসরি প্রোডাক্ট লিংক কপি করুন" class="rounded-lg bg-burnt text-white px-2.5 py-1.5 font-bold">🔗 অ্যাড লিংক</button>
                         <button onclick="openStickerModal('${p.id}')" class="rounded-lg bg-forest text-white px-2.5 py-1.5 font-bold">🏷️ স্টিকার</button>
-                        <button onclick="deleteProduct('${p.id}')" class="rounded-lg bg-rose-100 text-rose-700 px-2 py-1.5 font-bold">✕</button>
+                        <button onclick="deleteProduct('${p.id}')" class="rounded-lg bg-rose-100 text-rose-700 px-2.5 py-1.5 font-bold">✕</button>
                       </td>
                     </tr>`).join('')}
                 </tbody>
@@ -2509,17 +3301,46 @@
         </div>`;
     }
 
+    function compressImageDataUrl(dataUrl, maxDim = 800, quality = 0.82) {
+      return new Promise((resolve) => {
+        try {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) { h = Math.round((h * maxDim) / w); w = maxDim; }
+              else { w = Math.round((w * maxDim) / h); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => resolve(dataUrl);
+          img.src = dataUrl;
+        } catch (e) { resolve(dataUrl); }
+      });
+    }
+
     function adjustProductStock(id, delta) {
       const p = STATE.products.find(x => x.id === id);
       if (!p) return;
       p.stock = Math.max(0, p.stock + delta);
+      saveLocalState();
       saveFullStateToSupabaseSilent();
+      renderCategories();
+      renderCatalog();
       renderErpTabContent();
     }
 
     function deleteProduct(id) {
       STATE.products = STATE.products.filter(x => x.id !== id);
+      saveLocalState();
       saveFullStateToSupabaseSilent();
+      renderCategories();
+      renderCatalog();
       renderErpTabContent();
       showToast('প্রোডাক্ট তালিকা থেকে সরানো হয়েছে।');
     }
@@ -2548,14 +3369,20 @@
           ingredients: document.getElementById('npIng').value.trim(),
           usage: document.getElementById('npUsage').value.trim()
         });
+        saveLocalState();
         saveFullStateToSupabaseSilent();
+        renderCategories();
+        renderCatalog();
         renderErpTabContent();
-        showToast('✅ নতুন প্রোডাক্ট ওয়েবসাইট ও POS-এ যুক্ত হয়েছে!');
+        showToast('✅ নতুন প্রোডাক্ট ওয়েবসাইট ও POS-এ সাথে সাথে যুক্ত হয়েছে!');
       };
 
       if (fileInp?.files?.[0]) {
         const reader = new FileReader();
-        reader.onload = () => saveRecord(reader.result);
+        reader.onload = async () => {
+          const compressed = await compressImageDataUrl(reader.result, 800, 0.82);
+          saveRecord(compressed);
+        };
         reader.readAsDataURL(fileInp.files[0]);
       } else {
         saveRecord('');
@@ -2568,7 +3395,7 @@
       const box = document.getElementById('stickerPreviewBox');
       box.innerHTML = [1, 2, 3, 4].map(idx => `
         <div style="width:185px;border:1.5px dashed #143B2B;border-radius:10px;padding:8px;background:#fff;text-align:center;font-family:sans-serif;">
-          <div style="font-weight:800;font-size:11px;color:#143B2B;letter-spacing:1px;">ZUKHRUF AUTHENTIC</div>
+          <div style="font-weight:800;font-size:12px;color:#143B2B;letter-spacing:1.2px;">ZUKHRUF</div>
           <div style="font-size:9px;font-weight:700;color:#333;margin:2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${p.name}</div>
           <svg id="bcSticker_${idx}" style="width:100%;height:42px;margin:2px auto;"></svg>
           <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:800;margin-top:2px;">
@@ -2823,8 +3650,13 @@
             </form>
 
             <div class="rounded-2xl bg-white border border-warmBorder p-4 space-y-2.5">
-              <h3 class="font-bold text-forest text-sm">🎨 অফিশিয়াল লোগো আপলোড (ঐচ্ছিক)</h3>
+              <div class="flex items-center justify-between">
+                <h3 class="font-bold text-forest text-sm">🎨 অফিশিয়াল রাউন্ড লোগো (হেডার, হিরো ও Favicon)</h3>
+                <span class="zuk-logo-slot w-12 h-12 inline-flex rounded-full bg-white p-0 overflow-hidden border border-warmBorder shadow-xs"></span>
+              </div>
+              <p class="text-[11px] text-slate-500">বর্তমানে ক্লিন বড় রাউন্ড এমব্লেম লোগো (নিচে লেখা ছাড়া) সব জায়গায় সেট করা আছে। চাইলে আপনার আসল PNG লোগো এখান থেকে আপলোড করুন অথবা GitHub-এ <strong>logo.png</strong> নামে আপলোড করলেই অটোমেটিক সব জায়গায় বসে যাবে:</p>
               <input type="file" accept="image/*" onchange="uploadCustomLogo(event)" class="w-full text-[11px]" />
+              ${STATE.customLogoSrc ? `<button type="button" onclick="resetDefaultRoundLogo()" class="w-full rounded-xl bg-cream hover:bg-warmBorder/70 border border-warmBorder text-forest py-2 font-bold">🔄 ডিফল্ট ক্লিন রাউন্ড লোগো ফিরিয়ে আনুন</button>` : ''}
             </div>
           </div>
         </div>`;
@@ -2863,8 +3695,24 @@
       const f = event.target.files?.[0];
       if (!f) return;
       const r = new FileReader();
-      r.onload = () => { STATE.customLogoSrc = r.result; renderAllLogos(); showToast('✓ কাস্টম লোগো আপডেট হয়েছে!'); };
+      r.onload = () => {
+        STATE.customLogoSrc = r.result;
+        try { localStorage.setItem('zuk_custom_logo', r.result); } catch (e) {}
+        renderAllLogos();
+        saveFullStateToSupabaseSilent();
+        if (STATE.adminUnlocked && STATE.activeErpTab === 'banners') renderErpTabContent();
+        showToast('✓ অফিশিয়াল লোগো ও ব্রাউজার Favicon স্থায়ীভাবে আপডেট হয়েছে!');
+      };
       r.readAsDataURL(f);
+    }
+
+    function resetDefaultRoundLogo() {
+      STATE.customLogoSrc = '';
+      try { localStorage.removeItem('zuk_custom_logo'); } catch (e) {}
+      renderAllLogos();
+      saveFullStateToSupabaseSilent();
+      if (STATE.adminUnlocked && STATE.activeErpTab === 'banners') renderErpTabContent();
+      showToast('✓ ক্লিন বড় রাউন্ড লোগো (লেখা ছাড়া) পুনরায় সেট করা হয়েছে!');
     }
 
     // -----------------------------------------------------------------------
@@ -2933,10 +3781,13 @@
                 </div>
                 <input id="cfgSupaUrl" value="${STATE.config.supabaseUrl}" class="w-full rounded-xl border border-warmBorder px-3 py-2 font-en text-[11px]" />
                 <input id="cfgSupaKey" value="${STATE.config.supabaseKey}" class="w-full rounded-xl border border-warmBorder px-3 py-2 font-en text-[11px]" />
-                <label class="flex items-center gap-2 bg-cream/60 rounded-xl p-2.5 cursor-pointer">
-                  <input type="checkbox" id="cfgDisableDemoPin" ${STATE.config.disableDemoPin ? 'checked' : ''} />
-                  <span class="font-semibold text-forest">🔐 ডেমো PIN (1234) বন্ধ করুন (শুধু Supabase ইমেইল লগইন)</span>
-                </label>
+                <div class="flex flex-wrap items-center justify-between gap-2 bg-cream/60 rounded-xl p-2.5">
+                  <label class="flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" id="cfgDisableDemoPin" ${STATE.config.disableDemoPin ? 'checked' : ''} />
+                    <span class="font-semibold text-forest">🔐 কুইক PIN লগইন বন্ধ করুন (শুধু Supabase ইমেইল)</span>
+                  </label>
+                  <button type="button" onclick="changePOSPassword()" class="rounded-lg bg-[#6E3516] hover:bg-burntDark text-white px-3 py-1.5 text-[11px] font-bold">🔑 POS পাসওয়ার্ড বদলান</button>
+                </div>
                 <div class="grid grid-cols-3 gap-2">
                   <button onclick="saveGuardSettings()" class="rounded-xl bg-forest text-white py-2 font-bold">💾 সেভ ও সিঙ্ক</button>
                   <button onclick="loadFullStateFromSupabase(true)" class="rounded-xl bg-cream border border-warmBorder text-forest py-2 font-bold">🔄 ক্লাউড লোড</button>
@@ -2957,25 +3808,25 @@
             </div>
           </div>
 
-          <!-- Future Paid Upgrades -->
-          <div class="rounded-2xl bg-white border-2 border-dashed border-forest/35 p-5 space-y-3">
+          <!-- AI Auto-Sales, Gemini Brain & Facebook Comment Auto-Reply Hub -->
+          <div class="rounded-2xl bg-white border-2 border-emerald-600/30 p-5 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="font-extrabold text-forest text-sm">🚀 ফিউচার পেইড অ্যাড-অন (ব্যবসা বড় হলে সাবস্ক্রিপশন নিয়ে ১-ক্লিকে চালু করুন)</h3>
-              <span class="rounded-full bg-cream border border-warmBorder px-3 py-1 font-bold text-burnt">আপাতত স্কিপ করা আছে</span>
+              <div>
+                <h3 class="font-extrabold text-forest text-sm">🤖 ২৪/৭ AI অটো-সেলস ও ফেসবুক কমেন্ট ("Price?") অটো-রিপ্লাই হাব</h3>
+                <p class="text-[11px] text-slate-500">আপনি ঘুমালেও ওয়েবসাইটের AI চ্যাট উত্তর দিয়ে অর্ডার কনফার্ম করবে + ফেসবুক পেজে কমেন্ট অটো-রিপ্লাই সেট করুন</p>
+              </div>
+              <span class="rounded-full bg-emerald-100 text-emerald-800 px-3 py-1 text-[10px] font-bold">✅ 24/7 AI Active</span>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-              <div class="rounded-xl bg-cream/40 border border-warmBorder p-3 space-y-2">
-                <div class="flex justify-between font-bold text-forest"><span>💳 Card Gateway</span><input type="checkbox" id="cfgEnableCard" ${STATE.config.enableCardGateway ? 'checked' : ''} /></div>
-                <input id="cfgSslStoreId" value="${STATE.config.sslStoreId}" placeholder="SSLCommerz Store ID" class="w-full rounded-lg border border-warmBorder px-2.5 py-1.5 bg-white font-en text-[11px]" />
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div class="rounded-xl bg-offwhite border border-warmBorder p-3 space-y-2">
+                <label class="font-bold text-forest block">✨ Google Gemini API Key (ঐচ্ছিক — লাইভ অ্যাডভান্সড AI-এর জন্য)</label>
+                <input id="cfgGeminiKey" type="password" value="${STATE.config.geminiApiKey || ''}" placeholder="খালি রাখলেও ZUKHRUF বিল্ট-ইন স্মার্ট AI ২৪/৭ কাজ করবে" class="w-full rounded-lg border border-warmBorder px-3 py-2 bg-white font-en text-[11px]" />
+                <button onclick="saveGuardSettings()" class="w-full rounded-lg bg-forest text-white py-2 font-bold">💾 AI সেটিংস সেভ করুন</button>
               </div>
-              <div class="rounded-xl bg-cream/40 border border-warmBorder p-3 space-y-2">
-                <div class="flex justify-between font-bold text-forest"><span>🚚 Auto-Courier API</span><input type="checkbox" id="cfgEnableCourier" ${STATE.config.enableLiveCourierApi ? 'checked' : ''} /></div>
-                <input id="cfgPathaoKey" value="${STATE.config.pathaoApiKey}" placeholder="Pathao API Token" class="w-full rounded-lg border border-warmBorder px-2.5 py-1.5 bg-white font-en text-[11px]" />
-                <input id="cfgSteadfastKey" value="${STATE.config.steadfastApiKey}" placeholder="Steadfast API Key" class="w-full rounded-lg border border-warmBorder px-2.5 py-1.5 bg-white font-en text-[11px]" />
-              </div>
-              <div class="rounded-xl bg-cream/40 border border-warmBorder p-3 space-y-2">
-                <div class="flex justify-between font-bold text-forest"><span>📞 Paid AI IVR Call</span><input type="checkbox" id="cfgEnableIvr" ${STATE.config.enableLiveIvr ? 'checked' : ''} /></div>
-                <input id="cfgIvrUrl" value="${STATE.config.ivrWebhookUrl}" placeholder="IVR Webhook URL" class="w-full rounded-lg border border-warmBorder px-2.5 py-1.5 bg-white font-en text-[11px]" />
+              <div class="rounded-xl bg-offwhite border border-warmBorder p-3 space-y-2">
+                <div class="font-bold text-forest">🔥 Facebook Ad Comment (“Price?” / “দাম কত?”) অটো-রিপ্লাই স্ক্রিপ্ট</div>
+                <p class="text-[11px] text-slate-600">Meta Business Suite / ManyChat-এর Instant Reply-তে বসালে প্রতিটি কমেন্টে অটোমেটিক আপনার সেলফ-সার্ভ প্রোডাক্ট লিংক চলে যাবে:</p>
+                <button onclick="copyFbCommentAutoReplyScript()" class="w-full rounded-lg bg-burnt hover:bg-burntDark text-white py-2 font-bold">📋 ফেসবুক অটো-রিপ্লাই স্ক্রিপ্ট কপি করুন</button>
               </div>
             </div>
           </div>
@@ -2999,6 +3850,7 @@
       STATE.config.capiAccessToken = document.getElementById('cfgCapiToken')?.value.trim() ?? STATE.config.capiAccessToken;
       STATE.config.capiTestEventCode = document.getElementById('cfgCapiTestCode')?.value.trim() ?? STATE.config.capiTestEventCode;
       STATE.config.capiEndpointUrl = document.getElementById('cfgCapiEndpoint')?.value.trim() ?? STATE.config.capiEndpointUrl;
+      STATE.config.geminiApiKey = document.getElementById('cfgGeminiKey')?.value.trim() ?? STATE.config.geminiApiKey;
       STATE.config.ga4Id = document.getElementById('cfgGa4Id')?.value.trim() || STATE.config.ga4Id;
       STATE.config.supabaseUrl = document.getElementById('cfgSupaUrl')?.value.trim() || STATE.config.supabaseUrl;
       STATE.config.supabaseKey = document.getElementById('cfgSupaKey')?.value.trim() || STATE.config.supabaseKey;
@@ -3013,11 +3865,20 @@
       try {
         if (STATE.config.capiAccessToken) localStorage.setItem('zuk_capi_token', STATE.config.capiAccessToken);
         else localStorage.removeItem('zuk_capi_token');
+        if (STATE.config.geminiApiKey) localStorage.setItem('zuk_gemini_key', STATE.config.geminiApiKey);
+        else localStorage.removeItem('zuk_gemini_key');
       } catch (e) {}
       STATE.supabaseClient = null;
       initRealMetaPixel();
       saveFullStateToSupabaseSilent(!silent);
-      if (!silent) showToast('✓ Meta Pixel, CAPI ও ক্লাউড সেটিংস সেভ হয়েছে!');
+      if (!silent) showToast('✓ Meta Pixel, CAPI, AI ও ক্লাউড সেটিংস সেভ হয়েছে!');
+    }
+
+    function copyFbCommentAutoReplyScript() {
+      const sampleProd = STATE.products[0];
+      const adLink = getShareableProductAdUrl(sampleProd?.id || 'p1');
+      const script = `আসসালামু আলাইকুম আপু/ভাইয়া! 🌿\nআমাদের ব্যাচ-ভেরিফায়েড অথেনটিক প্রোডাক্টের ছবি, বর্তমান দাম, মূল উপাদান, ব্যবহারবিধি ও কাস্টমার রিভিউ একসাথে দেখতে এবং ১-ক্লিকে Cash on Delivery অর্ডার করতে নিচের লিংকে ক্লিক করুন:\n👉 ${adLink}\n\n🚚 ডেলিভারি: ঢাকা ৳${STATE.config.deliveryDhaka} | সারা দেশ ৳${STATE.config.deliveryOutside}\n🤖 ওয়েবসাইটে ২৪/৭ AI অ্যাসিস্ট্যান্ট সাথে সাথেই আপনার সব প্রশ্নের উত্তর দেবে!\n📞 হটলাইন: ${STATE.config.repHotline}`;
+      copyTextSafe(script, '📋 ফেসবুক কমেন্ট/ইনবক্স অটো-রিপ্লাই স্ক্রিপ্ট কপি হয়েছে!');
     }
 
     function blacklistNumber(phone) {
@@ -3059,7 +3920,50 @@
       return null;
     }
 
+    function saveLocalState() {
+      try {
+        const payload = {
+          products: STATE.products,
+          orders: STATE.orders,
+          customers: STATE.customers,
+          branches: STATE.branches,
+          expenses: STATE.expenses,
+          wallets: STATE.wallets,
+          banners: STATE.banners,
+          blacklist: STATE.blacklist,
+          config: STATE.config,
+          adminPin: STATE.adminPin,
+          customLogoSrc: STATE.customLogoSrc,
+          updatedAt: Date.now()
+        };
+        localStorage.setItem('zuk_store_state_v3', JSON.stringify(payload));
+      } catch (e) {}
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem('zuk_store_state_v3');
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (Array.isArray(p.products) && p.products.length) STATE.products = p.products;
+          if (Array.isArray(p.orders)) STATE.orders = p.orders;
+          if (Array.isArray(p.customers)) STATE.customers = p.customers;
+          if (Array.isArray(p.branches) && p.branches.length) STATE.branches = p.branches;
+          if (Array.isArray(p.expenses)) STATE.expenses = p.expenses;
+          if (p.wallets) STATE.wallets = p.wallets;
+          if (Array.isArray(p.banners) && p.banners.length) STATE.banners = p.banners;
+          if (Array.isArray(p.blacklist)) STATE.blacklist = p.blacklist;
+          if (p.config) STATE.config = { ...STATE.config, ...p.config };
+          if (p.adminPin) STATE.adminPin = String(p.adminPin);
+          if (p.customLogoSrc) STATE.customLogoSrc = p.customLogoSrc;
+        }
+        const savedPass = localStorage.getItem('zuk_pos_password') || localStorage.getItem('pos_password');
+        if (savedPass) STATE.adminPin = String(savedPass);
+      } catch (e) {}
+    }
+
     async function saveFullStateToSupabaseSilent(showFeedback = false) {
+      saveLocalState();
       const pill = document.getElementById('supabaseStatusPill');
       try {
         const client = getSupabaseClient();
@@ -3069,7 +3973,8 @@
           payload: {
             products: STATE.products, orders: STATE.orders, customers: STATE.customers,
             branches: STATE.branches, expenses: STATE.expenses, wallets: STATE.wallets,
-            banners: STATE.banners, blacklist: STATE.blacklist, config: STATE.config
+            banners: STATE.banners, blacklist: STATE.blacklist, config: STATE.config,
+            adminPin: STATE.adminPin, customLogoSrc: STATE.customLogoSrc
           },
           updated_at: new Date().toISOString()
         };
@@ -3100,7 +4005,11 @@
           if (Array.isArray(p.banners) && p.banners.length) STATE.banners = p.banners;
           if (Array.isArray(p.blacklist)) STATE.blacklist = p.blacklist;
           if (p.config) STATE.config = { ...STATE.config, ...p.config };
+          if (p.adminPin) STATE.adminPin = String(p.adminPin);
+          if (p.customLogoSrc) STATE.customLogoSrc = p.customLogoSrc;
+          saveLocalState();
           if (pill) pill.textContent = 'Supabase Live ✓';
+          renderAllLogos();
           renderBranchSelector();
           renderHeroCarousel();
           renderCategories();
@@ -3178,7 +4087,7 @@
           else if (!src && !txt.includes('tailwind.config') && !txt.includes('initZukhrufApp')) sc.remove();
         });
         clone.querySelector('#storefrontView')?.classList.remove('hidden');
-        ['#adminView', '#landingView', '#pinModal', '#aiCallModal', '#receiptModal', '#stickerModal', '#cameraModal', '#batchModal', '#trackModal', '#cartDrawer', '#aiChatModal', '#productDetailModal', '#policyModal', '#toastBox'].forEach(sel => {
+        ['#adminView', '#landingView', '#pinModal', '#aiCallModal', '#receiptModal', '#stickerModal', '#cameraModal', '#batchModal', '#trackModal', '#cartDrawer', '#wishlistDrawer', '#aiChatModal', '#skinQuizModal', '#productDetailModal', '#policyModal', '#toastBox'].forEach(sel => {
           clone.querySelector(sel)?.classList.add('hidden');
         });
         const erpBox = clone.querySelector('#erpTabContent');
@@ -3205,22 +4114,59 @@
     // -----------------------------------------------------------------------
     function initZukhrufApp() {
       try {
+        loadLocalState();
         try {
           const savedToken = localStorage.getItem('zuk_capi_token');
           if (savedToken && !STATE.config.capiAccessToken) STATE.config.capiAccessToken = savedToken;
+          const savedGem = localStorage.getItem('zuk_gemini_key');
+          if (savedGem && !STATE.config.geminiApiKey) STATE.config.geminiApiKey = savedGem;
+          const savedLogo = localStorage.getItem('zuk_custom_logo');
+          if (savedLogo) STATE.customLogoSrc = savedLogo;
+          const savedWish = JSON.parse(localStorage.getItem('zuk_wishlist') || '[]');
+          if (Array.isArray(savedWish)) STATE.wishlist = savedWish;
         } catch (e) {}
         captureAdClickId();
         initMobileAppPwa();
         renderAllLogos();
+        probeHostedLogo();
+        initBrandTextCarousel();
         renderBranchSelector();
         renderHeroCarousel();
         renderCategories();
         renderCatalog();
         renderReviews();
         updateCartBadge();
+        updateWishlistBadge();
         initRealMetaPixel();
         startHeroAutoPlay();
         loadFullStateFromSupabase(false);
+
+        // Guard against delayed Chrome autofill hiding storefront products
+        guardSearchAutofill();
+        setTimeout(guardSearchAutofill, 400);
+        setTimeout(guardSearchAutofill, 1200);
+        window.addEventListener('pageshow', guardSearchAutofill);
+
+        // Real-time cross-tab sync (POS product upload immediately reflects in open storefront tab)
+        window.addEventListener('storage', (ev) => {
+          if (ev.key === 'zuk_store_state_v3') {
+            loadLocalState();
+            renderAllLogos();
+            renderBranchSelector();
+            renderHeroCarousel();
+            renderCategories();
+            renderCatalog();
+            if (STATE.adminUnlocked) renderErpDashboard();
+          }
+        });
+
+        // Auto-open Self-Serve Smart Ad Landing Page when visitor clicks a Facebook Ad link (?product=p1)
+        const urlParams = new URLSearchParams(window.location.search);
+        const targetProduct = urlParams.get('product');
+        if (targetProduct) {
+          const found = STATE.products.find(x => x.id === targetProduct || x.sku.toLowerCase() === targetProduct.toLowerCase());
+          if (found) openOneClickLanding(found.id);
+        }
       } catch (err) {
         console.error('ZUKHRUF Init Error:', err);
       }
