@@ -142,7 +142,7 @@
 
         <!-- Live Search Bar + AI Voice Search (Chrome Autofill Protected) -->
         <div class="order-3 md:order-2 w-full md:flex-1 md:max-w-md relative">
-          <input id="storeSearchInput" name="zuk_product_search_field" type="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="renderCatalog()" placeholder="সিরাম, সানস্ক্রিন, ক্লিনজার বা ব্র্যান্ড খুঁজুন..." class="w-full rounded-full bg-offwhite border border-warmBorder pl-10 pr-16 py-2 text-xs sm:text-sm focus:border-forest focus:bg-white focus:outline-none transition" />
+          <input id="storeSearchInput" name="zuk_q_99" type="search" readonly autocomplete="new-password" autocorrect="off" autocapitalize="off" spellcheck="false" onfocus="this.removeAttribute('readonly');this.dataset.userTyped='1';" oninput="if(this.dataset.userTyped==='1'){renderCatalog();}else{this.value='';}" placeholder="সিরাম, সানস্ক্রিন, ক্লিনজার বা ব্র্যান্ড খুঁজুন..." class="w-full rounded-full bg-offwhite border border-warmBorder pl-10 pr-16 py-2 text-xs sm:text-sm focus:border-forest focus:bg-white focus:outline-none transition" />
           <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
           <button id="clearSearchBtn" type="button" onclick="clearStoreSearch()" title="সার্চ মুছুন" class="hidden absolute right-9 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full hover:bg-cream text-slate-500 flex items-center justify-center text-xs font-bold transition">✕</button>
           <button type="button" onclick="startVoiceSearch()" title="ভয়েস দিয়ে প্রোডাক্ট খুঁজুন (বাংলা/ইংরেজি)" class="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-full hover:bg-cream text-forest flex items-center justify-center text-sm transition">🎤</button>
@@ -1342,7 +1342,10 @@
       if (!grid) return;
       const searchEl = document.getElementById('storeSearchInput');
       const clearBtn = document.getElementById('clearSearchBtn');
-      const q = (searchEl?.value || '').trim().toLowerCase();
+      if (searchEl && searchEl.value && searchEl.dataset.userTyped !== '1') {
+        searchEl.value = '';
+      }
+      const q = (searchEl?.dataset.userTyped === '1' ? (searchEl?.value || '') : '').trim().toLowerCase();
       if (clearBtn) {
         if (q) clearBtn.classList.remove('hidden');
         else clearBtn.classList.add('hidden');
@@ -2004,6 +2007,8 @@
           const transcript = ev.results?.[0]?.[0]?.transcript || '';
           const inp = document.getElementById('storeSearchInput');
           if (inp && transcript) {
+            inp.removeAttribute('readonly');
+            inp.dataset.userTyped = '1';
             inp.value = transcript;
             renderCatalog();
             showToast(`🔍 খোঁজা হচ্ছে: "${transcript}"`);
