@@ -1239,7 +1239,7 @@
 
     function getProductThumbHtml(p, tall = false) {
       if (p.image) {
-        return `<img src="${p.image}" alt="${p.name}" onerror="this.style.display='none'" class="w-full h-full object-cover" />`;
+        return `<img src="${p.image}" alt="${p.name}" onerror="this.style.display='none'" class="w-full h-full object-contain bg-white" />`;
       }
       return `
         <div class="w-full h-full flex flex-col items-center justify-center p-4 bg-gradient-to-br from-[#F3EDE1] via-[#F9F6F0] to-[#EAE0CE] relative">
@@ -1367,11 +1367,10 @@
         const isWished = STATE.wishlist.includes(p.id);
         return `
           <article class="rounded-3xl bg-white border border-warmBorder overflow-hidden shadow-xs hover:shadow-md transition flex flex-col">
-            <div class="relative aspect-[4/3] bg-cream overflow-hidden">
+            <div class="relative aspect-square bg-white overflow-hidden">
               <div onclick="openOneClickLanding('${p.id}')" class="cursor-pointer w-full h-full">
                 ${getProductThumbHtml(p)}
               </div>
-              <span class="absolute top-2.5 left-2.5 rounded-full bg-white/95 border border-warmBorder px-2.5 py-0.5 text-[10px] font-en font-bold text-forest shadow-xs pointer-events-none">Batch: ${p.batch}</span>
               <button onclick="toggleWishlist('${p.id}')" title="পছন্দের তালিকায় রাখুন" class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white/95 border border-warmBorder flex items-center justify-center text-xs shadow-xs hover:scale-105 transition">${isWished ? '❤️' : '🤍'}</button>
               ${hasDiscount ? `<span class="absolute bottom-2.5 left-2.5 rounded-full bg-burnt text-white px-2.5 py-0.5 text-[10px] font-bold shadow pointer-events-none">সাশ্রয় ${formatBDT(p.regularPrice - p.price)}</span>` : ''}
             </div>
@@ -1440,7 +1439,6 @@
             <div class="space-y-3 text-xs">
               <h3 class="text-lg font-extrabold text-forest leading-snug">${p.name}</h3>
               <div class="flex flex-wrap gap-2">
-                <span class="rounded-lg bg-cream border border-warmBorder px-2.5 py-1 font-en font-bold text-forest">Batch: ${p.batch}</span>
                 <span class="rounded-lg bg-cream border border-warmBorder px-2.5 py-1 font-en font-bold text-slate-700">Expiry: ${p.expiry}</span>
               </div>
               <div class="flex items-baseline gap-2 font-en">
@@ -1670,9 +1668,8 @@
           <!-- Left 7 Cols: Product Photo, Price, Tabs (Description / Ingredients / Usage / Reviews) & Instant AI Box -->
           <div class="lg:col-span-7 space-y-4">
             <div class="rounded-3xl bg-white border border-warmBorder p-4 sm:p-5 space-y-4 shadow-sm">
-              <div class="relative aspect-[4/3] sm:aspect-square rounded-2xl overflow-hidden border border-warmBorder bg-cream">
+              <div class="relative aspect-square rounded-2xl overflow-hidden border border-warmBorder bg-white">
                 ${getProductThumbHtml(p, true)}
-                <span class="absolute top-3 left-3 rounded-full bg-white/95 border border-warmBorder px-3 py-1 text-[11px] font-en font-bold text-forest shadow-xs">✓ Batch: ${p.batch}</span>
                 ${hasDiscount ? `<span class="absolute bottom-3 left-3 rounded-full bg-burnt text-white px-3 py-1 text-xs font-bold shadow">🔥 সাশ্রয় ${formatBDT(p.regularPrice - p.price)}</span>` : ''}
               </div>
 
@@ -3262,6 +3259,7 @@ RULES:
                         </div>
                       </td>
                       <td class="p-3 text-right whitespace-nowrap space-x-1">
+                        <button onclick="editProduct('${p.id}')" title="প্রোডাক্ট এডিট করুন" class="rounded-lg bg-amber-100 hover:bg-amber-200 text-forest border border-amber-300 px-2.5 py-1.5 font-bold">✏️ এডিট</button>
                         <button onclick="copyTextSafe(getShareableProductAdUrl('${p.id}'), '🔗 ফেসবুক অ্যাডের সরাসরি সেলফ-সার্ভ লিংক কপি হয়েছে!')" title="ফেসবুক অ্যাডের সরাসরি প্রোডাক্ট লিংক কপি করুন" class="rounded-lg bg-burnt text-white px-2.5 py-1.5 font-bold">🔗 অ্যাড লিংক</button>
                         <button onclick="openStickerModal('${p.id}')" class="rounded-lg bg-forest text-white px-2.5 py-1.5 font-bold">🏷️ স্টিকার</button>
                         <button onclick="deleteProduct('${p.id}')" class="rounded-lg bg-rose-100 text-rose-700 px-2.5 py-1.5 font-bold">✕</button>
@@ -3272,9 +3270,13 @@ RULES:
             </div>
           </div>
 
-          <!-- Add New Product Form -->
-          <form onsubmit="addNewProduct(event)" class="lg:col-span-4 rounded-2xl bg-white border border-warmBorder p-4 space-y-2.5">
-            <h3 class="font-bold text-forest text-sm">➕ নতুন প্রোডাক্ট যোগ করুন</h3>
+          <!-- Add / Edit Product Form -->
+          <form id="productEditorForm" onsubmit="addNewProduct(event)" class="lg:col-span-4 rounded-2xl bg-white border border-warmBorder p-4 space-y-2.5">
+            <input type="hidden" id="npEditId" value="" />
+            <div class="flex items-center justify-between">
+              <h3 id="npFormTitle" class="font-bold text-forest text-sm">➕ নতুন প্রোডাক্ট যোগ করুন</h3>
+              <button type="button" id="npCancelEditBtn" onclick="cancelEditProduct()" class="hidden rounded-lg bg-rose-100 text-rose-700 px-2.5 py-1 text-[11px] font-bold">✕ বাতিল</button>
+            </div>
             <input id="npName" required placeholder="পণ্যের পুরো নাম *" class="w-full rounded-xl border border-warmBorder px-3 py-2" />
             <div class="grid grid-cols-2 gap-2">
               <input id="npBrand" required placeholder="ব্র্যান্ড (যেমন: COSRX) *" class="rounded-xl border border-warmBorder px-3 py-2" />
@@ -3283,7 +3285,7 @@ RULES:
               </select>
             </div>
             <div class="grid grid-cols-2 gap-2">
-              <input id="npBatch" required placeholder="ব্যাচ কোড *" class="rounded-xl border border-warmBorder px-3 py-2 font-en" />
+              <input id="npBatch" placeholder="ব্যাচ কোড (ঐচ্ছিক)" class="rounded-xl border border-warmBorder px-3 py-2 font-en" />
               <input id="npExpiry" required type="date" value="2028-06-30" class="rounded-xl border border-warmBorder px-3 py-2 font-en" />
             </div>
             <div class="grid grid-cols-3 gap-2">
@@ -3297,11 +3299,15 @@ RULES:
             </div>
             <div>
               <label class="font-bold text-forest block mb-1">প্রোডাক্ট ছবি আপলোড (800×800px / WebP)</label>
+              <div id="npImagePreviewWrap" class="hidden mb-1.5 flex items-center gap-2 rounded-xl bg-cream/60 border border-warmBorder p-1.5">
+                <img id="npImagePreview" src="" alt="Current" class="w-10 h-10 rounded-lg object-cover border border-warmBorder" />
+                <span class="text-[10px] text-slate-600">বর্তমান ছবি (নতুন ছবি না দিলে এটিই থাকবে)</span>
+              </div>
               <input id="npImageFile" type="file" accept="image/*" class="w-full text-[11px]" />
             </div>
             <textarea id="npIng" rows="2" placeholder="মূল উপাদান (Ingredients)..." class="w-full rounded-xl border border-warmBorder px-3 py-2"></textarea>
             <textarea id="npUsage" rows="2" placeholder="ব্যবহারবিধি (বাংলায়)..." class="w-full rounded-xl border border-warmBorder px-3 py-2"></textarea>
-            <button type="submit" class="w-full rounded-xl bg-forest hover:bg-forestDark text-white py-2.5 font-bold">প্রোডাক্ট সংরক্ষণ করুন</button>
+            <button id="npSubmitBtn" type="submit" class="w-full rounded-xl bg-forest hover:bg-forestDark text-white py-2.5 font-bold">প্রোডাক্ট সংরক্ষণ করুন</button>
           </form>
         </div>`;
     }
@@ -3350,12 +3356,93 @@ RULES:
       showToast('প্রোডাক্ট তালিকা থেকে সরানো হয়েছে।');
     }
 
+    function editProduct(id) {
+      const p = STATE.products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('npEditId').value = p.id;
+      document.getElementById('npFormTitle').textContent = '✏️ প্রোডাক্ট এডিট করুন';
+      document.getElementById('npSubmitBtn').textContent = '💾 পরিবর্তন সংরক্ষণ করুন';
+      document.getElementById('npCancelEditBtn')?.classList.remove('hidden');
+      document.getElementById('npName').value = p.name || '';
+      document.getElementById('npBrand').value = p.brand || '';
+      const catSel = document.getElementById('npCat');
+      if (catSel) {
+        if (![...catSel.options].some(o => o.value === p.category) && p.category) {
+          const opt = document.createElement('option');
+          opt.value = p.category; opt.textContent = p.category;
+          catSel.appendChild(opt);
+        }
+        catSel.value = p.category || 'Moisturizer';
+      }
+      document.getElementById('npBatch').value = p.batch || '';
+      document.getElementById('npExpiry').value = p.expiry || '2028-06-30';
+      document.getElementById('npCost').value = p.costPrice ?? '';
+      document.getElementById('npReg').value = p.regularPrice || '';
+      document.getElementById('npPrice').value = p.price ?? '';
+      document.getElementById('npStock').value = p.stock ?? 0;
+      document.getElementById('npBarcode').value = p.barcode || '';
+      document.getElementById('npIng').value = p.ingredients || '';
+      document.getElementById('npUsage').value = p.usage || '';
+      const fileInp = document.getElementById('npImageFile');
+      if (fileInp) fileInp.value = '';
+      const prevWrap = document.getElementById('npImagePreviewWrap');
+      const prevImg = document.getElementById('npImagePreview');
+      if (p.image && prevWrap && prevImg) {
+        prevImg.src = p.image;
+        prevWrap.classList.remove('hidden');
+      } else if (prevWrap) {
+        prevWrap.classList.add('hidden');
+      }
+      document.getElementById('productEditorForm')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      showToast(`✏️ "${p.name}" এডিট করার জন্য ডানপাশের ফর্মে লোড হয়েছে!`);
+    }
+
+    function cancelEditProduct() {
+      const form = document.getElementById('productEditorForm');
+      if (form) form.reset();
+      const editId = document.getElementById('npEditId');
+      if (editId) editId.value = '';
+      const title = document.getElementById('npFormTitle');
+      if (title) title.textContent = '➕ নতুন প্রোডাক্ট যোগ করুন';
+      const btn = document.getElementById('npSubmitBtn');
+      if (btn) btn.textContent = 'প্রোডাক্ট সংরক্ষণ করুন';
+      document.getElementById('npCancelEditBtn')?.classList.add('hidden');
+      document.getElementById('npImagePreviewWrap')?.classList.add('hidden');
+    }
+
     function addNewProduct(event) {
       event.preventDefault();
+      const editId = (document.getElementById('npEditId')?.value || '').trim();
       const fileInp = document.getElementById('npImageFile');
       const saveRecord = (imgDataUrl) => {
-        const id = 'p' + Date.now();
         const brand = document.getElementById('npBrand').value.trim();
+        if (editId) {
+          const existing = STATE.products.find(x => x.id === editId);
+          if (existing) {
+            existing.name = document.getElementById('npName').value.trim();
+            existing.brand = brand;
+            existing.category = document.getElementById('npCat').value;
+            existing.batch = document.getElementById('npBatch').value.trim().toUpperCase();
+            existing.expiry = document.getElementById('npExpiry').value;
+            existing.costPrice = Number(document.getElementById('npCost').value || 0);
+            existing.regularPrice = Number(document.getElementById('npReg').value || 0);
+            existing.price = Number(document.getElementById('npPrice').value || 0);
+            existing.stock = Number(document.getElementById('npStock').value || 0);
+            existing.barcode = document.getElementById('npBarcode').value.trim() || existing.barcode;
+            if (imgDataUrl) existing.image = imgDataUrl;
+            existing.ingredients = document.getElementById('npIng').value.trim();
+            existing.usage = document.getElementById('npUsage').value.trim();
+          }
+          saveLocalState();
+          saveFullStateToSupabaseSilent();
+          renderCategories();
+          renderCatalog();
+          renderErpTabContent();
+          showToast('✅ প্রোডাক্টের তথ্য সফলভাবে আপডেট ও ক্লাউডে সেভ হয়েছে!');
+          return;
+        }
+
+        const id = 'p' + Date.now();
         const barcode = document.getElementById('npBarcode').value.trim() || String(8809000000000 + Math.floor(Math.random() * 9999999));
         STATE.products.unshift({
           id,
