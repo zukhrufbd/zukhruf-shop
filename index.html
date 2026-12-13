@@ -94,14 +94,16 @@
           <span class="rounded-full bg-burnt px-2 py-0.5 text-[10px] font-bold text-white">100% Authentic</span>
           <span>প্রতিটি প্রোডাক্টের ব্যাচ কোড ও মেয়াদ যাচাই করে কিনুন • সারা দেশে ক্যাশ অন ডেলিভারি</span>
         </div>
-        <div class="flex items-center gap-3 font-semibold">
-          <button onclick="openSkinQuizModal()" class="hover:text-amber-200 underline underline-offset-2">✨ AI রুটিন ফাইন্ডার</button>
+        <div class="flex items-center gap-2.5 sm:gap-3 font-semibold">
+          <button onclick="openSkinQuizModal()" data-i18n="topQuiz" class="hover:text-amber-200 underline underline-offset-2">✨ AI রুটিন ফাইন্ডার</button>
           <span class="opacity-40">|</span>
-          <button onclick="openModal('batchModal')" class="hover:text-amber-200 underline underline-offset-2">ব্যাচ কোড যাচাই</button>
+          <button id="topLoginBtn" onclick="openCustomerAccountModal()" class="hover:text-amber-200 underline underline-offset-2">👤 লগইন</button>
           <span class="opacity-40">|</span>
-          <button onclick="openModal('trackModal')" class="hover:text-amber-200 underline underline-offset-2">অর্ডার ট্র্যাক</button>
+          <button onclick="openModal('trackModal')" data-i18n="topTrack" class="hover:text-amber-200 underline underline-offset-2">অর্ডার ট্র্যাক</button>
           <span class="opacity-40 hidden sm:inline">|</span>
-          <button onclick="installZukhrufApp()" class="hidden sm:inline hover:text-amber-200">📲 অ্যাপ ইনস্টল</button>
+          <button onclick="installZukhrufApp()" data-i18n="topApp" class="hidden sm:inline hover:text-amber-200">📲 অ্যাপ ইনস্টল</button>
+          <span class="opacity-40">|</span>
+          <button id="langToggleBtn" onclick="toggleSiteLanguage()" title="ভাষা পরিবর্তন করুন (বাংলা / English)" class="rounded-full bg-white/15 hover:bg-white/25 border border-white/25 px-2.5 py-0.5 text-[10px] font-en font-bold text-white transition">বাং | EN</button>
         </div>
       </div>
     </div>
@@ -614,6 +616,23 @@
     </div>
   </div>
 
+  <!-- Customer Account / Login Modal -->
+  <div id="customerAccountModal" class="fixed inset-0 z-[155] hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full max-h-[88vh] overflow-y-auto p-6 shadow-2xl border border-warmBorder space-y-4 text-xs">
+      <div class="flex items-center justify-between border-b border-warmBorder pb-3">
+        <div class="flex items-center gap-2.5">
+          <span class="zuk-logo-slot w-9 h-9 inline-flex rounded-full bg-white overflow-hidden shadow-xs"></span>
+          <div>
+            <h3 class="font-extrabold text-forest text-base">👤 কাস্টমার লগইন ও অ্যাকাউন্ট</h3>
+            <p class="text-[11px] text-slate-500">লগইন করলে দ্রুত অর্ডার ও নিজের অর্ডার হিস্ট্রি দেখতে পারবেন</p>
+          </div>
+        </div>
+        <button onclick="closeModal('customerAccountModal')" class="w-8 h-8 rounded-full bg-cream font-bold">✕</button>
+      </div>
+      <div id="customerAccountBody"></div>
+    </div>
+  </div>
+
   <!-- Legal / Policy Info Modal -->
   <div id="policyModal" class="fixed inset-0 z-[150] hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-warmBorder space-y-4">
@@ -649,6 +668,8 @@
       activeErpTab: 'pos',
       activeBranchId: 'BR-01',
       activeCategory: 'সব প্রোডাক্ট',
+      lang: 'bn',
+      customerUser: null,
       activeHeroIndex: 0,
       heroTimer: null,
       brandCarouselIndex: 0,
@@ -1265,7 +1286,7 @@
 
       track.innerHTML = `
         <div class="relative min-h-[260px] sm:min-h-[340px] bg-gradient-to-r ${b.bg || 'from-[#143B2B] to-[#0D2A1E]'} text-white flex items-center">
-          ${b.image ? `<img src="${b.image}" alt="${b.title}" class="absolute inset-0 w-full h-full object-cover opacity-35" />` : ''}
+          ${b.image ? `<img src="${b.image}" alt="${b.title}" class="absolute inset-0 w-full h-full object-cover" /><div class="absolute inset-0 bg-gradient-to-r from-[#143B2B]/85 via-[#143B2B]/45 to-transparent"></div>` : ''}
           <div class="relative z-10 w-full px-6 sm:px-12 py-8 sm:py-12 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
             <div class="md:col-span-8 space-y-3.5">
               <span class="inline-block rounded-full bg-white/15 border border-white/25 px-3.5 py-1 text-[11px] font-bold tracking-wide text-amber-200">${b.tag}</span>
@@ -1371,7 +1392,11 @@
               <div onclick="openOneClickLanding('${p.id}')" class="cursor-pointer w-full h-full">
                 ${getProductThumbHtml(p)}
               </div>
-              <button onclick="toggleWishlist('${p.id}')" title="পছন্দের তালিকায় রাখুন" class="absolute top-2.5 right-2.5 w-7 h-7 rounded-full bg-white/95 border border-warmBorder flex items-center justify-center text-xs shadow-xs hover:scale-105 transition">${isWished ? '❤️' : '🤍'}</button>
+              <button onclick="toggleWishlist('${p.id}')" title="পছন্দের তালিকায় রাখুন" class="absolute top-2.5 left-2.5 w-8 h-8 rounded-full ${isWished ? 'bg-rose-600 text-white border-rose-600' : 'bg-white/95 text-rose-600 border-rose-200'} border flex items-center justify-center text-sm shadow-sm hover:scale-105 transition">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${isWished ? 'currentColor' : '#E11D48'}" stroke="${isWished ? 'currentColor' : '#BE123C'}" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+                </svg>
+              </button>
               ${hasDiscount ? `<span class="absolute bottom-2.5 left-2.5 rounded-full bg-burnt text-white px-2.5 py-0.5 text-[10px] font-bold shadow pointer-events-none">সাশ্রয় ${formatBDT(p.regularPrice - p.price)}</span>` : ''}
             </div>
             <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-3">
@@ -2707,9 +2732,14 @@ RULES:
       const validOrders = STATE.orders.filter(o => !o.status.includes('Cancelled'));
       const totalSales = validOrders.reduce((s, o) => s + Number(o.total || 0), 0);
       const totalCogs = validOrders.reduce((s, o) => s + (o.items || []).reduce((cs, i) => cs + Number(i.costPrice || Math.round(i.price * 0.7)) * i.qty, 0), 0);
+      const grossProfit = totalSales - totalCogs;
       const totalExpenses = STATE.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
-      const netProfit = totalSales - totalCogs - totalExpenses;
-      return { totalSales, totalCogs, totalExpenses, netProfit, validCount: validOrders.length };
+      const netProfit = grossProfit - totalExpenses;
+      const totalStockQty = STATE.products.reduce((s, p) => s + Math.max(0, Number(p.stock || 0)), 0);
+      const stockCostValue = STATE.products.reduce((s, p) => s + Math.max(0, Number(p.stock || 0)) * Number(p.costPrice || 0), 0);
+      const stockSellValue = STATE.products.reduce((s, p) => s + Math.max(0, Number(p.stock || 0)) * Number(p.price || 0), 0);
+      const stockPotentialProfit = stockSellValue - stockCostValue;
+      return { totalSales, totalCogs, grossProfit, totalExpenses, netProfit, validCount: validOrders.length, totalStockQty, stockCostValue, stockSellValue, stockPotentialProfit };
     }
 
     function renderErpDashboard() {
@@ -3220,8 +3250,8 @@ RULES:
           <div class="lg:col-span-8 rounded-2xl bg-white border border-warmBorder overflow-hidden shadow-xs">
             <div class="p-4 border-b border-warmBorder flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 class="font-bold text-forest text-sm">🏷️ সেন্ট্রাল ইনভেন্টরি ও স্টিকার প্রিন্ট (${STATE.products.length}টি পণ্য)</h3>
-                <p class="text-[11px] text-slate-500">দাম বা স্টক আপডেট করলেই ওয়েবসাইট, POS ও মোবাইল অ্যাপে সাথে সাথে বদলে যাবে</p>
+                <h3 class="font-bold text-forest text-sm">🏷️ সেন্ট্রাল ইনভেন্টরি ও স্টিকার প্রিন্ট (${STATE.products.length}টি পণ্য • ${computeFinancials().totalStockQty} পিস)</h3>
+                <p class="text-[11px] text-slate-600 font-semibold">বর্তমান স্টক ভ্যালু: <span class="font-en text-forest font-extrabold">ক্রয় ${formatBDT(computeFinancials().stockCostValue)}</span> • <span class="font-en text-burnt font-extrabold">বিক্রয় ${formatBDT(computeFinancials().stockSellValue)}</span></p>
               </div>
               <button onclick="openCameraScanner('stock')" class="rounded-xl bg-burnt text-white px-3 py-1.5 font-bold">📷 ক্রয় স্ক্যান (+স্টক)</button>
             </div>
@@ -3628,6 +3658,61 @@ RULES:
       const fin = computeFinancials();
       box.innerHTML = `
         <div class="space-y-5 text-xs">
+          <!-- বর্তমান স্টক ভ্যালু (স্টকে কত টাকার প্রোডাক্ট আছে) -->
+          <div class="rounded-2xl bg-gradient-to-r from-forest to-forestDark text-white p-4 sm:p-5 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-2.5">
+              <div>
+                <div class="text-[10px] font-en font-bold text-amber-200 uppercase tracking-wider">Live Inventory Valuation</div>
+                <h3 class="font-extrabold text-sm sm:text-base">📦 বর্তমান স্টক ভ্যালু (স্টকে মোট কত টাকার প্রোডাক্ট আছে)</h3>
+              </div>
+              <span class="rounded-full bg-white/15 border border-white/25 px-3 py-1 font-en font-bold text-xs">${STATE.products.length}টি আইটেম • মোট ${fin.totalStockQty} পিস</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="rounded-xl bg-white/10 border border-white/15 p-3">
+                <div class="text-cream/80 font-semibold">স্টকের মোট ক্রয়মূল্য (ইনভেস্টমেন্ট)</div>
+                <div class="font-en text-xl sm:text-2xl font-extrabold text-white mt-0.5">${formatBDT(fin.stockCostValue)}</div>
+              </div>
+              <div class="rounded-xl bg-white/10 border border-white/15 p-3">
+                <div class="text-cream/80 font-semibold">স্টকের মোট বিক্রয়মূল্য (মার্কেট ভ্যালু)</div>
+                <div class="font-en text-xl sm:text-2xl font-extrabold text-amber-300 mt-0.5">${formatBDT(fin.stockSellValue)}</div>
+              </div>
+              <div class="rounded-xl bg-white/10 border border-white/15 p-3">
+                <div class="text-cream/80 font-semibold">স্টক বিক্রি হলে সম্ভাব্য লাভ</div>
+                <div class="font-en text-xl sm:text-2xl font-extrabold text-emerald-300 mt-0.5">+${formatBDT(fin.stockPotentialProfit)}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- টোটাল আয়-ব্যয় ও লাভ-ক্ষতি সামারি (Total Income & Expense Summary) -->
+          <div class="rounded-2xl bg-white border border-warmBorder p-4 sm:p-5 shadow-xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-warmBorder pb-2.5">
+              <h3 class="font-extrabold text-forest text-sm">📊 টোটাল আয়-ব্যয় ও লাভ-ক্ষতি সামারি (Income & Expense Summary)</h3>
+              <span class="rounded-full bg-cream border border-warmBorder px-3 py-0.5 font-bold text-forest">${fin.validCount}টি অর্ডার • ${STATE.expenses.length}টি খরচ</span>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-5 gap-2.5">
+              <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3">
+                <div class="text-slate-600 font-bold">১. মোট আয় (বিক্রি)</div>
+                <div class="font-en text-lg font-extrabold text-emerald-800 mt-0.5">${formatBDT(fin.totalSales)}</div>
+              </div>
+              <div class="rounded-xl bg-offwhite border border-warmBorder p-3">
+                <div class="text-slate-600 font-bold">২. পণ্যের ক্রয়মূল্য</div>
+                <div class="font-en text-lg font-extrabold text-slate-700 mt-0.5">-${formatBDT(fin.totalCogs)}</div>
+              </div>
+              <div class="rounded-xl bg-cream/70 border border-warmBorder p-3">
+                <div class="text-forest font-bold">৩. গ্রস লাভ (Gross)</div>
+                <div class="font-en text-lg font-extrabold text-forest mt-0.5">${formatBDT(fin.grossProfit)}</div>
+              </div>
+              <div class="rounded-xl bg-rose-50/70 border border-rose-200 p-3">
+                <div class="text-rose-700 font-bold">৪. মোট ব্যয় (খরচ)</div>
+                <div class="font-en text-lg font-extrabold text-rose-700 mt-0.5">-${formatBDT(fin.totalExpenses)}</div>
+              </div>
+              <div class="col-span-2 lg:col-span-1 rounded-xl ${fin.netProfit >= 0 ? 'bg-forest text-white' : 'bg-rose-700 text-white'} p-3">
+                <div class="opacity-85 font-bold">৫. আসল নিট লাভ/ক্ষতি</div>
+                <div class="font-en text-lg font-extrabold text-amber-300 mt-0.5">${formatBDT(fin.netProfit)}</div>
+              </div>
+            </div>
+          </div>
+
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
             <div class="rounded-2xl bg-white border border-warmBorder p-4">
               <div class="text-slate-500 font-bold">💵 শোরুম ক্যাশ ফান্ড</div>
@@ -4204,6 +4289,122 @@ RULES:
     // -----------------------------------------------------------------------
     // 19. INITIALIZE ON PAGE LOAD
     // -----------------------------------------------------------------------
+    // -----------------------------------------------------------------------
+    // 18B. CUSTOMER LOGIN / MY ACCOUNT & BANGLA/ENGLISH LANGUAGE TOGGLE
+    // -----------------------------------------------------------------------
+    function openCustomerAccountModal() {
+      renderCustomerAccountBody();
+      openModal('customerAccountModal');
+      renderAllLogos();
+    }
+
+    function renderCustomerAccountBody() {
+      const box = document.getElementById('customerAccountBody');
+      if (!box) return;
+      if (STATE.customerUser) {
+        const myOrders = STATE.orders.filter(o => o.phone === STATE.customerUser.phone);
+        box.innerHTML = `
+          <div class="space-y-4">
+            <div class="rounded-2xl bg-cream/70 border border-warmBorder p-4 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-extrabold text-forest text-sm">👤 ${escapeHtmlSafe(STATE.customerUser.name)}</div>
+                <div class="font-en text-slate-600 font-bold">${escapeHtmlSafe(STATE.customerUser.phone)}</div>
+                <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtmlSafe(STATE.customerUser.address || '')}</div>
+              </div>
+              <button onclick="logoutCustomerAccount()" class="rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 px-3 py-1.5 font-bold">লগআউট</button>
+            </div>
+            <div class="space-y-2">
+              <div class="font-bold text-forest">📦 আপনার অর্ডারসমূহ (${myOrders.length}টি):</div>
+              ${myOrders.length ? myOrders.map(o => `
+                <div class="rounded-xl bg-offwhite border border-warmBorder p-3 space-y-1">
+                  <div class="flex justify-between font-bold text-forest"><span class="font-en">#${o.id}</span><span class="text-burnt">${o.status}</span></div>
+                  <div class="text-[11px] text-slate-600">${(o.items || []).map(i => i.name + ' ×' + i.qty).join(', ')}</div>
+                  <div class="font-en font-extrabold text-forest">${formatBDT(o.total)} (${o.paymentMethod})</div>
+                </div>`).join('') : '<div class="rounded-xl bg-offwhite border border-warmBorder p-4 text-center text-slate-500">এখনো কোনো অর্ডার পাওয়া যায়নি।</div>'}
+            </div>
+          </div>`;
+      } else {
+        box.innerHTML = `
+          <form onsubmit="submitCustomerLogin(event)" class="space-y-3">
+            <div>
+              <label class="font-bold text-forest block mb-1">আপনার নাম *</label>
+              <input id="custLoginName" required placeholder="যেমন: নুসরাত জাহান" class="w-full rounded-xl border border-warmBorder px-3 py-2.5 focus:border-forest focus:outline-none" />
+            </div>
+            <div>
+              <label class="font-bold text-forest block mb-1">মোবাইল নম্বর (১১ সংখ্যা) *</label>
+              <input id="custLoginPhone" required type="tel" placeholder="01XXXXXXXXX" class="w-full rounded-xl border border-warmBorder px-3 py-2.5 font-en focus:border-forest focus:outline-none" />
+            </div>
+            <div>
+              <label class="font-bold text-forest block mb-1">ডেলিভারি ঠিকানা (ঐচ্ছিক)</label>
+              <textarea id="custLoginAddr" rows="2" placeholder="বাসা নং, রোড, এলাকা ও জেলা..." class="w-full rounded-xl border border-warmBorder px-3 py-2 focus:border-forest focus:outline-none"></textarea>
+            </div>
+            <button type="submit" class="w-full rounded-xl bg-forest hover:bg-forestDark text-white py-3 font-extrabold shadow transition">✅ লগইন / অ্যাকাউন্ট সেভ করুন</button>
+          </form>`;
+      }
+    }
+
+    function submitCustomerLogin(event) {
+      event.preventDefault();
+      const name = document.getElementById('custLoginName')?.value.trim();
+      const rawPhone = document.getElementById('custLoginPhone')?.value.trim();
+      const address = document.getElementById('custLoginAddr')?.value.trim() || '';
+      const phone = (rawPhone || '').replace(/[\s\-+]/g, '').replace(/^88/, '');
+      if (!/^01[3-9]\d{8}$/.test(phone)) {
+        showToast('সঠিক ১১ সংখ্যার বাংলাদেশি মোবাইল নম্বর দিন (01XXXXXXXXX)।', true);
+        return;
+      }
+      STATE.customerUser = { name, phone, address };
+      try { localStorage.setItem('zuk_customer_user', JSON.stringify(STATE.customerUser)); } catch (e) {}
+      updateTopLoginButton();
+      renderCustomerAccountBody();
+      showToast(`✅ স্বাগতম ${name}! আপনার অ্যাকাউন্ট লগইন হয়েছে।`);
+    }
+
+    function logoutCustomerAccount() {
+      STATE.customerUser = null;
+      try { localStorage.removeItem('zuk_customer_user'); } catch (e) {}
+      updateTopLoginButton();
+      renderCustomerAccountBody();
+      showToast('আপনি সফলভাবে লগআউট হয়েছেন।');
+    }
+
+    function updateTopLoginButton() {
+      const btn = document.getElementById('topLoginBtn');
+      if (!btn) return;
+      if (STATE.customerUser) {
+        btn.textContent = `👤 ${STATE.customerUser.name.split(' ')[0]}`;
+      } else {
+        btn.textContent = STATE.lang === 'en' ? '👤 Login' : '👤 লগইন';
+      }
+    }
+
+    function applySiteLanguage() {
+      const isEn = STATE.lang === 'en';
+      const langBtn = document.getElementById('langToggleBtn');
+      if (langBtn) langBtn.textContent = isEn ? 'বাংলা | EN ✓' : 'বাং ✓ | EN';
+      const map = {
+        topQuiz: isEn ? '✨ AI Routine Finder' : '✨ AI রুটিন ফাইন্ডার',
+        topTrack: isEn ? 'Track Order' : 'অর্ডার ট্র্যাক',
+        topApp: isEn ? '📲 Install App' : '📲 অ্যাপ ইনস্টল'
+      };
+      Object.entries(map).forEach(([k, v]) => {
+        const el = document.querySelector(`[data-i18n="${k}"]`);
+        if (el) el.textContent = v;
+      });
+      const searchEl = document.getElementById('storeSearchInput');
+      if (searchEl) searchEl.placeholder = isEn ? 'Search serum, sunscreen, cleanser or brand...' : 'সিরাম, সানস্ক্রিন, ক্লিনজার বা ব্র্যান্ড খুঁজুন...';
+      const catTitle = document.querySelector('#catalogSection h2');
+      if (catTitle) catTitle.textContent = isEn ? 'Verified Skincare Collection' : 'ভেরিফায়েড স্কিনকেয়ার কালেকশন';
+      updateTopLoginButton();
+    }
+
+    function toggleSiteLanguage() {
+      STATE.lang = STATE.lang === 'bn' ? 'en' : 'bn';
+      try { localStorage.setItem('zuk_site_lang', STATE.lang); } catch (e) {}
+      applySiteLanguage();
+      showToast(STATE.lang === 'en' ? '🌐 Language switched to English' : '🌐 ভাষা বাংলায় পরিবর্তন করা হয়েছে');
+    }
+
     function initZukhrufApp() {
       try {
         loadLocalState();
@@ -4216,6 +4417,10 @@ RULES:
           if (savedLogo) STATE.customLogoSrc = savedLogo;
           const savedWish = JSON.parse(localStorage.getItem('zuk_wishlist') || '[]');
           if (Array.isArray(savedWish)) STATE.wishlist = savedWish;
+          const savedCust = JSON.parse(localStorage.getItem('zuk_customer_user') || 'null');
+          if (savedCust && savedCust.phone) STATE.customerUser = savedCust;
+          const savedLang = localStorage.getItem('zuk_site_lang');
+          if (savedLang === 'en' || savedLang === 'bn') STATE.lang = savedLang;
         } catch (e) {}
         captureAdClickId();
         initMobileAppPwa();
@@ -4229,6 +4434,7 @@ RULES:
         renderReviews();
         updateCartBadge();
         updateWishlistBadge();
+        applySiteLanguage();
         initRealMetaPixel();
         startHeroAutoPlay();
         loadFullStateFromSupabase(false);
