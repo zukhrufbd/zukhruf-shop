@@ -253,6 +253,9 @@
           <p class="text-cream/80 leading-relaxed">প্রতিটি প্রোডাক্টের অফিশিয়াল ব্যাচ ও মেয়াদ নিশ্চিত করে বাংলাদেশের ক্রেতাদের হাতে পৌঁছে দেওয়াই আমাদের অঙ্গীকার।</p>
           <div class="font-semibold text-amber-200">📍 শোরুম: টিকাটুলি, ঢাকা</div>
           <div class="font-en font-bold text-white">📞 Hotline / WhatsApp: 01344625350</div>
+          <div class="pt-1">
+            <a href="https://www.facebook.com/zukhrufbd" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 px-3 py-1.5 font-en font-bold text-white transition">📘 Facebook: fb.com/zukhrufbd</a>
+          </div>
         </div>
 
         <div class="space-y-2">
@@ -691,6 +694,7 @@
         deliveryOutside: 120,
         bkashNumber: '01344625350',
         repHotline: '01344625350',
+        facebookPageUrl: 'https://www.facebook.com/zukhrufbd',
         bankName: 'Islami Bank',
         bankAccName: 'Zukhruf',
         bankAccNo: '2050 311 01 00242000',
@@ -921,26 +925,7 @@
           usage: 'রাতে পা পরিষ্কার করে মুছে গোড়ালিতে ভালোভাবে ম্যাসাজ করুন।'
         }
       ],
-      reviews: [
-        {
-          name: 'তানজিলা আক্তার',
-          city: 'ধানমন্ডি, ঢাকা',
-          batch: 'COS-2026-92B',
-          text: 'বক্সের গায়ে থাকা ব্যাচ কোড ওয়েবসাইটে চেক করে কনফার্ম হয়েছি। প্যাকেজিং ও ডেলিভারি সার্ভিস খুবই প্রফেশনাল।'
-        },
-        {
-          name: 'ফারহানা ইসলাম',
-          city: 'চট্টগ্রাম',
-          batch: 'BOJ-2026-41K',
-          text: 'আগে অনলাইনে সানস্ক্রিন কিনতে ভয় লাগত। ZUKHRUF থেকে নিয়ে মেয়াদ ও সোর্সিং দেখে নিশ্চিন্তে ব্যবহার করছি।'
-        },
-        {
-          name: 'রাফিয়া সুলতানা',
-          city: 'উত্তরা, ঢাকা',
-          batch: 'CRV-2026-19U',
-          text: 'খুব দ্রুত ডেলিভারি পেয়েছি এবং ক্যাশ অন ডেলিভারিতে পার্সেল চেক করে পেমেন্ট করার সুবিধাটা দারুণ লেগেছে।'
-        }
-      ],
+      reviews: [],
       customers: [
         {
           phone: '01711223344',
@@ -1286,20 +1271,14 @@
 
       track.innerHTML = `
         <div class="relative min-h-[260px] sm:min-h-[340px] bg-gradient-to-r ${b.bg || 'from-[#143B2B] to-[#0D2A1E]'} text-white flex items-center">
-          ${b.image ? `<img src="${b.image}" alt="${b.title}" class="absolute inset-0 w-full h-full object-cover" /><div class="absolute inset-0 bg-gradient-to-r from-[#143B2B]/85 via-[#143B2B]/45 to-transparent"></div>` : ''}
+          ${b.image ? `<img src="${b.image}" alt="${b.title}" class="absolute inset-0 w-full h-full object-cover" /><div class="absolute inset-0 bg-gradient-to-r from-[#143B2B]/70 via-[#143B2B]/25 to-transparent"></div>` : ''}
           <div class="relative z-10 w-full px-6 sm:px-12 py-8 sm:py-12 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-            <div class="md:col-span-8 space-y-3.5">
+            <div class="md:col-span-7 space-y-3.5">
               <span class="inline-block rounded-full bg-white/15 border border-white/25 px-3.5 py-1 text-[11px] font-bold tracking-wide text-amber-200">${b.tag}</span>
-              <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight">${b.title}</h1>
-              <p class="text-xs sm:text-sm text-cream/90 max-w-xl leading-relaxed">${b.subtitle}</p>
+              <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight drop-shadow-sm">${b.title}</h1>
+              <p class="text-xs sm:text-sm text-cream/95 max-w-xl leading-relaxed drop-shadow-xs">${b.subtitle}</p>
               <div class="flex flex-wrap gap-2.5 pt-1">
                 <a href="#catalogSection" class="rounded-full bg-burnt hover:bg-burntDark text-white px-5 py-2.5 text-xs sm:text-sm font-bold shadow-lg transition">🛍️ ${b.cta || 'কালেকশন দেখুন'}</a>
-                <button onclick="openModal('batchModal')" class="rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white px-5 py-2.5 text-xs sm:text-sm font-bold transition">✓ ব্যাচ কোড যাচাই</button>
-              </div>
-            </div>
-            <div class="hidden md:flex md:col-span-4 justify-end">
-              <div class="rounded-full bg-white/10 border border-white/25 backdrop-blur-sm p-3.5 shadow-2xl">
-                <span class="zuk-logo-slot w-40 h-40 lg:w-44 lg:h-44 inline-flex items-center justify-center bg-white rounded-full p-0 shadow-xl overflow-hidden"></span>
               </div>
             </div>
           </div>
@@ -1327,7 +1306,7 @@
     }
 
     function renderCategories() {
-      const cats = ['সব প্রোডাক্ট', ...new Set(STATE.products.map(p => p.category))];
+      const cats = ['সব প্রোডাক্ট', ...new Set(STATE.products.filter(p => !p.posOnly).map(p => p.category))];
       const bar = document.getElementById('categoryFilterBar');
       if (!bar) return;
       bar.innerHTML = cats.map(c => `
@@ -1372,6 +1351,7 @@
         else clearBtn.classList.add('hidden');
       }
       const filtered = STATE.products.filter(p => {
+        if (p.posOnly) return false;
         const matchCat = STATE.activeCategory === 'সব প্রোডাক্ট' || p.category === STATE.activeCategory;
         const matchQ = !q || p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.batch.toLowerCase().includes(q);
         return matchCat && matchQ;
@@ -1429,21 +1409,47 @@
       renderAllLogos();
     }
 
+    function getAllRealReviews() {
+      const collected = [];
+      STATE.products.forEach(p => {
+        if (Array.isArray(p.reviews)) {
+          p.reviews.forEach(r => collected.push({ ...r, productId: p.id, productName: p.name }));
+        }
+      });
+      if (Array.isArray(STATE.reviews) && STATE.reviews.length && !collected.length) {
+        return STATE.reviews;
+      }
+      return collected.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    }
+
     function renderReviews() {
       const box = document.getElementById('reviewsGrid');
       if (!box) return;
-      box.innerHTML = STATE.reviews.map(r => `
+      const allRevs = getAllRealReviews().slice(0, 6);
+      if (!allRevs.length) {
+        box.innerHTML = `
+          <div class="col-span-full rounded-3xl bg-white border border-warmBorder p-8 text-center space-y-2">
+            <div class="text-2xl">⭐</div>
+            <div class="font-bold text-forest text-sm">এখনো কোনো কাস্টমার রিভিউ জমা পড়েনি</div>
+            <p class="text-xs text-slate-500">যেকোনো প্রোডাক্টে ক্লিক করে “রিভিউ ⭐” ট্যাব থেকে আপনার আসল অভিজ্ঞতা ও রেটিং দিন!</p>
+          </div>`;
+        return;
+      }
+      box.innerHTML = allRevs.map(r => {
+        const stars = '★'.repeat(Math.max(1, Math.min(5, Number(r.rating || 5)))) + '☆'.repeat(5 - Math.max(1, Math.min(5, Number(r.rating || 5))));
+        return `
         <div class="rounded-3xl bg-white border border-warmBorder p-5 space-y-2.5 shadow-xs">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <div>
-              <div class="font-bold text-sm text-forest">${r.name}</div>
-              <div class="text-[11px] text-slate-500">${r.city}</div>
+              <div class="font-bold text-sm text-forest">${escapeHtmlSafe(r.name)}</div>
+              <div class="text-[11px] text-slate-500">${escapeHtmlSafe(r.city || 'বাংলাদেশ')} ${r.date ? '• ' + escapeHtmlSafe(r.date) : ''}</div>
             </div>
-            <div class="text-amber-500 text-xs">★★★★★</div>
+            <div class="text-amber-500 text-sm tracking-tight">${stars}</div>
           </div>
-          <p class="text-xs text-slate-700 leading-relaxed">“${r.text}”</p>
-          <div class="inline-block rounded-full bg-cream border border-warmBorder px-2.5 py-0.5 text-[10px] font-en font-bold text-forest">✓ Verified Batch: ${r.batch}</div>
-        </div>`).join('');
+          <p class="text-xs text-slate-700 leading-relaxed">“${escapeHtmlSafe(r.text)}”</p>
+          ${r.productName ? `<div class="inline-block rounded-full bg-cream border border-warmBorder px-2.5 py-0.5 text-[10px] font-bold text-forest truncate max-w-full">🛍️ ${escapeHtmlSafe(r.productName)}</div>` : ''}
+        </div>`;
+      }).join('');
     }
 
     function openProductDetail(productId) {
@@ -1678,7 +1684,7 @@
       const inStock = p.stock > 0;
       const hasDiscount = p.regularPrice && p.regularPrice > p.price;
       const ingredientPills = (p.ingredients || '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 6);
-      const upsellProducts = STATE.products.filter(x => x.id !== p.id && x.stock > 0).slice(0, 2);
+      const upsellProducts = STATE.products.filter(x => x.id !== p.id && x.stock > 0 && !x.posOnly).slice(0, 2);
       const lpItems = [{ id: p.id, name: p.name, price: p.price, costPrice: p.costPrice, qty: 1 }];
 
       document.getElementById('landingContent').innerHTML = `
@@ -1710,7 +1716,14 @@
                     <span class="text-3xl font-extrabold text-forest">${formatBDT(p.price)}</span>
                     ${hasDiscount ? `<span class="text-base text-slate-400 line-through">${formatBDT(p.regularPrice)}</span>` : ''}
                   </div>
-                  <div class="text-xs font-bold text-amber-500">★★★★★ <span class="text-slate-600 font-sans">(৪.৯/৫ ভেরিফায়েড রেটিং)</span></div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <button type="button" onclick="switchLandingInfoTab('rev');document.getElementById('lpTabPanel_rev')?.scrollIntoView({behavior:'smooth',block:'nearest'});" class="text-xs font-bold text-amber-500 hover:underline">
+                      ${(p.reviews && p.reviews.length)
+                        ? `${'★'.repeat(Math.round(p.reviews.reduce((s, r) => s + Number(r.rating || 5), 0) / p.reviews.length))}${'☆'.repeat(5 - Math.round(p.reviews.reduce((s, r) => s + Number(r.rating || 5), 0) / p.reviews.length))} <span class="text-slate-600 font-sans">(${(p.reviews.reduce((s, r) => s + Number(r.rating || 5), 0) / p.reviews.length).toFixed(1)}/৫ • ${p.reviews.length}টি রিভিউ)</span>`
+                        : `☆☆☆☆☆ <span class="text-slate-600 font-sans">(এখনো রিভিউ নেই • রিভিউ লিখুন)</span>`}
+                    </button>
+                    <button type="button" onclick="shareProductToFacebook('${p.id}')" class="rounded-full bg-[#1877F2] hover:bg-[#145DBF] text-white px-3 py-1 text-[11px] font-bold shadow-xs transition">📘 ফেসবুকে পোস্ট</button>
+                  </div>
                 </div>
               </div>
 
@@ -1750,16 +1763,39 @@
                   <div class="rounded-xl bg-amber-50 border border-amber-200 p-2.5 text-[11px] text-burnt font-semibold">⚠️ সতর্কতা: যেকোনো নতুন স্কিনকেয়ার পণ্য প্রথমবার ব্যবহারের আগে কানের পেছনে বা চোয়ালের নিচে প্যাচ টেস্ট করে নিন।</div>
                 </div>
 
-                <div id="lpTabPanel_rev" class="hidden mt-3 space-y-2.5 text-xs">
-                  ${STATE.reviews.map(r => `
-                    <div class="rounded-2xl bg-offwhite border border-warmBorder p-3.5 space-y-1">
-                      <div class="flex items-center justify-between">
-                        <strong class="text-forest">${r.name} • ${r.city}</strong>
-                        <span class="text-amber-500">★★★★★</span>
+                <div id="lpTabPanel_rev" class="hidden mt-3 space-y-3 text-xs">
+                  <!-- দারাজ স্টাইল অরিজিনাল কাস্টমার রিভিউ ফর্ম -->
+                  <form onsubmit="submitProductReview(event, '${p.id}')" class="rounded-2xl bg-cream/60 border border-warmBorder p-4 space-y-2.5">
+                    <div class="font-extrabold text-forest text-sm">✍️ আপনার আসল রিভিউ ও রেটিং দিন</div>
+                    <div class="flex items-center gap-2">
+                      <span class="font-bold text-slate-600">রেটিং বাছাই করুন:</span>
+                      <input type="hidden" id="revRatingVal" value="5" />
+                      <div id="revStarPicker" class="flex items-center gap-1 text-xl cursor-pointer select-none">
+                        ${[1,2,3,4,5].map(n => `<button type="button" onclick="setReviewStar(${n})" data-star="${n}" class="text-amber-500 hover:scale-110 transition">★</button>`).join('')}
                       </div>
-                      <p class="text-slate-700">“${r.text}”</p>
-                      <div class="text-[10px] font-en font-bold text-emerald-700">✓ Verified Order • Batch ${r.batch}</div>
-                    </div>`).join('')}
+                      <span id="revRatingLabel" class="text-[11px] font-bold text-forest">(৫/৫ চমৎকার)</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                      <input id="revCustName" required placeholder="আপনার নাম *" value="${STATE.customerUser ? escapeHtmlSafe(STATE.customerUser.name) : ''}" class="rounded-xl border border-warmBorder bg-white px-3 py-2 focus:border-forest focus:outline-none" />
+                      <input id="revCustCity" placeholder="শহর / এলাকা (ঐচ্ছিক)" class="rounded-xl border border-warmBorder bg-white px-3 py-2 focus:border-forest focus:outline-none" />
+                    </div>
+                    <textarea id="revCustText" required rows="2" placeholder="প্রোডাক্টটি ব্যবহার করে আপনার কেমন লাগলো তা লিখুন..." class="w-full rounded-xl border border-warmBorder bg-white px-3 py-2 focus:border-forest focus:outline-none"></textarea>
+                    <button type="submit" class="rounded-xl bg-forest hover:bg-forestDark text-white px-4 py-2 font-bold shadow-xs transition">✅ রিভিউ সাবমিট করুন</button>
+                  </form>
+
+                  <!-- কাস্টমারদের দেওয়া আসল রিভিউ তালিকা -->
+                  ${(p.reviews && p.reviews.length) ? p.reviews.map(r => {
+                    const stars = '★'.repeat(Math.max(1, Math.min(5, Number(r.rating || 5)))) + '☆'.repeat(5 - Math.max(1, Math.min(5, Number(r.rating || 5))));
+                    return `
+                    <div class="rounded-2xl bg-offwhite border border-warmBorder p-3.5 space-y-1">
+                      <div class="flex items-center justify-between gap-2">
+                        <strong class="text-forest">${escapeHtmlSafe(r.name)}${r.city ? ' • ' + escapeHtmlSafe(r.city) : ''}</strong>
+                        <span class="text-amber-500 text-sm">${stars}</span>
+                      </div>
+                      <p class="text-slate-700 leading-relaxed">“${escapeHtmlSafe(r.text)}”</p>
+                      <div class="text-[10px] text-slate-400">${escapeHtmlSafe(r.date || '')}</div>
+                    </div>`;
+                  }).join('') : `<div class="rounded-2xl bg-offwhite border border-warmBorder p-5 text-center text-slate-500">এই প্রোডাক্টে এখনো কোনো রিভিউ দেওয়া হয়নি। ওপরের ফর্ম থেকে প্রথম রিভিউটি আপনিই দিন!</div>`}
                 </div>
               </div>
             </div>
@@ -1851,6 +1887,58 @@
     function getShareableProductAdUrl(productId) {
       const origin = (window.location.origin && window.location.origin.startsWith('http')) ? window.location.origin : 'https://www.zukhruf.shop';
       return `${origin}/?product=${encodeURIComponent(productId)}`;
+    }
+
+    function shareProductToFacebook(productId) {
+      const p = STATE.products.find(x => x.id === productId);
+      if (!p) return;
+      const adUrl = getShareableProductAdUrl(p.id);
+      const fbPage = STATE.config.facebookPageUrl || 'https://www.facebook.com/zukhrufbd';
+      const discountLine = (p.regularPrice && p.regularPrice > p.price) ? ` (আগের দাম ${formatBDT(p.regularPrice)} — সাশ্রয় ${formatBDT(p.regularPrice - p.price)}!)` : '';
+      const caption = `✨ ${p.name}\n🏷️ মূল্য: ${formatBDT(p.price)}${discountLine}\n${p.ingredients ? `🌿 উপাদান: ${p.ingredients}\n` : ''}🚚 সারা বাংলাদেশে ক্যাশ অন ডেলিভারি (ঢাকা ৳${STATE.config.deliveryDhaka}, বাইরে ৳${STATE.config.deliveryOutside})\n🛒 সরাসরি অর্ডার করতে ক্লিক করুন: ${adUrl}\n📞 হটলাইন / WhatsApp: ${STATE.config.repHotline}\n📘 ফেসবুক পেজ: ${fbPage}`;
+      copyTextSafe(caption, '📘 ফেসবুক পোস্টের লেখা কপি হয়েছে! এখন আপনার zukhrufbd পেজে পেস্ট করে Post দিন।');
+      const fbShareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(adUrl)}&quote=${encodeURIComponent(caption)}`;
+      window.open(fbShareUrl, '_blank', 'noopener,noreferrer,width=680,height=640');
+    }
+
+    function setReviewStar(star) {
+      const inp = document.getElementById('revRatingVal');
+      if (inp) inp.value = String(star);
+      const labels = { 1: '(১/৫ হতাশাজনক)', 2: '(২/৫ মোটামুটি)', 3: '(৩/৫ ভালো)', 4: '(৪/৫ খুব ভালো)', 5: '(৫/৫ চমৎকার)' };
+      const lbl = document.getElementById('revRatingLabel');
+      if (lbl) lbl.textContent = labels[star] || '';
+      document.querySelectorAll('#revStarPicker [data-star]').forEach(btn => {
+        const n = Number(btn.getAttribute('data-star'));
+        btn.textContent = n <= star ? '★' : '☆';
+        btn.className = n <= star ? 'text-amber-500 hover:scale-110 transition' : 'text-slate-300 hover:scale-110 transition';
+      });
+    }
+
+    function submitProductReview(event, productId) {
+      event.preventDefault();
+      const p = STATE.products.find(x => x.id === productId);
+      if (!p) return;
+      const name = (document.getElementById('revCustName')?.value || '').trim();
+      const city = (document.getElementById('revCustCity')?.value || '').trim();
+      const text = (document.getElementById('revCustText')?.value || '').trim();
+      const rating = Math.max(1, Math.min(5, Number(document.getElementById('revRatingVal')?.value || 5)));
+      if (!name || !text) return;
+      if (!Array.isArray(p.reviews)) p.reviews = [];
+      const newRev = {
+        name,
+        city,
+        rating,
+        text,
+        date: new Date().toLocaleDateString('bn-BD'),
+        ts: Date.now()
+      };
+      p.reviews.unshift(newRev);
+      saveLocalState();
+      saveFullStateToSupabaseSilent();
+      renderReviews();
+      openOneClickLanding(p.id);
+      switchLandingInfoTab('rev');
+      showToast('✅ আপনার মূল্যবান রিভিউ সফলভাবে যুক্ত হয়েছে! ধন্যবাদ।');
     }
 
     function validateAntiFakeOrder(rawPhone) {
@@ -2093,7 +2181,7 @@
     function runSkinQuizRecommendation() {
       const skinType = document.querySelector('input[name="qzType"]:checked')?.value || 'oily';
       const goal = document.querySelector('input[name="qzGoal"]:checked')?.value || 'spot';
-      const available = STATE.products.filter(p => p.stock > 0);
+      const available = STATE.products.filter(p => p.stock > 0 && !p.posOnly);
       const pick = (fn) => available.find(fn) || available[0];
 
       const cleanser = pick(p => p.category === 'Cleanser');
@@ -2253,7 +2341,7 @@ RULES:
           <form onsubmit="submitInChatOrder(event, '${formUid}')" class="rounded-2xl bg-cream/80 border-2 border-forest/25 p-3.5 space-y-2 shadow-sm">
             <div class="font-extrabold text-forest text-xs">⚡ চ্যাটের ভেতরেই অটো-অর্ডার কনফার্ম</div>
             <select id="${formUid}_prod" class="w-full rounded-xl border border-warmBorder bg-white px-2.5 py-2 text-[11px] font-bold">
-              ${STATE.products.filter(p => p.stock > 0).map(p => `<option value="${p.id}" ${p.id === defProd?.id ? 'selected' : ''}>${p.name} — ${formatBDT(p.price)}</option>`).join('')}
+              ${STATE.products.filter(p => p.stock > 0 && !p.posOnly).map(p => `<option value="${p.id}" ${p.id === defProd?.id ? 'selected' : ''}>${p.name} — ${formatBDT(p.price)}</option>`).join('')}
             </select>
             <input id="${formUid}_name" required placeholder="আপনার নাম *" class="w-full rounded-xl border border-warmBorder bg-white px-2.5 py-2 text-[11px]" />
             <input id="${formUid}_phone" required type="tel" placeholder="মোবাইল নম্বর (01XXXXXXXXX) *" class="w-full rounded-xl border border-warmBorder bg-white px-2.5 py-2 text-[11px] font-en" />
@@ -3271,7 +3359,10 @@ RULES:
                     <tr class="hover:bg-cream/30">
                       <td class="p-3">
                         <div class="font-bold text-forest">${p.name}</div>
-                        <div class="font-en text-[10px] text-slate-500">${p.sku} • Barcode: ${p.barcode}</div>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                          <span class="font-en text-[10px] text-slate-500">${p.sku} • Barcode: ${p.barcode}</span>
+                          <button type="button" onclick="toggleProductPosOnly('${p.id}')" title="ক্লিক করে ওয়েবসাইটে দেখানো বা লুকানো পরিবর্তন করুন" class="rounded-full px-2 py-0.5 text-[9.5px] font-bold border transition ${p.posOnly ? 'bg-amber-100 text-burnt border-amber-300' : 'bg-emerald-50 text-emerald-800 border-emerald-200'}">${p.posOnly ? '🏪 শুধু শোরুম POS (ওয়েবসাইটে লুকানো)' : '🌐 ওয়েবসাইট + POS'}</button>
+                        </div>
                       </td>
                       <td class="p-3 font-en">
                         <div class="font-bold text-forest">${p.batch}</div>
@@ -3290,6 +3381,7 @@ RULES:
                       </td>
                       <td class="p-3 text-right whitespace-nowrap space-x-1">
                         <button onclick="editProduct('${p.id}')" title="প্রোডাক্ট এডিট করুন" class="rounded-lg bg-amber-100 hover:bg-amber-200 text-forest border border-amber-300 px-2.5 py-1.5 font-bold">✏️ এডিট</button>
+                        <button onclick="shareProductToFacebook('${p.id}')" title="১ ক্লিকে আপনার ফেসবুক পেজে পোস্ট করুন" class="rounded-lg bg-[#1877F2] hover:bg-[#145DBF] text-white px-2.5 py-1.5 font-bold">📘 FB পোস্ট</button>
                         <button onclick="copyTextSafe(getShareableProductAdUrl('${p.id}'), '🔗 ফেসবুক অ্যাডের সরাসরি সেলফ-সার্ভ লিংক কপি হয়েছে!')" title="ফেসবুক অ্যাডের সরাসরি প্রোডাক্ট লিংক কপি করুন" class="rounded-lg bg-burnt text-white px-2.5 py-1.5 font-bold">🔗 অ্যাড লিংক</button>
                         <button onclick="openStickerModal('${p.id}')" class="rounded-lg bg-forest text-white px-2.5 py-1.5 font-bold">🏷️ স্টিকার</button>
                         <button onclick="deleteProduct('${p.id}')" class="rounded-lg bg-rose-100 text-rose-700 px-2.5 py-1.5 font-bold">✕</button>
@@ -3310,10 +3402,25 @@ RULES:
             <input id="npName" required placeholder="পণ্যের পুরো নাম *" class="w-full rounded-xl border border-warmBorder px-3 py-2" />
             <div class="grid grid-cols-2 gap-2">
               <input id="npBrand" required placeholder="ব্র্যান্ড (যেমন: COSRX) *" class="rounded-xl border border-warmBorder px-3 py-2" />
-              <select id="npCat" class="rounded-xl border border-warmBorder px-3 py-2 bg-white">
-                <option>Moisturizer</option><option>Serum</option><option>Sunscreen</option><option>Cleanser</option><option>Soap & Body</option><option>Lip & Foot Care</option>
+              <select id="npCat" onchange="toggleCustomCategoryInput()" class="rounded-xl border border-warmBorder px-3 py-2 bg-white">
+                <option value="Moisturizer">Moisturizer</option>
+                <option value="Serum">Serum</option>
+                <option value="Sunscreen">Sunscreen</option>
+                <option value="Cleanser">Cleanser</option>
+                <option value="Toner & Essence">Toner & Essence</option>
+                <option value="Face Mask & Scrub">Face Mask & Scrub</option>
+                <option value="Soap & Body">Soap & Body</option>
+                <option value="Lip & Foot Care">Lip & Foot Care</option>
+                <option value="Hair Care">Hair Care</option>
+                <option value="Skincare & Beauty Devices">Skincare & Beauty Devices</option>
+                <option value="China Trendy Items">China Trendy Items</option>
+                <option value="Makeup & Cosmetics">Makeup & Cosmetics</option>
+                <option value="Perfume & Fragrance">Perfume & Fragrance</option>
+                <option value="Accessories">Accessories</option>
+                <option value="Other">Other (অন্যান্য)</option>
               </select>
             </div>
+            <input id="npCustomCat" placeholder="কাস্টম ক্যাটাগরির নাম লিখুন (যেমন: Baby Care / Gadget)..." class="hidden w-full rounded-xl border border-burnt/50 bg-amber-50/40 px-3 py-2 text-xs" />
             <div class="grid grid-cols-2 gap-2">
               <input id="npBatch" placeholder="ব্যাচ কোড (ঐচ্ছিক)" class="rounded-xl border border-warmBorder px-3 py-2 font-en" />
               <input id="npExpiry" required type="date" value="2028-06-30" class="rounded-xl border border-warmBorder px-3 py-2 font-en" />
@@ -3337,6 +3444,10 @@ RULES:
             </div>
             <textarea id="npIng" rows="2" placeholder="মূল উপাদান (Ingredients)..." class="w-full rounded-xl border border-warmBorder px-3 py-2"></textarea>
             <textarea id="npUsage" rows="2" placeholder="ব্যবহারবিধি (বাংলায়)..." class="w-full rounded-xl border border-warmBorder px-3 py-2"></textarea>
+            <label class="flex items-center gap-2 rounded-xl bg-amber-50/90 border border-amber-200 px-3 py-2 cursor-pointer">
+              <input id="npPosOnly" type="checkbox" class="w-4 h-4 accent-[#B95017]" />
+              <span class="font-bold text-forest text-[11px] leading-snug">🏪 শুধু শোরুম POS ও ERP (ওয়েবসাইটে দেখাবে না — যেমন: বাংলাদেশি কসমেটিকস)</span>
+            </label>
             <button id="npSubmitBtn" type="submit" class="w-full rounded-xl bg-forest hover:bg-forestDark text-white py-2.5 font-bold">প্রোডাক্ট সংরক্ষণ করুন</button>
           </form>
         </div>`;
@@ -3376,6 +3487,18 @@ RULES:
       renderErpTabContent();
     }
 
+    function toggleProductPosOnly(id) {
+      const p = STATE.products.find(x => x.id === id);
+      if (!p) return;
+      p.posOnly = !p.posOnly;
+      saveLocalState();
+      saveFullStateToSupabaseSilent();
+      renderCategories();
+      renderCatalog();
+      renderErpTabContent();
+      showToast(p.posOnly ? `🏪 "${p.name}" ওয়েবসাইট থেকে লুকানো হয়েছে (শুধু শোরুম POS ও ERP-তে থাকবে)।` : `🌐 "${p.name}" এখন ওয়েবসাইট ও POS দুই জায়গাতেই দেখাবে!`);
+    }
+
     function deleteProduct(id) {
       STATE.products = STATE.products.filter(x => x.id !== id);
       saveLocalState();
@@ -3384,6 +3507,28 @@ RULES:
       renderCatalog();
       renderErpTabContent();
       showToast('প্রোডাক্ট তালিকা থেকে সরানো হয়েছে।');
+    }
+
+    function toggleCustomCategoryInput() {
+      const sel = document.getElementById('npCat');
+      const customInp = document.getElementById('npCustomCat');
+      if (!sel || !customInp) return;
+      if (sel.value === 'Other') {
+        customInp.classList.remove('hidden');
+        customInp.focus();
+      } else {
+        customInp.classList.add('hidden');
+        customInp.value = '';
+      }
+    }
+
+    function getSelectedProductCategory() {
+      const sel = document.getElementById('npCat')?.value || 'Other';
+      if (sel === 'Other') {
+        const custom = (document.getElementById('npCustomCat')?.value || '').trim();
+        return custom || 'Other';
+      }
+      return sel;
     }
 
     function editProduct(id) {
@@ -3413,6 +3558,8 @@ RULES:
       document.getElementById('npBarcode').value = p.barcode || '';
       document.getElementById('npIng').value = p.ingredients || '';
       document.getElementById('npUsage').value = p.usage || '';
+      const posOnlyChk = document.getElementById('npPosOnly');
+      if (posOnlyChk) posOnlyChk.checked = !!p.posOnly;
       const fileInp = document.getElementById('npImageFile');
       if (fileInp) fileInp.value = '';
       const prevWrap = document.getElementById('npImagePreviewWrap');
@@ -3438,6 +3585,7 @@ RULES:
       if (btn) btn.textContent = 'প্রোডাক্ট সংরক্ষণ করুন';
       document.getElementById('npCancelEditBtn')?.classList.add('hidden');
       document.getElementById('npImagePreviewWrap')?.classList.add('hidden');
+      document.getElementById('npCustomCat')?.classList.add('hidden');
     }
 
     function addNewProduct(event) {
@@ -3451,7 +3599,7 @@ RULES:
           if (existing) {
             existing.name = document.getElementById('npName').value.trim();
             existing.brand = brand;
-            existing.category = document.getElementById('npCat').value;
+            existing.category = getSelectedProductCategory();
             existing.batch = document.getElementById('npBatch').value.trim().toUpperCase();
             existing.expiry = document.getElementById('npExpiry').value;
             existing.costPrice = Number(document.getElementById('npCost').value || 0);
@@ -3462,6 +3610,7 @@ RULES:
             if (imgDataUrl) existing.image = imgDataUrl;
             existing.ingredients = document.getElementById('npIng').value.trim();
             existing.usage = document.getElementById('npUsage').value.trim();
+            existing.posOnly = !!document.getElementById('npPosOnly')?.checked;
           }
           saveLocalState();
           saveFullStateToSupabaseSilent();
@@ -3479,7 +3628,7 @@ RULES:
           sku: 'ZUK-' + brand.slice(0, 3).toUpperCase() + '-' + String(Date.now()).slice(-3),
           barcode,
           brand,
-          category: document.getElementById('npCat').value,
+          category: getSelectedProductCategory(),
           name: document.getElementById('npName').value.trim(),
           batch: document.getElementById('npBatch').value.trim().toUpperCase(),
           expiry: document.getElementById('npExpiry').value,
@@ -3489,7 +3638,8 @@ RULES:
           stock: Number(document.getElementById('npStock').value || 0),
           image: imgDataUrl || '',
           ingredients: document.getElementById('npIng').value.trim(),
-          usage: document.getElementById('npUsage').value.trim()
+          usage: document.getElementById('npUsage').value.trim(),
+          posOnly: !!document.getElementById('npPosOnly')?.checked
         });
         saveLocalState();
         saveFullStateToSupabaseSilent();
@@ -4003,7 +4153,10 @@ RULES:
               <div class="rounded-xl bg-offwhite border border-warmBorder p-3 space-y-2">
                 <div class="font-bold text-forest">🔥 Facebook Ad Comment (“Price?” / “দাম কত?”) অটো-রিপ্লাই স্ক্রিপ্ট</div>
                 <p class="text-[11px] text-slate-600">Meta Business Suite / ManyChat-এর Instant Reply-তে বসালে প্রতিটি কমেন্টে অটোমেটিক আপনার সেলফ-সার্ভ প্রোডাক্ট লিংক চলে যাবে:</p>
-                <button onclick="copyFbCommentAutoReplyScript()" class="w-full rounded-lg bg-burnt hover:bg-burntDark text-white py-2 font-bold">📋 ফেসবুক অটো-রিপ্লাই স্ক্রিপ্ট কপি করুন</button>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <button onclick="copyFbCommentAutoReplyScript()" class="rounded-lg bg-burnt hover:bg-burntDark text-white py-2 font-bold">📋 অটো-রিপ্লাই স্ক্রিপ্ট কপি</button>
+                  <a href="https://www.facebook.com/zukhrufbd" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-[#1877F2] hover:bg-[#145DBF] text-white py-2 font-bold text-center">📘 zukhrufbd পেজে যান</a>
+                </div>
               </div>
             </div>
           </div>
