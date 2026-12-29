@@ -352,6 +352,9 @@
           <button onclick="openCameraScanner('pos')" class="rounded-full bg-burnt hover:bg-burntDark text-white px-3.5 py-1.5 text-xs font-bold shadow transition flex items-center gap-1.5">
             <span>📷</span><span>ক্যামেরা স্ক্যান (POS)</span>
           </button>
+          <button onclick="openVoiceCommandModal()" class="rounded-full bg-cream hover:bg-white text-forest border border-white/40 px-3.5 py-1.5 text-xs font-extrabold shadow transition flex items-center gap-1.5">
+            <span>🎤</span><span>ভয়েস কমান্ড</span>
+          </button>
           <button onclick="changePOSPassword()" class="rounded-full bg-[#6E3516] hover:bg-burntDark text-white px-3.5 py-1.5 text-xs font-bold shadow transition flex items-center gap-1.5">
             <span>🔑</span><span>POS পাসওয়ার্ড</span>
           </button>
@@ -649,6 +652,52 @@
   </div>
 
   <!-- Hidden Print Container & Toast Notification -->
+  <div id="voiceCmdModal" class="fixed inset-0 z-[185] hidden bg-black/70 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-[#F3EDE1] rounded-3xl max-w-lg w-full shadow-2xl border-2 border-[#143B2B]/25 overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="bg-[#143B2B] text-white p-4 sm:p-5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-full bg-[#B95017] text-white flex items-center justify-center text-lg shadow shrink-0">🎤</div>
+          <div>
+            <h3 class="font-extrabold text-sm sm:text-base leading-tight">বাংলা ভয়েস AI কমান্ড</h3>
+            <p class="text-[11px] text-[#F3EDE1]/85">স্টক অ্যাড, খরচ এন্ট্রি ও লাইভ রিপোর্ট — কথা বলুন, কনফার্ম করে সেভ করুন</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeVoiceCommandModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 font-bold shrink-0">✕</button>
+      </div>
+      <div class="p-4 sm:p-5 space-y-3.5 overflow-y-auto text-xs flex-1">
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-white border border-warmBorder rounded-2xl p-3">
+          <div class="flex items-center gap-2">
+            <span id="voiceListenBadge" class="inline-flex items-center gap-1.5 rounded-full bg-cream border border-warmBorder px-3 py-1 font-bold text-[#143B2B]">⚪ প্রস্তুত</span>
+            <span id="voiceAiBadge" class="inline-flex items-center gap-1 rounded-full bg-cream border border-warmBorder px-2.5 py-1 text-[10px] font-bold text-slate-600">Gemini 2.5 Flash</span>
+          </div>
+          <div class="flex gap-1.5">
+            <button type="button" id="voiceStartBtn" onclick="startVoiceCommandRecognition()" class="rounded-xl bg-[#B95017] hover:bg-burntDark text-white px-3.5 py-2 font-extrabold shadow transition flex items-center gap-1">
+              <span>🎙️</span><span>কথা বলুন (bn-BD)</span>
+            </button>
+            <button type="button" id="voiceStopBtn" onclick="stopVoiceCommandRecognition()" class="hidden rounded-xl bg-rose-600 hover:bg-rose-700 text-white px-3 py-2 font-extrabold shadow transition">⏹️ থামান</button>
+          </div>
+        </div>
+
+        <div class="space-y-1.5">
+          <label class="font-bold text-[#143B2B] block">কথার ট্রান্সক্রিপ্ট (চাইলে টাইপ বা এডিটও করতে পারেন):</label>
+          <textarea id="voiceTranscriptInput" rows="2" placeholder='যেমন: "কসরেক্স স্নেইল ৯২ ক্রিম ১০ পিস স্টকে যোগ করো কেনা দাম ১১৫০ টাকা" বা "ফেসবুক অ্যাড খরচ ১৫০০ টাকা" বা "আজকের রিপোর্ট বলো"' class="w-full rounded-xl border border-warmBorder bg-white px-3 py-2.5 text-xs focus:border-[#143B2B] focus:outline-none"></textarea>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="parseVoiceCommandText()" class="flex-1 rounded-xl bg-[#143B2B] hover:bg-forestDark text-white py-2.5 font-extrabold shadow transition">🤖 AI দিয়ে বিশ্লেষণ করুন</button>
+            <button type="button" onclick="stopBanglaSpeech()" class="rounded-xl bg-white hover:bg-cream border border-warmBorder text-[#143B2B] px-3 py-2.5 font-bold">🔇 কথা থামান</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 text-[10px]">
+          <button type="button" onclick="fillVoiceSample('COSRX Snail 92 ক্রিম ৫ পিস স্টক অ্যাড করো কেনা দাম ১১৫০ টাকা')" class="rounded-full bg-white border border-warmBorder hover:border-[#143B2B] text-[#143B2B] px-2.5 py-1 font-bold">📦 স্টক অ্যাড উদাহরণ</button>
+          <button type="button" onclick="fillVoiceSample('ফেসবুক অ্যাড খরচ ১২০০ টাকা বিকাশ থেকে')" class="rounded-full bg-white border border-warmBorder hover:border-[#143B2B] text-[#143B2B] px-2.5 py-1 font-bold">💸 খরচ এন্ট্রি উদাহরণ</button>
+          <button type="button" onclick="fillVoiceSample('আমার স্টক, বিক্রি, বাকি, খরচ ও নিট লাভের রিপোর্ট বলো')" class="rounded-full bg-white border border-warmBorder hover:border-[#143B2B] text-[#143B2B] px-2.5 py-1 font-bold">📊 রিপোর্ট উদাহরণ</button>
+        </div>
+
+        <div id="voiceCommandResult" class="space-y-3"></div>
+      </div>
+    </div>
+  </div>
+
   <div id="printAreaTarget" class="hidden"></div>
   <div id="toastBox" class="fixed top-4 right-4 z-[220] hidden max-w-sm rounded-2xl bg-forest text-white px-4 py-3 text-xs font-bold shadow-2xl border border-white/20"></div>
 
@@ -680,7 +729,13 @@
       brandCarouselTimer: null,
       activeLandingProductId: null,
       chatContextProductId: null,
+      chatHistory: [],
+      geminiVerified: false,
+      geminiVerifiedKey: '',
+      geminiLastError: '',
       activeAiCallOrderId: null,
+      activeAcctSubTab: 'overview',
+      acctMonthFilter: '',
       scannerMode: 'pos',
       html5QrInstance: null,
       supabaseClient: null,
@@ -730,7 +785,7 @@
           status: 'Active'
         }
       ],
-      wallets: { cash: 4200, bkash: 1710, bank: 0, codPending: 1630 },
+      wallets: { cash: 4200, bkash: 1710, nagad: 0, bank: 0, codPending: 1630 },
       banners: [
         {
           id: 'bn_1',
@@ -1008,7 +1063,7 @@
         {
           id: 'EX-101',
           date: '2026-12-06',
-          category: 'Facebook / Meta Ads',
+          category: 'Facebook/Meta Ads & Marketing',
           note: 'Winter Skincare Carousel Campaign',
           amount: 1200,
           wallet: 'bank'
@@ -1016,12 +1071,49 @@
         {
           id: 'EX-102',
           date: '2026-12-06',
-          category: 'প্যাকেজিং ও স্টিকার',
+          category: 'Packaging/Courier',
           note: 'বাবেল র‍্যাপ ও ZUKHRUF থার্মাল রোল',
           amount: 450,
           wallet: 'cash'
         }
       ],
+      accounting: {
+        incomes: [
+          {
+            id: 'IN-101',
+            date: '2026-12-08',
+            head: 'Other Income',
+            note: 'Old POS Machine Sold',
+            amount: 2500,
+            wallet: 'cash'
+          }
+        ],
+        assets: [
+          {
+            id: 'AS-101',
+            date: '2026-12-01',
+            category: 'Furniture',
+            name: 'Showroom Display Shelf & Counter',
+            value: 35000,
+            note: 'Tikatuli Showroom'
+          }
+        ],
+        receivables: [],
+        payables: [],
+        capitalLoans: [
+          {
+            id: 'CAP-101',
+            date: '2026-12-01',
+            type: 'Capital',
+            party: 'Owner Investment',
+            note: 'Initial Owner Capital',
+            amount: 50000,
+            paidAmount: 0,
+            status: 'Active',
+            wallet: 'cash'
+          }
+        ]
+      },
       pixelEvents: [
         {
           time: '10:15:22',
@@ -1270,8 +1362,8 @@
       const b = STATE.banners[STATE.activeHeroIndex];
 
       track.innerHTML = `
-        <div class="relative min-h-[260px] sm:min-h-[340px] bg-gradient-to-r ${b.bg || 'from-[#143B2B] to-[#0D2A1E]'} text-white flex items-center">
-          ${b.image ? `<img src="${b.image}" alt="${b.title}" class="absolute inset-0 w-full h-full object-cover" /><div class="absolute inset-0 bg-gradient-to-r from-[#143B2B]/70 via-[#143B2B]/25 to-transparent"></div>` : ''}
+        <div class="relative min-h-[380px] sm:min-h-[520px] lg:min-h-[580px] bg-gradient-to-r ${b.bg || 'from-[#143B2B] to-[#0D2A1E]'} text-white flex items-center">
+          ${b.image ? `<img src="${b.image}" alt="${b.title}" class="absolute inset-0 w-full h-full object-cover" />` : ''}
           <div class="relative z-10 w-full px-6 sm:px-12 py-8 sm:py-12 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
             <div class="md:col-span-7 space-y-3.5">
               <span class="inline-block rounded-full bg-white/15 border border-white/25 px-3.5 py-1 text-[11px] font-bold tracking-wide text-amber-200">${b.tag}</span>
@@ -2276,36 +2368,183 @@
       return { text: `ধন্যবাদ আপনার প্রশ্নের জন্য! 🌿 আমাদের সব প্রোডাক্ট <strong>ব্যাচ-ভেরিফায়েড</strong> এবং সারা দেশে <strong>Cash on Delivery</strong> (ঢাকা ৳${STATE.config.deliveryDhaka}, বাইরে ৳${STATE.config.deliveryOutside}) আছে। নির্দিষ্ট কোনো প্রোডাক্টের দাম/উপাদান জানতে নাম লিখুন অথবা সরাসরি অর্ডার করতে <strong>“অর্ডার করতে চাই”</strong> লিখুন!` };
     }
 
+    function isGeminiLiveVerified() {
+      const key = (STATE.config.geminiApiKey || '').trim();
+      return Boolean(key && STATE.geminiVerified && STATE.geminiVerifiedKey === key);
+    }
+
+    function getGeminiStatusBadgeHtml() {
+      if (isGeminiLiveVerified()) {
+        return `<span id="geminiStatusBadge" class="inline-flex items-center gap-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 px-2.5 py-0.5 text-[10px] font-bold">🟢 Live Gemini AI Connected</span>`;
+      }
+      return `<span id="geminiStatusBadge" class="inline-flex items-center gap-1 rounded-full bg-rose-100 border border-rose-300 text-rose-800 px-2.5 py-0.5 text-[10px] font-bold">🔴 API Key Missing / Not Verified</span>`;
+    }
+
+    async function testGeminiApiKey() {
+      const inputEl = document.getElementById('cfgGeminiKey');
+      const testBox = document.getElementById('geminiTestResultBox');
+      const btn = document.getElementById('btnTestGemini');
+      const key = (inputEl ? inputEl.value : STATE.config.geminiApiKey || '').trim();
+      STATE.config.geminiApiKey = key;
+      try {
+        if (key) localStorage.setItem('zuk_gemini_key', key);
+        else localStorage.removeItem('zuk_gemini_key');
+      } catch (e) {}
+
+      if (!key) {
+        STATE.geminiVerified = false;
+        STATE.geminiVerifiedKey = '';
+        STATE.geminiLastError = 'API Key খালি আছে';
+        try { localStorage.removeItem('zuk_gemini_verified_key'); } catch (e) {}
+        if (testBox) {
+          testBox.className = 'rounded-lg bg-rose-50 border border-rose-200 p-2.5 text-[11px] font-bold text-rose-700';
+          testBox.textContent = '🔴 অনুগ্রহ করে আগে একটি Google Gemini API Key দিন।';
+        }
+        const b = document.getElementById('geminiStatusBadge');
+        if (b) b.outerHTML = getGeminiStatusBadgeHtml();
+        showToast('🔴 Gemini API Key খালি আছে!', true);
+        return;
+      }
+
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ টেস্ট হচ্ছে...'; }
+      if (testBox) {
+        testBox.className = 'rounded-lg bg-cream border border-warmBorder p-2.5 text-[11px] font-semibold text-forest';
+        testBox.textContent = '🔄 gemini-2.5-flash সার্ভারে লাইভ টেস্ট রিকোয়েস্ট পাঠানো হচ্ছে...';
+      }
+
+      try {
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`;
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: 'Reply with a short warm Bangla greeting confirming you are connected (max 10 words).' }] }],
+            generationConfig: { maxOutputTokens: 60, temperature: 0.4 }
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const exactErr = data?.error?.message || `HTTP ${res.status} (${res.statusText || 'Request failed'})`;
+          STATE.geminiVerified = false;
+          STATE.geminiVerifiedKey = '';
+          STATE.geminiLastError = exactErr;
+          try { localStorage.removeItem('zuk_gemini_verified_key'); } catch (e) {}
+          if (testBox) {
+            testBox.className = 'rounded-lg bg-rose-50 border border-rose-200 p-2.5 text-[11px] font-bold text-rose-700 break-words';
+            testBox.textContent = `❌ API টেস্ট ব্যর্থ: ${exactErr}`;
+          }
+          showToast(`❌ Gemini API Error: ${exactErr}`, true);
+        } else {
+          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || 'Connected OK';
+          STATE.geminiVerified = true;
+          STATE.geminiVerifiedKey = key;
+          STATE.geminiLastError = '';
+          try { localStorage.setItem('zuk_gemini_verified_key', key); } catch (e) {}
+          saveFullStateToSupabaseSilent(false);
+          if (testBox) {
+            testBox.className = 'rounded-lg bg-emerald-50 border border-emerald-300 p-2.5 text-[11px] font-bold text-emerald-800';
+            testBox.textContent = `✅ ১০০% কাজ করছে! Gemini 2.5 Flash রিপ্লাই: "${reply}"`;
+          }
+          showToast('🟢 Live Gemini AI Connected! API Key ১০০% সচল।');
+        }
+      } catch (err) {
+        const msg = err?.message || 'Network / CORS error';
+        STATE.geminiVerified = false;
+        STATE.geminiVerifiedKey = '';
+        STATE.geminiLastError = msg;
+        try { localStorage.removeItem('zuk_gemini_verified_key'); } catch (e) {}
+        if (testBox) {
+          testBox.className = 'rounded-lg bg-rose-50 border border-rose-200 p-2.5 text-[11px] font-bold text-rose-700 break-words';
+          testBox.textContent = `❌ কানেকশন এরর: ${msg}`;
+        }
+        showToast(`❌ Gemini API এরর: ${msg}`, true);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '🧪 API টেস্ট করুন'; }
+        const b = document.getElementById('geminiStatusBadge');
+        if (b) b.outerHTML = getGeminiStatusBadgeHtml();
+      }
+    }
+
     async function callGeminiLiveAi(userText) {
       const apiKey = (STATE.config.geminiApiKey || '').trim();
-      const catalogSummary = STATE.products.map(p => `${p.name} | Brand: ${p.brand} | Price: ৳${p.price} | InStock: ${p.stock > 0 ? 'Yes' : 'No'} | Batch: ${p.batch} | Ingredients: ${p.ingredients} | Usage: ${p.usage}`).join('\n');
-      const systemPrompt = `You are ZUKHRUF's polite, modest, trust-first 24/7 Bangla & English AI Skincare & Sales Assistant (www.zukhruf.shop, Showroom: Tikatuli, Dhaka, Hotline: ${STATE.config.repHotline}).
-RULES:
-1. Answer strictly in 2-4 concise, helpful sentences in polite Bangla (with English product names).
-2. NEVER invent prices, products, or medical/exaggerated claims ("100% guarantee", "overnight miracle"). Remind users to patch-test new skincare.
-3. Delivery: Dhaka ৳${STATE.config.deliveryDhaka}, Outside Dhaka ৳${STATE.config.deliveryOutside}. 100% Cash on Delivery (COD), bKash Merchant (${STATE.config.bkashNumber}), and Islami Bank available.
-4. REAL CATALOG:\n${catalogSummary}`;
+      if (!apiKey) return { ok: false, text: null, error: 'Missing API key' };
 
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const ctxProd = STATE.products.find(p => p.id === STATE.chatContextProductId);
+      const catalogSummary = STATE.products
+        .filter(p => !p.posOnly)
+        .map(p => `- ${p.name} | Brand: ${p.brand} | Cat: ${p.category} | Price: ৳${p.price}${p.regularPrice > p.price ? ` (Regular: ৳${p.regularPrice})` : ''} | Stock: ${p.stock > 0 ? `${p.stock} pcs available` : 'OUT OF STOCK'} | Batch: ${p.batch} | Exp: ${p.expiry} | Ingredients: ${p.ingredients} | Usage: ${p.usage}`)
+        .join('\n');
+
+      const systemPrompt = `You are a warm, genuine, helpful Bangladeshi skincare advisor at ZUKHRUF (www.zukhruf.shop), speaking directly with a customer from our Tikatuli, Dhaka showroom (Hotline/WhatsApp: ${STATE.config.repHotline}).
+
+PERSONA & STYLE (CRITICAL):
+- Talk like a real, friendly, knowledgeable Bangladeshi sales advisor — warm, natural, conversational, NEVER robotic, scripted, or pushy.
+- Match the customer's exact language/script seamlessly:
+  • If they write in Bangla → reply in natural, warm Bangla (you can keep brand/product names in English).
+  • If they write in Banglish (Bangla typed in English letters, e.g., "dam koto", "oily skin er jonno konta bhalo") → reply in friendly, natural Banglish.
+  • If they write in English → reply in clear, warm English.
+- ALWAYS answer the exact question they asked first, thoughtfully and directly! Never give generic canned filler or copy-paste catalogs unless they actually ask to see options/prices.
+- Remember the conversation history naturally — refer back to what the customer already mentioned (their skin type, product, concern, budget, location).
+- When a customer is comparing products or describing skin concerns, recommend only matching items from our REAL LIVE CATALOG below and briefly explain WHY (key ingredient / texture / suitability).
+- Mention patch-testing naturally when advising a new skincare active/product, without sounding like a warning label every message.
+- If they want to order right now, warmly let them know they can use the quick order form right below inside chat or share their name, phone, and address.
+
+STORE FACTS (use ONLY when relevant):
+- Authenticity: Official batch-verified & expiry-checked products. Customers can verify batch codes on the website or visit Tikatuli showroom, Dhaka.
+- Delivery: Inside Dhaka ৳${STATE.config.deliveryDhaka} (24–48 hrs), Outside Dhaka ৳${STATE.config.deliveryOutside} (2–4 days).
+- Payment: Cash on Delivery (COD), bKash Merchant (${STATE.config.bkashNumber}), Islami Bank (${STATE.config.bankAccName}, A/C: ${STATE.config.bankAccNo}).
+${ctxProd ? `- Currently viewing product: ${ctxProd.name} (৳${ctxProd.price}, Stock: ${ctxProd.stock})` : ''}
+
+SAFETY: Never invent products, prices, discounts, or stock counts not listed below. Never make exaggerated/medical claims ("100% cure", "guaranteed permanent whitening", "overnight miracle").
+
+LIVE PRODUCT CATALOG (${STATE.products.length} items):
+${catalogSummary}`;
+
+      // Build conversation contents using full STATE.chatHistory (last 24 messages) + current user turn
+      const historySlice = (Array.isArray(STATE.chatHistory) ? STATE.chatHistory : []).slice(-24);
+      const contents = historySlice
+        .filter(m => m && (m.role === 'user' || m.role === 'model') && typeof m.text === 'string' && m.text.trim())
+        .map(m => ({ role: m.role, parts: [{ text: m.text }] }));
+      contents.push({ role: 'user', parts: [{ text: userText }] });
+
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
       const payload = {
-        contents: [{ parts: [{ text: userText }] }],
-        systemInstruction: { parts: [{ text: systemPrompt }] }
+        contents,
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        generationConfig: { temperature: 0.75, maxOutputTokens: 700 }
       };
 
-      const delays = [800, 1600];
+      const delays = [700, 1400];
+      let lastErr = '';
       for (let attempt = 0; attempt <= delays.length; attempt++) {
         try {
           const res = await fetch(apiUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+          const data = await res.json().catch(() => ({}));
           if (res.ok) {
-            const data = await res.json();
             const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (txt) return txt.trim();
+            if (txt) {
+              STATE.geminiVerified = true;
+              STATE.geminiVerifiedKey = apiKey;
+              STATE.geminiLastError = '';
+              try { localStorage.setItem('zuk_gemini_verified_key', apiKey); } catch (e) {}
+              return { ok: true, text: txt.trim() };
+            }
+            lastErr = 'Empty response from Gemini';
+          } else {
+            lastErr = data?.error?.message || `HTTP ${res.status}`;
+            if (res.status === 400 || res.status === 401 || res.status === 403) {
+              STATE.geminiVerified = false;
+              STATE.geminiVerifiedKey = '';
+              STATE.geminiLastError = lastErr;
+              return { ok: false, text: null, error: lastErr };
+            }
           }
-          if (res.status === 400 || res.status === 401 || res.status === 403) return null;
-        } catch (e) {}
+        } catch (e) {
+          lastErr = e?.message || 'Network error';
+        }
         if (attempt < delays.length) await new Promise(r => setTimeout(r, delays[attempt]));
       }
-      return null;
+      return { ok: false, text: null, error: lastErr };
     }
 
     async function sendAiChat() {
@@ -2315,24 +2554,41 @@ RULES:
       if (!text || !box) return;
       inp.value = '';
 
+      if (!Array.isArray(STATE.chatHistory)) STATE.chatHistory = [];
+
       box.innerHTML += `<div class="rounded-2xl bg-forest text-white p-3 ml-10 shadow-xs">${escapeHtmlSafe(text)}</div>`;
       const typingId = 'aiTyping_' + Date.now();
-      box.innerHTML += `<div id="${typingId}" class="rounded-2xl bg-white border border-warmBorder p-3 mr-10 text-slate-400 italic">⚡ AI উত্তর প্রস্তুত করছে...</div>`;
+      const hasGeminiKey = Boolean((STATE.config.geminiApiKey || '').trim());
+      box.innerHTML += `<div id="${typingId}" class="rounded-2xl bg-white border border-warmBorder p-3 mr-10 text-slate-400 italic">${hasGeminiKey ? '✨ লিখছে...' : '⚡ উত্তর প্রস্তুত হচ্ছে...'}</div>`;
       box.scrollTop = box.scrollHeight;
 
       const localResp = buildLocalSmartAiReply(text);
       let finalHtml = localResp.text;
+      let plainReplyForHistory = finalHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      let usedGemini = false;
 
-      // If not triggering the direct order form, try live Gemini 3 Flash for nuanced skincare questions
-      if (!localResp.showOrderCard) {
-        const aiText = await callGeminiLiveAi(text);
-        if (aiText) {
-          finalHtml = escapeHtmlSafe(aiText).replace(/\n/g, '<br/>');
+      // ALWAYS call gemini-2.5-flash when geminiApiKey is set (including order questions!)
+      if (hasGeminiKey) {
+        const aiRes = await callGeminiLiveAi(text);
+        if (aiRes.ok && aiRes.text) {
+          usedGemini = true;
+          plainReplyForHistory = aiRes.text;
+          finalHtml = escapeHtmlSafe(aiRes.text)
+            .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+            .replace(/\n/g, '<br/>');
+        } else {
+          console.warn('Gemini 2.5 Flash fallback:', aiRes.error);
+          finalHtml += `<div class="mt-2 pt-1.5 border-t border-warmBorder text-[10px] text-rose-600">⚠️ Live Gemini error: ${escapeHtmlSafe(aiRes.error || 'Unable to reach API')}</div>`;
         }
       }
 
+      // Persist full conversation memory
+      STATE.chatHistory.push({ role: 'user', text });
+      STATE.chatHistory.push({ role: 'model', text: plainReplyForHistory });
+      if (STATE.chatHistory.length > 40) STATE.chatHistory = STATE.chatHistory.slice(-40);
+
       document.getElementById(typingId)?.remove();
-      box.innerHTML += `<div class="rounded-2xl bg-white border border-warmBorder p-3 mr-6 text-slate-700 leading-relaxed shadow-xs">${finalHtml}</div>`;
+      box.innerHTML += `<div class="rounded-2xl bg-white border border-warmBorder p-3 mr-6 text-slate-700 leading-relaxed shadow-xs">${finalHtml}${usedGemini ? '<div class="mt-1.5 text-[9px] text-emerald-700 font-en font-semibold">● ZUKHRUF Live AI Advisor</div>' : ''}</div>`;
 
       if (localResp.showOrderCard) {
         const formUid = 'chatOrd_' + Date.now();
@@ -2816,18 +3072,177 @@ RULES:
       renderCatalog();
     }
 
-    function computeFinancials() {
-      const validOrders = STATE.orders.filter(o => !o.status.includes('Cancelled'));
-      const totalSales = validOrders.reduce((s, o) => s + Number(o.total || 0), 0);
-      const totalCogs = validOrders.reduce((s, o) => s + (o.items || []).reduce((cs, i) => cs + Number(i.costPrice || Math.round(i.price * 0.7)) * i.qty, 0), 0);
-      const grossProfit = totalSales - totalCogs;
-      const totalExpenses = STATE.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+    const ACCT_INCOME_HEADS = [
+      'Online Sales',
+      'Showroom POS Sales',
+      'Customer Due Collection',
+      'Other Income'
+    ];
+    const ACCT_EXPENSE_HEADS = [
+      'Staff Salary',
+      'Shop/Office Rent',
+      'Electricity & Utilities',
+      'Conveyance/Transport',
+      'Facebook/Meta Ads & Marketing',
+      'Packaging/Courier',
+      'Product Purchase/COGS',
+      'Office Supplies',
+      'Custom Expense Head'
+    ];
+    const ACCT_ASSET_CATS = ['Furniture', 'AC', 'Computer', 'Decoration', 'Security Deposit', 'Other Asset'];
+
+    function adjustWalletBalance(wallet, delta) {
+      ensureAccountingDefaults();
+      const key = (wallet || 'cash').toLowerCase();
+      if (key === 'bkash') STATE.wallets.bkash = Math.max(0, Number(STATE.wallets.bkash || 0) + Number(delta || 0));
+      else if (key === 'nagad') STATE.wallets.nagad = Math.max(0, Number(STATE.wallets.nagad || 0) + Number(delta || 0));
+      else if (key === 'bank') STATE.wallets.bank = Math.max(0, Number(STATE.wallets.bank || 0) + Number(delta || 0));
+      else STATE.wallets.cash = Math.max(0, Number(STATE.wallets.cash || 0) + Number(delta || 0));
+    }
+
+    function normalizeDateIso(dStr) {
+      const s = String(dStr || '').trim();
+      if (/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0, 10);
+      return '';
+    }
+
+    function getWalletLabel(key) {
+      const map = { cash: '💵 Cash', bkash: '📱 bKash', nagad: '📲 Nagad', bank: '🏦 Bank' };
+      return map[(key || 'cash').toLowerCase()] || '💵 Cash';
+    }
+
+    function computeFinancials(monthFilter = '') {
+      ensureAccountingDefaults();
+      const mf = (monthFilter || '').trim();
+      const todayIso = new Date().toISOString().slice(0, 10);
+      const matchMonth = (dStr) => {
+        if (!mf) return true;
+        const iso = normalizeDateIso(dStr);
+        return iso ? iso.startsWith(mf) : true;
+      };
+
+      const isPosOrder = (o) => String(o.source || '').toLowerCase().includes('pos') || String(o.source || '').toLowerCase().includes('showroom');
+      const allValidOrders = STATE.orders.filter(o => !String(o.status || '').includes('Cancelled'));
+      const validOrders = allValidOrders.filter(o => matchMonth(o.date));
+
+      const onlineOrdersSales = validOrders.filter(o => !isPosOrder(o)).reduce((s, o) => s + Number(o.total || 0), 0);
+      const posOrdersSales = validOrders.filter(o => isPosOrder(o)).reduce((s, o) => s + Number(o.total || 0), 0);
+      const totalSales = onlineOrdersSales + posOrdersSales;
+      const totalCogs = validOrders.reduce((s, o) => s + (o.items || []).reduce((cs, i) => cs + Number(i.costPrice || Math.round(i.price * 0.7)) * Number(i.qty || 1), 0), 0);
+
+      const filteredIncomes = STATE.accounting.incomes.filter(i => matchMonth(i.date));
+      const incomeByHead = {
+        'Online Sales': onlineOrdersSales,
+        'Showroom POS Sales': posOrdersSales,
+        'Customer Due Collection': 0,
+        'Other Income': 0
+      };
+      let manualIncomeTotal = 0;
+      filteredIncomes.forEach(inc => {
+        const amt = Number(inc.amount || 0);
+        const h = inc.head || 'Other Income';
+        incomeByHead[h] = (incomeByHead[h] || 0) + amt;
+        manualIncomeTotal += amt;
+      });
+      const totalIncome = totalSales + manualIncomeTotal;
+      const grossProfit = totalIncome - totalCogs;
+
+      const filteredExpenses = STATE.expenses.filter(e => matchMonth(e.date));
+      const expensesByHead = {};
+      let totalExpenses = 0;
+      filteredExpenses.forEach(e => {
+        const amt = Number(e.amount || 0);
+        const cat = e.category || 'Custom Expense Head';
+        expensesByHead[cat] = (expensesByHead[cat] || 0) + amt;
+        totalExpenses += amt;
+      });
       const netProfit = grossProfit - totalExpenses;
+
+      // Today's Daily P&L Snapshot
+      const todayOrders = allValidOrders.filter(o => normalizeDateIso(o.date) === todayIso);
+      const todayOrderSales = todayOrders.reduce((s, o) => s + Number(o.total || 0), 0);
+      const todayOrderCogs = todayOrders.reduce((s, o) => s + (o.items || []).reduce((cs, i) => cs + Number(i.costPrice || Math.round(i.price * 0.7)) * Number(i.qty || 1), 0), 0);
+      const todayManualInc = STATE.accounting.incomes.filter(i => normalizeDateIso(i.date) === todayIso).reduce((s, i) => s + Number(i.amount || 0), 0);
+      const todayIncome = todayOrderSales + todayManualInc;
+      const todayExpense = STATE.expenses.filter(e => normalizeDateIso(e.date) === todayIso).reduce((s, e) => s + Number(e.amount || 0), 0);
+      const todayNet = todayIncome - todayOrderCogs - todayExpense;
+
+      // Live Inventory Valuation (Point in Time)
       const totalStockQty = STATE.products.reduce((s, p) => s + Math.max(0, Number(p.stock || 0)), 0);
       const stockCostValue = STATE.products.reduce((s, p) => s + Math.max(0, Number(p.stock || 0)) * Number(p.costPrice || 0), 0);
       const stockSellValue = STATE.products.reduce((s, p) => s + Math.max(0, Number(p.stock || 0)) * Number(p.price || 0), 0);
       const stockPotentialProfit = stockSellValue - stockCostValue;
-      return { totalSales, totalCogs, grossProfit, totalExpenses, netProfit, validCount: validOrders.length, totalStockQty, stockCostValue, stockSellValue, stockPotentialProfit };
+
+      // Balance Sheet (Live Snapshot)
+      const fixedAssetsTotal = STATE.accounting.assets.reduce((s, a) => s + Math.max(0, Number(a.value || 0)), 0);
+      const cashBal = Number(STATE.wallets.cash || 0);
+      const bkashBal = Number(STATE.wallets.bkash || 0);
+      const nagadBal = Number(STATE.wallets.nagad || 0);
+      const bankBal = Number(STATE.wallets.bank || 0);
+      const codPendingBal = Number(STATE.wallets.codPending || 0);
+      const liquidWalletsTotal = cashBal + bkashBal + nagadBal + bankBal;
+
+      const customerDueTotal = STATE.accounting.receivables.reduce((s, r) => s + (r.status === 'Paid' ? 0 : Math.max(0, Number(r.amount || 0) - Number(r.paidAmount || 0))), 0);
+      const supplierPayableTotal = STATE.accounting.payables.reduce((s, p) => s + (p.status === 'Paid' ? 0 : Math.max(0, Number(p.amount || 0) - Number(p.paidAmount || 0))), 0);
+      const ownerCapitalTotal = STATE.accounting.capitalLoans.filter(c => c.type === 'Capital').reduce((s, c) => s + Number(c.amount || 0), 0);
+      const loansPayableTotal = STATE.accounting.capitalLoans.filter(c => c.type === 'Loan').reduce((s, c) => s + (c.status === 'Paid' ? 0 : Math.max(0, Number(c.amount || 0) - Number(c.paidAmount || 0))), 0);
+
+      // All-time retained profit for Balance Sheet Equity
+      const allTimeSales = allValidOrders.reduce((s, o) => s + Number(o.total || 0), 0);
+      const allTimeCogs = allValidOrders.reduce((s, o) => s + (o.items || []).reduce((cs, i) => cs + Number(i.costPrice || Math.round(i.price * 0.7)) * Number(i.qty || 1), 0), 0);
+      const allTimeManualInc = STATE.accounting.incomes.reduce((s, i) => s + Number(i.amount || 0), 0);
+      const allTimeExpenses = STATE.expenses.reduce((s, e) => s + Number(e.amount || 0), 0);
+      const retainedNetProfit = allTimeSales + allTimeManualInc - allTimeCogs - allTimeExpenses;
+
+      const totalAssets = fixedAssetsTotal + stockCostValue + liquidWalletsTotal + codPendingBal + customerDueTotal;
+      const totalLiabilities = supplierPayableTotal + loansPayableTotal;
+      const totalEquity = ownerCapitalTotal + retainedNetProfit;
+      const liabilitiesPlusEquity = totalLiabilities + totalEquity;
+      const netWorth = totalAssets - totalLiabilities;
+
+      return {
+        monthFilter: mf,
+        todayIso,
+        totalSales,
+        onlineOrdersSales,
+        posOrdersSales,
+        manualIncomeTotal,
+        totalIncome,
+        incomeByHead,
+        totalCogs,
+        grossProfit,
+        totalExpenses,
+        expensesByHead,
+        netProfit,
+        validCount: validOrders.length,
+        filteredIncomes,
+        filteredExpenses,
+        todayIncome,
+        todayExpense,
+        todayOrderCogs,
+        todayNet,
+        totalStockQty,
+        stockCostValue,
+        stockSellValue,
+        stockPotentialProfit,
+        fixedAssetsTotal,
+        cashBal,
+        bkashBal,
+        nagadBal,
+        bankBal,
+        codPendingBal,
+        liquidWalletsTotal,
+        customerDueTotal,
+        supplierPayableTotal,
+        ownerCapitalTotal,
+        loansPayableTotal,
+        retainedNetProfit,
+        totalAssets,
+        totalLiabilities,
+        totalEquity,
+        liabilitiesPlusEquity,
+        netWorth
+      };
     }
 
     function renderErpDashboard() {
@@ -3804,142 +4219,1108 @@ RULES:
     // -----------------------------------------------------------------------
     // 15. ERP TAB 6: A-TO-Z ACCOUNTING, WALLETS & EXPENSE VOUCHERS
     // -----------------------------------------------------------------------
+    function setAcctSubTab(tab) {
+      STATE.activeAcctSubTab = tab;
+      renderErpTabContent();
+    }
+
+    function setAcctMonthFilter(val) {
+      STATE.acctMonthFilter = (val || '').trim();
+      renderErpTabContent();
+    }
+
+    function toggleCustomExpenseHeadInput() {
+      const sel = document.getElementById('exCat');
+      const wrap = document.getElementById('exCustomHeadWrap');
+      if (!sel || !wrap) return;
+      if (sel.value === 'Custom Expense Head') wrap.classList.remove('hidden');
+      else wrap.classList.add('hidden');
+    }
+
     function renderAccountingTab(box) {
-      const fin = computeFinancials();
-      box.innerHTML = `
-        <div class="space-y-5 text-xs">
-          <!-- বর্তমান স্টক ভ্যালু (স্টকে কত টাকার প্রোডাক্ট আছে) -->
-          <div class="rounded-2xl bg-gradient-to-r from-forest to-forestDark text-white p-4 sm:p-5 shadow-sm space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-2.5">
-              <div>
-                <div class="text-[10px] font-en font-bold text-amber-200 uppercase tracking-wider">Live Inventory Valuation</div>
-                <h3 class="font-extrabold text-sm sm:text-base">📦 বর্তমান স্টক ভ্যালু (স্টকে মোট কত টাকার প্রোডাক্ট আছে)</h3>
-              </div>
-              <span class="rounded-full bg-white/15 border border-white/25 px-3 py-1 font-en font-bold text-xs">${STATE.products.length}টি আইটেম • মোট ${fin.totalStockQty} পিস</span>
+      ensureAccountingDefaults();
+      const mf = STATE.acctMonthFilter || '';
+      const fin = computeFinancials(mf);
+      const sub = STATE.activeAcctSubTab || 'overview';
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const periodLabel = mf ? `মাস: ${mf}` : 'সব সময় (All Time)';
+
+      const subTabs = [
+        { id: 'overview', label: '📊 P&L ও ব্যালেন্স শিট' },
+        { id: 'income', label: `💰 আয় (Income)` },
+        { id: 'expense', label: `💸 ব্যয় (Expense • ${STATE.expenses.length})` },
+        { id: 'assets', label: `🏢 অ্যাসেট ও ওয়ালেট` },
+        { id: 'liabilities', label: `📒 বাকি, দেনা ও মূলধন` }
+      ];
+
+      let innerHtml = '';
+
+      if (sub === 'overview') {
+        const incRows = Object.entries(fin.incomeByHead)
+          .filter(([k, v]) => v > 0 || ACCT_INCOME_HEADS.includes(k))
+          .map(([k, v]) => `<div class="flex items-center justify-between py-1.5 border-b border-warmBorder/60 last:border-b-0"><span class="text-slate-700 font-semibold">${escapeHtmlSafe(k)}</span><span class="font-en font-bold text-emerald-800">${formatBDT(v)}</span></div>`).join('');
+        const expRows = Object.keys(fin.expensesByHead).length
+          ? Object.entries(fin.expensesByHead).map(([k, v]) => `<div class="flex items-center justify-between py-1.5 border-b border-warmBorder/60 last:border-b-0"><span class="text-slate-700 font-semibold">${escapeHtmlSafe(k)}</span><span class="font-en font-bold text-rose-700">-${formatBDT(v)}</span></div>`).join('')
+          : `<div class="py-3 text-center text-slate-400">এই সময়ে কোনো খরচ এন্ট্রি নেই</div>`;
+
+        innerHtml = `
+          <!-- Daily Snapshot Strip -->
+          <div class="rounded-2xl bg-cream/80 border border-warmBorder p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-extrabold text-forest text-sm">📅 আজকের দৈনিক হিসাব (Daily P&L — ${todayStr})</div>
+              <span class="rounded-full bg-white border border-warmBorder px-3 py-0.5 text-[10px] font-bold text-forest">লাইভ অটো-ক্যালকুলেটেড</span>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div class="rounded-xl bg-white/10 border border-white/15 p-3">
-                <div class="text-cream/80 font-semibold">স্টকের মোট ক্রয়মূল্য (ইনভেস্টমেন্ট)</div>
-                <div class="font-en text-xl sm:text-2xl font-extrabold text-white mt-0.5">${formatBDT(fin.stockCostValue)}</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <div class="rounded-xl bg-white border border-warmBorder p-3">
+                <div class="text-[11px] font-bold text-slate-500">আজকের আয়</div>
+                <div class="font-en text-lg font-extrabold text-emerald-700 mt-0.5">${formatBDT(fin.todayIncome)}</div>
               </div>
-              <div class="rounded-xl bg-white/10 border border-white/15 p-3">
-                <div class="text-cream/80 font-semibold">স্টকের মোট বিক্রয়মূল্য (মার্কেট ভ্যালু)</div>
-                <div class="font-en text-xl sm:text-2xl font-extrabold text-amber-300 mt-0.5">${formatBDT(fin.stockSellValue)}</div>
+              <div class="rounded-xl bg-white border border-warmBorder p-3">
+                <div class="text-[11px] font-bold text-slate-500">আজকের COGS</div>
+                <div class="font-en text-lg font-extrabold text-slate-700 mt-0.5">-${formatBDT(fin.todayOrderCogs)}</div>
               </div>
-              <div class="rounded-xl bg-white/10 border border-white/15 p-3">
-                <div class="text-cream/80 font-semibold">স্টক বিক্রি হলে সম্ভাব্য লাভ</div>
-                <div class="font-en text-xl sm:text-2xl font-extrabold text-emerald-300 mt-0.5">+${formatBDT(fin.stockPotentialProfit)}</div>
+              <div class="rounded-xl bg-white border border-warmBorder p-3">
+                <div class="text-[11px] font-bold text-slate-500">আজকের খরচ</div>
+                <div class="font-en text-lg font-extrabold text-rose-700 mt-0.5">-${formatBDT(fin.todayExpense)}</div>
+              </div>
+              <div class="rounded-xl ${fin.todayNet >= 0 ? 'bg-forest text-white' : 'bg-rose-700 text-white'} p-3">
+                <div class="text-[11px] font-bold opacity-85">আজকের নিট লাভ/ক্ষতি</div>
+                <div class="font-en text-lg font-extrabold text-amber-300 mt-0.5">${formatBDT(fin.todayNet)}</div>
               </div>
             </div>
           </div>
 
-          <!-- টোটাল আয়-ব্যয় ও লাভ-ক্ষতি সামারি (Total Income & Expense Summary) -->
-          <div class="rounded-2xl bg-white border border-warmBorder p-4 sm:p-5 shadow-xs space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-warmBorder pb-2.5">
-              <h3 class="font-extrabold text-forest text-sm">📊 টোটাল আয়-ব্যয় ও লাভ-ক্ষতি সামারি (Income & Expense Summary)</h3>
-              <span class="rounded-full bg-cream border border-warmBorder px-3 py-0.5 font-bold text-forest">${fin.validCount}টি অর্ডার • ${STATE.expenses.length}টি খরচ</span>
+          <!-- Monthly Profit & Loss (P&L) Statement -->
+          <div class="rounded-2xl bg-white border border-warmBorder p-4 sm:p-5 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-warmBorder pb-3">
+              <div>
+                <h3 class="font-extrabold text-forest text-sm sm:text-base">📊 লাভ-ক্ষতি বিবরণী (Profit & Loss Statement)</h3>
+                <p class="text-[11px] text-slate-500">ফিল্টার: <strong>${periodLabel}</strong> • ${fin.validCount}টি সক্রিয় অর্ডার • ${fin.filteredIncomes.length}টি ম্যানুয়াল আয় • ${fin.filteredExpenses.length}টি খরচ</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="month" value="${mf}" onchange="setAcctMonthFilter(this.value)" class="rounded-xl border border-warmBorder bg-offwhite px-3 py-1.5 font-en font-bold text-forest text-xs focus:border-forest focus:outline-none" />
+                ${mf ? `<button type="button" onclick="setAcctMonthFilter('')" class="rounded-xl bg-cream hover:bg-warmBorder border border-warmBorder text-forest px-3 py-1.5 font-bold">সব মাস</button>` : `<button type="button" onclick="setAcctMonthFilter('${todayStr.slice(0, 7)}')" class="rounded-xl bg-cream hover:bg-warmBorder border border-warmBorder text-forest px-3 py-1.5 font-bold">চলতি মাস</button>`}
+              </div>
             </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-emerald-50/50 border border-emerald-200 p-4 space-y-2">
+                <div class="flex items-center justify-between border-b border-emerald-200 pb-2">
+                  <span class="font-extrabold text-emerald-900">💰 মোট আয় (Income Heads)</span>
+                  <span class="font-en font-extrabold text-emerald-800">${formatBDT(fin.totalIncome)}</span>
+                </div>
+                ${incRows}
+              </div>
+              <div class="rounded-2xl bg-rose-50/50 border border-rose-200 p-4 space-y-2">
+                <div class="flex items-center justify-between border-b border-rose-200 pb-2">
+                  <span class="font-extrabold text-rose-900">💸 মোট খরচ (Expense Heads)</span>
+                  <span class="font-en font-extrabold text-rose-700">-${formatBDT(fin.totalExpenses)}</span>
+                </div>
+                ${expRows}
+              </div>
+            </div>
+
             <div class="grid grid-cols-2 lg:grid-cols-5 gap-2.5">
               <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3">
-                <div class="text-slate-600 font-bold">১. মোট আয় (বিক্রি)</div>
-                <div class="font-en text-lg font-extrabold text-emerald-800 mt-0.5">${formatBDT(fin.totalSales)}</div>
+                <div class="text-slate-600 font-bold">১. মোট আয়</div>
+                <div class="font-en text-lg font-extrabold text-emerald-800 mt-0.5">${formatBDT(fin.totalIncome)}</div>
               </div>
               <div class="rounded-xl bg-offwhite border border-warmBorder p-3">
-                <div class="text-slate-600 font-bold">২. পণ্যের ক্রয়মূল্য</div>
+                <div class="text-slate-600 font-bold">২. ক্রয়মূল্য (COGS)</div>
                 <div class="font-en text-lg font-extrabold text-slate-700 mt-0.5">-${formatBDT(fin.totalCogs)}</div>
               </div>
               <div class="rounded-xl bg-cream/70 border border-warmBorder p-3">
-                <div class="text-forest font-bold">৩. গ্রস লাভ (Gross)</div>
+                <div class="text-forest font-bold">৩. গ্রস লাভ</div>
                 <div class="font-en text-lg font-extrabold text-forest mt-0.5">${formatBDT(fin.grossProfit)}</div>
               </div>
               <div class="rounded-xl bg-rose-50/70 border border-rose-200 p-3">
-                <div class="text-rose-700 font-bold">৪. মোট ব্যয় (খরচ)</div>
+                <div class="text-rose-700 font-bold">৪. পরিচালন ব্যয়</div>
                 <div class="font-en text-lg font-extrabold text-rose-700 mt-0.5">-${formatBDT(fin.totalExpenses)}</div>
               </div>
               <div class="col-span-2 lg:col-span-1 rounded-xl ${fin.netProfit >= 0 ? 'bg-forest text-white' : 'bg-rose-700 text-white'} p-3">
-                <div class="opacity-85 font-bold">৫. আসল নিট লাভ/ক্ষতি</div>
+                <div class="opacity-85 font-bold">৫. নিট লাভ/ক্ষতি</div>
                 <div class="font-en text-lg font-extrabold text-amber-300 mt-0.5">${formatBDT(fin.netProfit)}</div>
               </div>
             </div>
           </div>
 
+          <!-- Live Balance Sheet Summary -->
+          <div class="rounded-2xl bg-white border-2 border-forest/20 p-4 sm:p-5 shadow-sm space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-warmBorder pb-3">
+              <div>
+                <h3 class="font-extrabold text-forest text-sm sm:text-base">⚖️ লাইভ ব্যালেন্স শিট (Balance Sheet Summary)</h3>
+                <p class="text-[11px] text-slate-500">মোট সম্পদ (Assets) বনাম মোট দায় ও মূলধন (Liabilities + Equity)</p>
+              </div>
+              <span class="rounded-full bg-cream border border-warmBorder px-3 py-1 font-en font-extrabold text-forest">Net Worth: ${formatBDT(fin.netWorth)}</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-offwhite border border-warmBorder p-4 space-y-1.5">
+                <div class="flex items-center justify-between border-b border-warmBorder pb-2 mb-1">
+                  <span class="font-extrabold text-forest">🏦 মোট সম্পদ (Total Assets)</span>
+                  <span class="font-en text-base font-extrabold text-forest">${formatBDT(fin.totalAssets)}</span>
+                </div>
+                <div class="flex justify-between py-1"><span>স্থায়ী সম্পদ (Fixed Assets)</span><span class="font-en font-bold">${formatBDT(fin.fixedAssetsTotal)}</span></div>
+                <div class="flex justify-between py-1"><span>ইনভেন্টরি স্টক ভ্যালু (Cost)</span><span class="font-en font-bold">${formatBDT(fin.stockCostValue)}</span></div>
+                <div class="flex justify-between py-1"><span>💵 Cash + 📱 bKash + 📲 Nagad + 🏦 Bank</span><span class="font-en font-bold">${formatBDT(fin.liquidWalletsTotal)}</span></div>
+                <div class="flex justify-between py-1"><span>কুরিয়ার COD পেন্ডিং</span><span class="font-en font-bold">${formatBDT(fin.codPendingBal)}</span></div>
+                <div class="flex justify-between py-1"><span>কাস্টমার বাকি (Receivables)</span><span class="font-en font-bold text-burnt">${formatBDT(fin.customerDueTotal)}</span></div>
+              </div>
+
+              <div class="rounded-2xl bg-offwhite border border-warmBorder p-4 space-y-1.5">
+                <div class="flex items-center justify-between border-b border-warmBorder pb-2 mb-1">
+                  <span class="font-extrabold text-forest">📋 দায় ও মূলধন (Liabilities & Equity)</span>
+                  <span class="font-en text-base font-extrabold text-burnt">${formatBDT(fin.liabilitiesPlusEquity)}</span>
+                </div>
+                <div class="flex justify-between py-1"><span>সাপ্লায়ার দেনা (Supplier Payables)</span><span class="font-en font-bold text-rose-700">${formatBDT(fin.supplierPayableTotal)}</span></div>
+                <div class="flex justify-between py-1"><span>ব্যবসায়িক লোন (Unpaid Loans)</span><span class="font-en font-bold text-rose-700">${formatBDT(fin.loansPayableTotal)}</span></div>
+                <div class="flex justify-between py-1 border-t border-warmBorder/70 pt-1.5 font-bold"><span>মোট দায় (Total Liabilities)</span><span class="font-en text-rose-800">${formatBDT(fin.totalLiabilities)}</span></div>
+                <div class="flex justify-between py-1"><span>মালিকের মূলধন (Owner Capital)</span><span class="font-en font-bold text-emerald-800">${formatBDT(fin.ownerCapitalTotal)}</span></div>
+                <div class="flex justify-between py-1"><span>সঞ্চিত নিট লাভ (Retained Profit)</span><span class="font-en font-bold text-emerald-800">${formatBDT(fin.retainedNetProfit)}</span></div>
+                <div class="flex justify-between py-1 border-t border-warmBorder/70 pt-1.5 font-bold"><span>মোট ইক্যুইটি (Total Equity)</span><span class="font-en text-forest">${formatBDT(fin.totalEquity)}</span></div>
+              </div>
+            </div>
+            <div class="rounded-xl bg-cream/70 border border-warmBorder px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+              <span class="font-bold text-forest">পার্থক্য (Opening/Inventory Variance): <span class="font-en">${formatBDT(fin.totalAssets - fin.liabilitiesPlusEquity)}</span></span>
+              <span class="text-slate-600">মার্কেট স্টক ভ্যালু সহ সম্ভাব্য মোট সম্পদ: <strong class="font-en text-forest">${formatBDT(fin.totalAssets + fin.stockPotentialProfit)}</strong></span>
+            </div>
+          </div>`;
+      } else if (sub === 'income') {
+        innerHtml = `
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div class="rounded-2xl bg-white border border-warmBorder p-4">
-              <div class="text-slate-500 font-bold">💵 শোরুম ক্যাশ ফান্ড</div>
-              <div class="font-en text-xl font-extrabold text-forest mt-1">${formatBDT(STATE.wallets.cash)}</div>
-            </div>
-            <div class="rounded-2xl bg-white border border-warmBorder p-4">
-              <div class="text-slate-500 font-bold">📱 bKash ওয়ালেট</div>
-              <div class="font-en text-xl font-extrabold text-bkash mt-1">${formatBDT(STATE.wallets.bkash)}</div>
-            </div>
-            <div class="rounded-2xl bg-white border border-warmBorder p-4">
-              <div class="text-slate-500 font-bold">🏦 Islami Bank / কার্ড</div>
-              <div class="font-en text-xl font-extrabold text-islami mt-1">${formatBDT(STATE.wallets.bank)}</div>
-            </div>
-            <div class="rounded-2xl bg-white border border-warmBorder p-4">
-              <div class="text-slate-500 font-bold">📦 মোট ক্রয়মূল্য (COGS)</div>
-              <div class="font-en text-xl font-extrabold text-slate-700 mt-1">${formatBDT(fin.totalCogs)}</div>
-            </div>
+            <div class="rounded-2xl bg-white border border-warmBorder p-3.5"><div class="text-slate-500 font-bold">🌐 Online Sales</div><div class="font-en text-xl font-extrabold text-forest mt-1">${formatBDT(fin.incomeByHead['Online Sales'] || 0)}</div></div>
+            <div class="rounded-2xl bg-white border border-warmBorder p-3.5"><div class="text-slate-500 font-bold">🏪 Showroom POS Sales</div><div class="font-en text-xl font-extrabold text-forest mt-1">${formatBDT(fin.incomeByHead['Showroom POS Sales'] || 0)}</div></div>
+            <div class="rounded-2xl bg-white border border-warmBorder p-3.5"><div class="text-slate-500 font-bold">🤝 Customer Due Collection</div><div class="font-en text-xl font-extrabold text-emerald-700 mt-1">${formatBDT(fin.incomeByHead['Customer Due Collection'] || 0)}</div></div>
+            <div class="rounded-2xl bg-white border border-warmBorder p-3.5"><div class="text-slate-500 font-bold">✨ Other Income</div><div class="font-en text-xl font-extrabold text-burnt mt-1">${formatBDT(fin.incomeByHead['Other Income'] || 0)}</div></div>
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            <form onsubmit="addExpenseVoucher(event)" class="rounded-2xl bg-white border border-warmBorder p-4 space-y-3">
-              <h3 class="font-bold text-forest text-sm">💸 দৈনিক খরচ এন্ট্রি (Expense Voucher)</h3>
-              <select id="exCat" class="w-full rounded-xl border border-warmBorder px-3 py-2 bg-white font-bold">
-                <option>Facebook / Meta Ads</option>
-                <option>শোরুম ও অফিস ভাড়া</option>
-                <option>স্টাফ বেতন ও বোনাস</option>
-                <option>প্যাকেজিং ও স্টিকার</option>
-                <option>কুরিয়ার ও রিটার্ন চার্জ</option>
-                <option>বিদ্যুৎ, ইন্টারনেট ও অন্যান্য</option>
+            <form onsubmit="addIncomeEntry(event)" class="rounded-2xl bg-white border border-warmBorder p-4 space-y-3">
+              <h3 class="font-bold text-forest text-sm">💰 নতুন আয় এন্ট্রি (Add Income)</h3>
+              <select id="incHead" class="w-full rounded-xl border border-warmBorder px-3 py-2 bg-white font-bold">
+                ${ACCT_INCOME_HEADS.map(h => `<option value="${h}">${h}</option>`).join('')}
               </select>
-              <input id="exNote" required placeholder="খরচের বিবরণ *" class="w-full rounded-xl border border-warmBorder px-3 py-2" />
+              <input id="incNote" required placeholder="আয়ের বিবরণ *" class="w-full rounded-xl border border-warmBorder px-3 py-2" />
               <div class="grid grid-cols-2 gap-2">
-                <input id="exAmt" required type="number" min="1" placeholder="টাকা (৳) *" class="rounded-xl border border-warmBorder px-3 py-2 font-en" />
-                <select id="exWallet" class="rounded-xl border border-warmBorder px-3 py-2 bg-white">
-                  <option value="cash">Cash থেকে</option>
-                  <option value="bkash">bKash থেকে</option>
-                  <option value="bank">Bank থেকে</option>
-                </select>
+                <input id="incDate" type="date" value="${todayStr}" required class="rounded-xl border border-warmBorder px-3 py-2 font-en" />
+                <input id="incAmt" required type="number" min="1" placeholder="টাকা (৳) *" class="rounded-xl border border-warmBorder px-3 py-2 font-en" />
               </div>
-              <button type="submit" class="w-full rounded-xl bg-burnt hover:bg-burntDark text-white py-2.5 font-bold">খরচ যুক্ত করুন</button>
+              <select id="incWallet" class="w-full rounded-xl border border-warmBorder px-3 py-2 bg-white font-bold">
+                <option value="cash">💵 Cash-এ জমা</option>
+                <option value="bank">🏦 Bank-এ জমা</option>
+                <option value="bkash">📱 bKash-এ জমা</option>
+                <option value="nagad">📲 Nagad-এ জমা</option>
+              </select>
+              <button type="submit" class="w-full rounded-xl bg-forest hover:bg-forestDark text-white py-2.5 font-extrabold shadow">✅ আয় যুক্ত করুন</button>
             </form>
 
             <div class="lg:col-span-2 rounded-2xl bg-white border border-warmBorder p-4 space-y-3">
-              <h3 class="font-bold text-forest text-sm">📒 খরচের খতিয়ান (মোট: ${formatBDT(fin.totalExpenses)})</h3>
-              <div class="divide-y divide-warmBorder">
-                ${STATE.expenses.map(e => `
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-bold text-forest text-sm">📒 ম্যানুয়াল আয়ের খতিয়ান (মোট: ${formatBDT(fin.manualIncomeTotal)})</h3>
+                <span class="text-[11px] text-slate-500">অনলাইন/POS অর্ডারের বিক্রি স্বয়ংক্রিয়ভাবে যোগ হয়</span>
+              </div>
+              <div class="divide-y divide-warmBorder max-h-[420px] overflow-y-auto">
+                ${STATE.accounting.incomes.length ? STATE.accounting.incomes.map(inc => `
                   <div class="py-2.5 flex items-center justify-between gap-2">
                     <div>
-                      <div class="font-bold text-forest">${e.category} <span class="font-en text-[10px] text-slate-400">(${e.date})</span></div>
-                      <div class="text-slate-500">${e.note}</div>
+                      <div class="font-bold text-forest">${escapeHtmlSafe(inc.head)} <span class="font-en text-[10px] text-slate-400">(${inc.date}) • ${getWalletLabel(inc.wallet)}</span></div>
+                      <div class="text-slate-500">${escapeHtmlSafe(inc.note)}</div>
                     </div>
-                    <div class="font-en font-extrabold text-rose-700">-${formatBDT(e.amount)}</div>
-                  </div>`).join('')}
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="font-en font-extrabold text-emerald-700">+${formatBDT(inc.amount)}</span>
+                      <button type="button" onclick="deleteIncomeEntry('${inc.id}')" class="rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 px-2 py-1 font-bold">✕</button>
+                    </div>
+                  </div>`).join('') : `<div class="py-8 text-center text-slate-400">এখনো কোনো ম্যানুয়াল আয় এন্ট্রি নেই</div>`}
+              </div>
+            </div>
+          </div>`;
+      } else if (sub === 'expense') {
+        innerHtml = `
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <form onsubmit="addExpenseVoucher(event)" class="rounded-2xl bg-white border border-warmBorder p-4 space-y-3">
+              <h3 class="font-bold text-forest text-sm">💸 দৈনিক খরচ এন্ট্রি (Expense Voucher)</h3>
+              <select id="exCat" onchange="toggleCustomExpenseHeadInput()" class="w-full rounded-xl border border-warmBorder px-3 py-2 bg-white font-bold">
+                ${ACCT_EXPENSE_HEADS.map(h => `<option value="${h}">${h}</option>`).join('')}
+              </select>
+              <div id="exCustomHeadWrap" class="hidden">
+                <input id="exCustomHead" placeholder="কাস্টম খরচের খাত লিখুন (যেমন: ইন্টারনেট বিল)..." class="w-full rounded-xl border border-burnt/60 bg-cream/40 px-3 py-2" />
+              </div>
+              <input id="exNote" required placeholder="খরচের বিবরণ *" class="w-full rounded-xl border border-warmBorder px-3 py-2" />
+              <div class="grid grid-cols-2 gap-2">
+                <input id="exDate" type="date" value="${todayStr}" required class="rounded-xl border border-warmBorder px-3 py-2 font-en" />
+                <input id="exAmt" required type="number" min="1" placeholder="টাকা (৳) *" class="rounded-xl border border-warmBorder px-3 py-2 font-en" />
+              </div>
+              <select id="exWallet" class="w-full rounded-xl border border-warmBorder px-3 py-2 bg-white font-bold">
+                <option value="cash">💵 Cash থেকে</option>
+                <option value="bank">🏦 Bank থেকে</option>
+                <option value="bkash">📱 bKash থেকে</option>
+                <option value="nagad">📲 Nagad থেকে</option>
+              </select>
+              <button type="submit" class="w-full rounded-xl bg-burnt hover:bg-burntDark text-white py-2.5 font-extrabold shadow">💸 খরচ যুক্ত করুন</button>
+            </form>
+
+            <div class="lg:col-span-2 rounded-2xl bg-white border border-warmBorder p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-bold text-forest text-sm">📒 খরচের খতিয়ান (মোট: ${formatBDT(fin.totalExpenses)})</h3>
+                <input type="month" value="${mf}" onchange="setAcctMonthFilter(this.value)" class="rounded-lg border border-warmBorder px-2.5 py-1 font-en text-[11px]" />
+              </div>
+              <div class="divide-y divide-warmBorder max-h-[440px] overflow-y-auto">
+                ${fin.filteredExpenses.length ? fin.filteredExpenses.map(e => `
+                  <div class="py-2.5 flex items-center justify-between gap-2">
+                    <div>
+                      <div class="font-bold text-forest">${escapeHtmlSafe(e.category)} <span class="font-en text-[10px] text-slate-400">(${e.date}) • ${getWalletLabel(e.wallet)}</span></div>
+                      <div class="text-slate-500">${escapeHtmlSafe(e.note)}</div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="font-en font-extrabold text-rose-700">-${formatBDT(e.amount)}</span>
+                      <button type="button" onclick="deleteExpenseEntry('${e.id}')" class="rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 px-2 py-1 font-bold">✕</button>
+                    </div>
+                  </div>`).join('') : `<div class="py-8 text-center text-slate-400">এই সময়ে কোনো খরচ পাওয়া যায়নি</div>`}
+              </div>
+            </div>
+          </div>`;
+      } else if (sub === 'assets') {
+        innerHtml = `
+          <!-- Multi-Wallet Balances -->
+          <div class="rounded-2xl bg-white border border-warmBorder p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-bold text-forest text-sm">👛 মাল্টি-ওয়ালেট ব্যালেন্স (Cash, Bank, bKash, Nagad)</h3>
+              <span class="rounded-full bg-cream border border-warmBorder px-3 py-0.5 font-en font-extrabold text-forest">মোট লিকুইড ফান্ড: ${formatBDT(fin.liquidWalletsTotal)}</span>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+              <div class="rounded-2xl bg-offwhite border border-warmBorder p-3.5 space-y-1.5">
+                <div class="text-slate-500 font-bold">💵 Cash</div>
+                <div class="font-en text-xl font-extrabold text-forest">${formatBDT(STATE.wallets.cash)}</div>
+                <button type="button" onclick="promptAdjustWallet('cash')" class="text-[10px] font-bold text-burnt hover:underline">✏️ ব্যালেন্স আপডেট</button>
+              </div>
+              <div class="rounded-2xl bg-offwhite border border-warmBorder p-3.5 space-y-1.5">
+                <div class="text-slate-500 font-bold">🏦 Bank</div>
+                <div class="font-en text-xl font-extrabold text-islami">${formatBDT(STATE.wallets.bank)}</div>
+                <button type="button" onclick="promptAdjustWallet('bank')" class="text-[10px] font-bold text-burnt hover:underline">✏️ ব্যালেন্স আপডেট</button>
+              </div>
+              <div class="rounded-2xl bg-offwhite border border-warmBorder p-3.5 space-y-1.5">
+                <div class="text-slate-500 font-bold">📱 bKash</div>
+                <div class="font-en text-xl font-extrabold text-bkash">${formatBDT(STATE.wallets.bkash)}</div>
+                <button type="button" onclick="promptAdjustWallet('bkash')" class="text-[10px] font-bold text-burnt hover:underline">✏️ ব্যালেন্স আপডেট</button>
+              </div>
+              <div class="rounded-2xl bg-offwhite border border-warmBorder p-3.5 space-y-1.5">
+                <div class="text-slate-500 font-bold">📲 Nagad</div>
+                <div class="font-en text-xl font-extrabold text-[#E2136E]">${formatBDT(STATE.wallets.nagad)}</div>
+                <button type="button" onclick="promptAdjustWallet('nagad')" class="text-[10px] font-bold text-burnt hover:underline">✏️ ব্যালেন্স আপডেট</button>
+              </div>
+              <div class="col-span-2 lg:col-span-1 rounded-2xl bg-cream/70 border border-warmBorder p-3.5 space-y-1.5">
+                <div class="text-slate-600 font-bold">🚚 COD পেন্ডিং</div>
+                <div class="font-en text-xl font-extrabold text-burnt">${formatBDT(STATE.wallets.codPending)}</div>
+                <div class="text-[10px] text-slate-500">কুরিয়ার পাওনা</div>
               </div>
             </div>
           </div>
+
+          <!-- Fixed Assets Management -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <form onsubmit="addFixedAsset(event)" class="rounded-2xl bg-white border border-warmBorder p-4 space-y-3">
+              <h3 class="font-bold text-forest text-sm">🏢 স্থায়ী সম্পদ যোগ করুন (Add Fixed Asset)</h3>
+              <select id="asCat" class="w-full rounded-xl border border-warmBorder px-3 py-2 bg-white font-bold">
+                ${ACCT_ASSET_CATS.map(c => `<option value="${c}">${c}</option>`).join('')}
+              </select>
+              <input id="asName" required placeholder="সম্পদের নাম (যেমন: 2 Ton AC / Counter Table) *" class="w-full rounded-xl border border-warmBorder px-3 py-2" />
+              <div class="grid grid-cols-2 gap-2">
+                <input id="asDate" type="date" value="${todayStr}" required class="rounded-xl border border-warmBorder px-3 py-2 font-en" />
+                <input id="asVal" required type="number" min="1" placeholder="মূল্য (৳) *" class="rounded-xl border border-warmBorder px-3 py-2 font-en" />
+              </div>
+              <input id="asNote" placeholder="নোট / অবস্থান (ঐচ্ছিক)" class="w-full rounded-xl border border-warmBorder px-3 py-2" />
+              <button type="submit" class="w-full rounded-xl bg-forest hover:bg-forestDark text-white py-2.5 font-extrabold shadow">➕ অ্যাসেট সেভ করুন</button>
+            </form>
+
+            <div class="lg:col-span-2 rounded-2xl bg-white border border-warmBorder p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="font-bold text-forest text-sm">📦 স্থায়ী সম্পদের তালিকা (মোট: ${formatBDT(fin.fixedAssetsTotal)})</h3>
+                <span class="rounded-full bg-emerald-50 border border-emerald-200 px-3 py-0.5 font-bold text-emerald-800">স্টক (Cost): ${formatBDT(fin.stockCostValue)} • (Market): ${formatBDT(fin.stockSellValue)}</span>
+              </div>
+              <div class="divide-y divide-warmBorder">
+                ${STATE.accounting.assets.length ? STATE.accounting.assets.map(a => `
+                  <div class="py-2.5 flex items-center justify-between gap-2">
+                    <div>
+                      <div class="font-bold text-forest">${escapeHtmlSafe(a.name)} <span class="rounded-full bg-cream px-2 py-0.5 text-[10px] text-burnt font-bold">${escapeHtmlSafe(a.category)}</span></div>
+                      <div class="text-slate-500 text-[11px] font-en">${a.date}${a.note ? ' • ' + escapeHtmlSafe(a.note) : ''}</div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="font-en font-extrabold text-forest">${formatBDT(a.value)}</span>
+                      <button type="button" onclick="deleteFixedAsset('${a.id}')" class="rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 px-2 py-1 font-bold">✕</button>
+                    </div>
+                  </div>`).join('') : `<div class="py-8 text-center text-slate-400">কোনো স্থায়ী সম্পদ যুক্ত করা হয়নি</div>`}
+              </div>
+            </div>
+          </div>`;
+      } else if (sub === 'liabilities') {
+        innerHtml = `
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="rounded-2xl bg-white border border-warmBorder p-3.5"><div class="text-slate-500 font-bold">📥 কাস্টমার বাকি (Receivable)</div><div class="font-en text-xl font-extrabold text-burnt mt-1">${formatBDT(fin.customerDueTotal)}</div></div>
+            <div class="rounded-2xl bg-white border border-warmBorder p-3.5"><div class="text-slate-500 font-bold">📤 সাপ্লায়ার দেনা (Payable)</div><div class="font-en text-xl font-extrabold text-rose-700 mt-1">${formatBDT(fin.supplierPayableTotal)}</div></div>
+            <div class="rounded-2xl bg-white border border-warmBorder p-3.5"><div class="text-slate-500 font-bold">🏛️ মালিকের মূলধন (Capital)</div><div class="font-en text-xl font-extrabold text-forest mt-1">${formatBDT(fin.ownerCapitalTotal)}</div></div>
+            <div class="rounded-2xl bg-white border border-warmBorder p-3.5"><div class="text-slate-500 font-bold">🏦 ব্যবসায়িক লোন (Unpaid)</div><div class="font-en text-xl font-extrabold text-rose-800 mt-1">${formatBDT(fin.loansPayableTotal)}</div></div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <!-- Customer Due / Receivable -->
+            <div class="rounded-2xl bg-white border border-warmBorder p-4 space-y-3">
+              <h3 class="font-bold text-forest text-sm">📥 কাস্টমার বাকি খাতা (Receivable)</h3>
+              <form onsubmit="addReceivable(event)" class="space-y-2 bg-offwhite p-3 rounded-xl border border-warmBorder">
+                <input id="recName" required placeholder="কাস্টমারের নাম *" class="w-full rounded-lg border border-warmBorder bg-white px-2.5 py-2" />
+                <div class="grid grid-cols-2 gap-2">
+                  <input id="recPhone" placeholder="মোবাইল" class="rounded-lg border border-warmBorder bg-white px-2.5 py-2 font-en" />
+                  <input id="recAmt" required type="number" min="1" placeholder="বাকি টাকা (৳) *" class="rounded-lg border border-warmBorder bg-white px-2.5 py-2 font-en" />
+                </div>
+                <input id="recNote" placeholder="বিবরণ / অর্ডার নং" class="w-full rounded-lg border border-warmBorder bg-white px-2.5 py-2" />
+                <button type="submit" class="w-full rounded-lg bg-burnt hover:bg-burntDark text-white py-2 font-bold">➕ বাকি লিখুন</button>
+              </form>
+              <div class="divide-y divide-warmBorder max-h-72 overflow-y-auto">
+                ${STATE.accounting.receivables.length ? STATE.accounting.receivables.map(r => `
+                  <div class="py-2.5 space-y-1.5">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <div class="font-bold text-forest">${escapeHtmlSafe(r.customerName)} <span class="text-[10px] font-en text-slate-400">${escapeHtmlSafe(r.phone || '')}</span></div>
+                        <div class="text-[11px] text-slate-500">${r.date}${r.note ? ' • ' + escapeHtmlSafe(r.note) : ''}</div>
+                      </div>
+                      <span class="font-en font-extrabold ${r.status === 'Paid' ? 'text-emerald-700' : 'text-burnt'}">${formatBDT(r.amount)}</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                      ${r.status === 'Paid'
+                        ? `<span class="rounded-full bg-emerald-100 text-emerald-800 px-2.5 py-0.5 text-[10px] font-bold">✅ Collected</span>`
+                        : `<button type="button" onclick="collectCustomerDue('${r.id}')" class="rounded-lg bg-forest hover:bg-forestDark text-white px-2.5 py-1 text-[10px] font-bold">✅ Collect Due / Mark Paid</button>`}
+                      <button type="button" onclick="deleteAccountingItem('receivables','${r.id}')" class="text-rose-600 text-[10px] font-bold hover:underline">মুছুন</button>
+                    </div>
+                  </div>`).join('') : `<div class="py-6 text-center text-slate-400">কোনো বাকি এন্ট্রি নেই</div>`}
+              </div>
+            </div>
+
+            <!-- Supplier Payable -->
+            <div class="rounded-2xl bg-white border border-warmBorder p-4 space-y-3">
+              <h3 class="font-bold text-forest text-sm">📤 সাপ্লায়ার দেনা (Supplier Payable)</h3>
+              <form onsubmit="addPayable(event)" class="space-y-2 bg-offwhite p-3 rounded-xl border border-warmBorder">
+                <input id="paySupName" required placeholder="সাপ্লায়ারের নাম *" class="w-full rounded-lg border border-warmBorder bg-white px-2.5 py-2" />
+                <div class="grid grid-cols-2 gap-2">
+                  <input id="paySupPhone" placeholder="মোবাইল" class="rounded-lg border border-warmBorder bg-white px-2.5 py-2 font-en" />
+                  <input id="paySupAmt" required type="number" min="1" placeholder="দেনা টাকা (৳) *" class="rounded-lg border border-warmBorder bg-white px-2.5 py-2 font-en" />
+                </div>
+                <input id="paySupNote" placeholder="চালান / পণ্যের বিবরণ" class="w-full rounded-lg border border-warmBorder bg-white px-2.5 py-2" />
+                <button type="submit" class="w-full rounded-lg bg-rose-700 hover:bg-rose-800 text-white py-2 font-bold">➕ দেনা লিখুন</button>
+              </form>
+              <div class="divide-y divide-warmBorder max-h-72 overflow-y-auto">
+                ${STATE.accounting.payables.length ? STATE.accounting.payables.map(p => `
+                  <div class="py-2.5 space-y-1.5">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <div class="font-bold text-forest">${escapeHtmlSafe(p.supplierName)} <span class="text-[10px] font-en text-slate-400">${escapeHtmlSafe(p.phone || '')}</span></div>
+                        <div class="text-[11px] text-slate-500">${p.date}${p.note ? ' • ' + escapeHtmlSafe(p.note) : ''}</div>
+                      </div>
+                      <span class="font-en font-extrabold ${p.status === 'Paid' ? 'text-emerald-700' : 'text-rose-700'}">${formatBDT(p.amount)}</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                      ${p.status === 'Paid'
+                        ? `<span class="rounded-full bg-emerald-100 text-emerald-800 px-2.5 py-0.5 text-[10px] font-bold">✅ Paid</span>`
+                        : `<button type="button" onclick="markSupplierPayablePaid('${p.id}')" class="rounded-lg bg-forest hover:bg-forestDark text-white px-2.5 py-1 text-[10px] font-bold">✅ Mark Paid</button>`}
+                      <button type="button" onclick="deleteAccountingItem('payables','${p.id}')" class="text-rose-600 text-[10px] font-bold hover:underline">মুছুন</button>
+                    </div>
+                  </div>`).join('') : `<div class="py-6 text-center text-slate-400">কোনো সাপ্লায়ার দেনা নেই</div>`}
+              </div>
+            </div>
+
+            <!-- Owner Capital & Business Loans -->
+            <div class="rounded-2xl bg-white border border-warmBorder p-4 space-y-3">
+              <h3 class="font-bold text-forest text-sm">🏛️ মালিকের মূলধন ও লোন (Capital / Loans)</h3>
+              <form onsubmit="addCapitalLoan(event)" class="space-y-2 bg-offwhite p-3 rounded-xl border border-warmBorder">
+                <div class="grid grid-cols-2 gap-2">
+                  <select id="capType" class="rounded-lg border border-warmBorder bg-white px-2.5 py-2 font-bold">
+                    <option value="Capital">Owner Capital</option>
+                    <option value="Loan">Business Loan</option>
+                  </select>
+                  <select id="capWallet" class="rounded-lg border border-warmBorder bg-white px-2.5 py-2 font-bold">
+                    <option value="cash">Cash</option>
+                    <option value="bank">Bank</option>
+                    <option value="bkash">bKash</option>
+                    <option value="nagad">Nagad</option>
+                  </select>
+                </div>
+                <input id="capParty" required placeholder="মালিক / ব্যাংক বা ঋণদাতার নাম *" class="w-full rounded-lg border border-warmBorder bg-white px-2.5 py-2" />
+                <div class="grid grid-cols-2 gap-2">
+                  <input id="capAmt" required type="number" min="1" placeholder="টাকা (৳) *" class="rounded-lg border border-warmBorder bg-white px-2.5 py-2 font-en" />
+                  <input id="capNote" placeholder="নোট" class="rounded-lg border border-warmBorder bg-white px-2.5 py-2" />
+                </div>
+                <button type="submit" class="w-full rounded-lg bg-forest hover:bg-forestDark text-white py-2 font-bold">➕ মূলধন / লোন যোগ করুন</button>
+              </form>
+              <div class="divide-y divide-warmBorder max-h-72 overflow-y-auto">
+                ${STATE.accounting.capitalLoans.length ? STATE.accounting.capitalLoans.map(c => `
+                  <div class="py-2.5 space-y-1.5">
+                    <div class="flex items-start justify-between gap-2">
+                      <div>
+                        <div class="font-bold text-forest">${escapeHtmlSafe(c.party)} <span class="rounded-full ${c.type === 'Capital' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'} px-2 py-0.5 text-[9px] font-bold">${c.type}</span></div>
+                        <div class="text-[11px] text-slate-500">${c.date} • ${getWalletLabel(c.wallet)}${c.note ? ' • ' + escapeHtmlSafe(c.note) : ''}</div>
+                      </div>
+                      <span class="font-en font-extrabold text-forest">${formatBDT(c.amount)}</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                      ${c.type === 'Loan'
+                        ? (c.status === 'Paid'
+                            ? `<span class="rounded-full bg-emerald-100 text-emerald-800 px-2.5 py-0.5 text-[10px] font-bold">✅ Loan Repaid</span>`
+                            : `<button type="button" onclick="markLoanPaid('${c.id}')" class="rounded-lg bg-burnt hover:bg-burntDark text-white px-2.5 py-1 text-[10px] font-bold">✅ Mark Paid (পরিশোধ)</button>`)
+                        : `<span class="rounded-full bg-cream text-forest px-2.5 py-0.5 text-[10px] font-bold">Equity</span>`}
+                      <button type="button" onclick="deleteAccountingItem('capitalLoans','${c.id}')" class="text-rose-600 text-[10px] font-bold hover:underline">মুছুন</button>
+                    </div>
+                  </div>`).join('') : `<div class="py-6 text-center text-slate-400">কোনো মূলধন বা লোন এন্ট্রি নেই</div>`}
+              </div>
+            </div>
+          </div>`;
+      }
+
+      box.innerHTML = `
+        <div class="space-y-5 text-xs">
+          <!-- Live Inventory Valuation Header -->
+          <div class="rounded-2xl bg-gradient-to-r from-forest to-forestDark text-white p-4 sm:p-5 shadow-sm space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-2.5">
+              <div>
+                <div class="text-[10px] font-en font-bold text-amber-200 uppercase tracking-wider">Complete A-to-Z Business Accounting ERP</div>
+                <h3 class="font-extrabold text-sm sm:text-base">📦 বর্তমান স্টক ভ্যালু ও লাইভ ফিনান্সিয়াল ড্যাশবোর্ড</h3>
+              </div>
+              <span class="rounded-full bg-white/15 border border-white/25 px-3 py-1 font-en font-bold text-xs">${STATE.products.length}টি আইটেম • মোট ${fin.totalStockQty} পিস</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="rounded-xl bg-white/10 border border-white/15 p-3">
+                <div class="text-cream/80 font-semibold">স্টক ক্রয়মূল্য (Cost)</div>
+                <div class="font-en text-lg sm:text-xl font-extrabold text-white mt-0.5">${formatBDT(fin.stockCostValue)}</div>
+              </div>
+              <div class="rounded-xl bg-white/10 border border-white/15 p-3">
+                <div class="text-cream/80 font-semibold">স্টক মার্কেট ভ্যালু</div>
+                <div class="font-en text-lg sm:text-xl font-extrabold text-amber-300 mt-0.5">${formatBDT(fin.stockSellValue)}</div>
+              </div>
+              <div class="rounded-xl bg-white/10 border border-white/15 p-3">
+                <div class="text-cream/80 font-semibold">সম্ভাব্য স্টক লাভ</div>
+                <div class="font-en text-lg sm:text-xl font-extrabold text-emerald-300 mt-0.5">+${formatBDT(fin.stockPotentialProfit)}</div>
+              </div>
+              <div class="rounded-xl bg-white/10 border border-white/15 p-3">
+                <div class="text-cream/80 font-semibold">মোট ওয়ালেট ফান্ড</div>
+                <div class="font-en text-lg sm:text-xl font-extrabold text-white mt-0.5">${formatBDT(fin.liquidWalletsTotal)}</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accounting Sub-Navigation -->
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${subTabs.map(t => `
+              <button type="button" onclick="setAcctSubTab('${t.id}')" class="shrink-0 rounded-xl px-4 py-2 text-xs font-bold transition ${sub === t.id ? 'bg-burnt text-white shadow' : 'bg-white border border-warmBorder text-forest hover:bg-cream'}">${t.label}</button>
+            `).join('')}
+          </div>
+
+          ${innerHtml}
         </div>`;
+    }
+
+    function addIncomeEntry(event) {
+      event.preventDefault();
+      ensureAccountingDefaults();
+      const head = document.getElementById('incHead').value;
+      const note = document.getElementById('incNote').value.trim();
+      const date = document.getElementById('incDate')?.value || new Date().toISOString().slice(0, 10);
+      const amount = Number(document.getElementById('incAmt').value || 0);
+      const wallet = document.getElementById('incWallet').value || 'cash';
+      if (amount <= 0) return;
+      STATE.accounting.incomes.unshift({
+        id: 'IN-' + String(Date.now()).slice(-6),
+        date, head, note, amount, wallet
+      });
+      adjustWalletBalance(wallet, amount);
+      saveFullStateToSupabaseSilent();
+      renderErpDashboard();
+      showToast(`✓ আয় (${formatBDT(amount)}) সেভ ও ${wallet.toUpperCase()} ওয়ালেটে যুক্ত হয়েছে!`);
+    }
+
+    function deleteIncomeEntry(id) {
+      const idx = STATE.accounting.incomes.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const item = STATE.accounting.incomes[idx];
+      adjustWalletBalance(item.wallet, -Number(item.amount || 0));
+      STATE.accounting.incomes.splice(idx, 1);
+      saveFullStateToSupabaseSilent();
+      renderErpDashboard();
+      showToast('আয়ের এন্ট্রি মুছে ফেলা হয়েছে।');
     }
 
     function addExpenseVoucher(event) {
       event.preventDefault();
+      ensureAccountingDefaults();
+      const selectedCat = document.getElementById('exCat').value;
+      const customHead = (document.getElementById('exCustomHead')?.value || '').trim();
+      const category = (selectedCat === 'Custom Expense Head' && customHead) ? customHead : selectedCat;
       const amount = Number(document.getElementById('exAmt').value || 0);
-      const wallet = document.getElementById('exWallet').value;
+      const wallet = document.getElementById('exWallet').value || 'cash';
+      const date = document.getElementById('exDate')?.value || new Date().toISOString().slice(0, 10);
+      const note = document.getElementById('exNote').value.trim();
+      if (amount <= 0) return;
       STATE.expenses.unshift({
-        id: 'EX-' + String(Date.now()).slice(-4),
-        date: new Date().toISOString().slice(0, 10),
-        category: document.getElementById('exCat').value,
-        note: document.getElementById('exNote').value.trim(),
+        id: 'EX-' + String(Date.now()).slice(-6),
+        date,
+        category,
+        note,
         amount,
         wallet
       });
-      if (wallet === 'cash') STATE.wallets.cash = Math.max(0, STATE.wallets.cash - amount);
-      else if (wallet === 'bkash') STATE.wallets.bkash = Math.max(0, STATE.wallets.bkash - amount);
-      else STATE.wallets.bank = Math.max(0, STATE.wallets.bank - amount);
+      adjustWalletBalance(wallet, -amount);
       saveFullStateToSupabaseSilent();
       renderErpDashboard();
       showToast(`✓ খরচের ভাউচার (${formatBDT(amount)}) সেভ হয়েছে!`);
+    }
+
+    function deleteExpenseEntry(id) {
+      const idx = STATE.expenses.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const item = STATE.expenses[idx];
+      adjustWalletBalance(item.wallet, Number(item.amount || 0));
+      STATE.expenses.splice(idx, 1);
+      saveFullStateToSupabaseSilent();
+      renderErpDashboard();
+      showToast('খরচের এন্ট্রি মুছে ওয়ালেটে টাকা ফেরত দেওয়া হয়েছে।');
+    }
+
+    function promptAdjustWallet(wallet) {
+      ensureAccountingDefaults();
+      const cur = Number(STATE.wallets[wallet] || 0);
+      const val = prompt(`${wallet.toUpperCase()} ওয়ালেটের বর্তমান সঠিক ব্যালেন্স (৳) লিখুন:`, String(cur));
+      if (val === null) return;
+      const num = Number(val);
+      if (isNaN(num) || num < 0) { showToast('সঠিক সংখ্যা দিন।', true); return; }
+      STATE.wallets[wallet] = Math.round(num);
+      saveFullStateToSupabaseSilent();
+      renderErpDashboard();
+      showToast(`✓ ${wallet.toUpperCase()} ব্যালেন্স ${formatBDT(num)} সেট হয়েছে!`);
+    }
+
+    function addFixedAsset(event) {
+      event.preventDefault();
+      ensureAccountingDefaults();
+      const value = Number(document.getElementById('asVal').value || 0);
+      if (value <= 0) return;
+      STATE.accounting.assets.unshift({
+        id: 'AS-' + String(Date.now()).slice(-6),
+        date: document.getElementById('asDate')?.value || new Date().toISOString().slice(0, 10),
+        category: document.getElementById('asCat').value,
+        name: document.getElementById('asName').value.trim(),
+        value,
+        note: document.getElementById('asNote').value.trim()
+      });
+      saveFullStateToSupabaseSilent();
+      renderErpDashboard();
+      showToast(`✓ স্থায়ী সম্পদ (${formatBDT(value)}) যুক্ত হয়েছে!`);
+    }
+
+    function deleteFixedAsset(id) {
+      STATE.accounting.assets = STATE.accounting.assets.filter(a => a.id !== id);
+      saveFullStateToSupabaseSilent();
+      renderErpDashboard();
+      showToast('অ্যাসেটটি তালিকা থেকে মুছে ফেলা হয়েছে।');
+    }
+
+    function addReceivable(event) {
+      event.preventDefault();
+      ensureAccountingDefaults();
+      const amount = Number(document.getElementById('recAmt').value || 0);
+      if (amount <= 0) return;
+      STATE.accounting.receivables.unshift({
+        id: 'REC-' + String(Date.now()).slice(-6),
+        date: new Date().toISOString().slice(0, 10),
+        customerName: document.getElementById('recName').value.trim(),
+        phone: document.getElementById('recPhone').value.trim(),
+        note: document.getElementById('recNote').value.trim(),
+        amount,
+        paidAmount: 0,
+        status: 'Due'
+      });
+      saveFullStateToSupabaseSilent();
+      renderErpDashboard();
+      showToast(`✓ কাস্টমার বাকি (${formatBDT(amount)}) সেভ হয়েছে!`);
+    }
+
+    function collectCustomerDue(id) {
+      const r = STATE.accounting.receivables.find(x => x.id === id);
+      if (!r || r.status === 'Paid') return;
+      const wRaw = (prompt(`কোন ওয়ালেটে ${r.customerName}-এর বাকি ${formatBDT(r.amount)} জমা হলো? (cash / bank / bkash / nagad)`, 'cash') || 'cash').trim().toLowerCase();
+      const wallet = ['cash', 'bank', 'bkash', 'nagad'].includes(wRaw) ? wRaw : 'cash';
+      r.paidAmount = r.amount;
+      r.status = 'Paid';
+      r.wallet = wallet;
+      adjustWalletBalance(wallet, r.amount);
+      STATE.accounting.incomes.unshift({
+        id: 'IN-' + String(Date.now()).slice(-6),
+        date: new Date().toISOString().slice(0, 10),
+        head: 'Customer Due Collection',
+        note: `Due collected from ${r.customerName}${r.note ? ' (' + r.note + ')' : ''}`,
+        amount: r.amount,
+        wallet
+      });
+      saveFullStateToSupabaseSilent();
+      renderErpDashboard();
+      showToast(`✅ ${r.customerName}-এর বাকি ${formatBDT(r.amount)} ${wallet.toUpperCase()} ওয়ালেটে কালেক্ট হয়েছে!`);
+    }
+
+    function addPayable(event) {
+      event.preventDefault();
+      ensureAccountingDefaults();
+      const amount = Number(document.getElementById('paySupAmt').value || 0);
+      if (amount <= 0) return;
+      STATE.accounting.payables.unshift({
+        id: 'PAY-' + String(Date.now()).slice(-6),
+        date: new Date().toISOString().slice(0, 10),
+        supplierName: document.getElementById('paySupName').value.trim(),
+        phone: document.getElementById('paySupPhone').value.trim(),
+        note: document.getElementById('paySupNote').value.trim(),
+        amount,
+        paidAmount: 0,
+        status: 'Due'
+      });
+      saveFullStateToSupabaseSilent();
+      renderErpDashboard();
+      showToast(`✓ সাপ্লায়ার দেনা (${formatBDT(amount)}) সেভ হয়েছে!`);
+    }
+
+    function markSupplierPayablePaid(id) {
+      const p = STATE.accounting.payables.find(x => x.id === id);
+      if (!p || p.status === 'Paid') return;
+      const wRaw = (prompt(`কোন ওয়ালেট থেকে ${p.supplierName}-কে ${formatBDT(p.amount)} পরিশোধ করলেন? (cash / bank / bkash / nagad)`, 'cash') || 'cash').trim().toLowerCase();
+      const wallet = ['cash', 'bank', 'bkash', 'nagad'].includes(wRaw) ? wRaw : 'cash';
+      p.paidAmount = p.amount;
+      p.status = 'Paid';
+      p.wallet = wallet;
+      adjustWalletBalance(wallet, -p.amount);
+      saveFullStateToSupabaseSilent();
+      renderErpDashboard();
+      showToast(`✅ ${p.supplierName}-কে ${formatBDT(p.amount)} (${wallet.toUpperCase()}) পরিশোধিত চিহ্নিত হয়েছে!`);
+    }
+
+    function addCapitalLoan(event) {
+      event.preventDefault();
+      ensureAccountingDefaults();
+      const amount = Number(document.getElementById('capAmt').value || 0);
+      const type = document.getElementById('capType').value;
+      const wallet = document.getElementById('capWallet').value || 'cash';
+      if (amount <= 0) return;
+      STATE.accounting.capitalLoans.unshift({
+        id: (type === 'Loan' ? 'LON-' : 'CAP-') + String(Date.now()).slice(-6),
+        date: new Date().toISOString().slice(0, 10),
+        type,
+        party: document.getElementById('capParty').value.trim(),
+        note: document.getElementById('capNote').value.trim(),
+        amount,
+        paidAmount: 0,
+        status: 'Active',
+        wallet
+      });
+      adjustWalletBalance(wallet, amount);
+      saveFullStateToSupabaseSilent();
+      renderErpDashboard();
+      showToast(`✓ ${type === 'Loan' ? 'ব্যবসায়িক লোন' : 'মালিকের মূলধন'} (${formatBDT(amount)}) সেভ হয়েছে!`);
+    }
+
+    function markLoanPaid(id) {
+      const c = STATE.accounting.capitalLoans.find(x => x.id === id);
+      if (!c || c.type !== 'Loan' || c.status === 'Paid') return;
+      const wRaw = (prompt(`কোন ওয়ালেট থেকে ${c.party}-এর লোন ${formatBDT(c.amount)} পরিশোধ করলেন? (cash / bank / bkash / nagad)`, c.wallet || 'bank') || 'bank').trim().toLowerCase();
+      const wallet = ['cash', 'bank', 'bkash', 'nagad'].includes(wRaw) ? wRaw : 'bank';
+      c.paidAmount = c.amount;
+      c.status = 'Paid';
+      adjustWalletBalance(wallet, -c.amount);
+      saveFullStateToSupabaseSilent();
+      renderErpDashboard();
+      showToast(`✅ ${c.party}-এর লোন ${formatBDT(c.amount)} পরিশোধ করা হয়েছে!`);
+    }
+
+    function deleteAccountingItem(listKey, id) {
+      if (!STATE.accounting[listKey]) return;
+      STATE.accounting[listKey] = STATE.accounting[listKey].filter(x => x.id !== id);
+      saveFullStateToSupabaseSilent();
+      renderErpDashboard();
+      showToast('এন্ট্রিটি মুছে ফেলা হয়েছে।');
+    }
+
+    // -----------------------------------------------------------------------
+    // 15B. BANGLA VOICE AI COMMAND (Web Speech API bn-BD + Gemini 2.5 Flash)
+    // -----------------------------------------------------------------------
+    let voiceRecognitionInstance = null;
+    let lastVoiceReportSpeechText = '';
+
+    function banglaToEnglishDigits(str) {
+      const map = { '০': '0', '১': '1', '২': '2', '৩': '3', '৪': '4', '৫': '5', '৬': '6', '৭': '7', '৮': '8', '৯': '9' };
+      return String(str || '').replace(/[০-৯]/g, d => map[d] || d);
+    }
+
+    function openVoiceCommandModal() {
+      const aiBadge = document.getElementById('voiceAiBadge');
+      if (aiBadge) {
+        const hasKey = Boolean((STATE.config.geminiApiKey || '').trim());
+        aiBadge.textContent = hasKey ? '🟢 Gemini 2.5 Flash Ready' : '🟡 Local Smart Parser';
+        aiBadge.className = hasKey
+          ? 'inline-flex items-center gap-1 rounded-full bg-emerald-100 border border-emerald-300 px-2.5 py-1 text-[10px] font-bold text-emerald-800'
+          : 'inline-flex items-center gap-1 rounded-full bg-amber-100 border border-amber-300 px-2.5 py-1 text-[10px] font-bold text-amber-800';
+      }
+      const resBox = document.getElementById('voiceCommandResult');
+      if (resBox) resBox.innerHTML = '';
+      openModal('voiceCmdModal');
+    }
+
+    function closeVoiceCommandModal() {
+      stopVoiceCommandRecognition();
+      stopBanglaSpeech();
+      closeModal('voiceCmdModal');
+    }
+
+    function fillVoiceSample(txt) {
+      const inp = document.getElementById('voiceTranscriptInput');
+      if (inp) inp.value = txt;
+      parseVoiceCommandText();
+    }
+
+    function stopBanglaSpeech() {
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+    }
+
+    function speakBanglaText(text) {
+      lastVoiceReportSpeechText = text || '';
+      if (!text || !('speechSynthesis' in window)) {
+        showToast('এই ব্রাউজারে Voice Read-Aloud সাপোর্ট করে না।', true);
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'bn-BD';
+        utter.rate = 0.95;
+        utter.pitch = 1.0;
+        const voices = window.speechSynthesis.getVoices() || [];
+        const bnVoice = voices.find(v => /bn-BD/i.test(v.lang)) || voices.find(v => /^bn/i.test(v.lang));
+        if (bnVoice) utter.voice = bnVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function startVoiceCommandRecognition() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const badge = document.getElementById('voiceListenBadge');
+      const startBtn = document.getElementById('voiceStartBtn');
+      const stopBtn = document.getElementById('voiceStopBtn');
+      const inp = document.getElementById('voiceTranscriptInput');
+
+      if (!SpeechRec) {
+        showToast('এই ব্রাউজারে ভয়েস রিকগনিশন সাপোর্ট নেই (Chrome/Edge ব্যবহার করুন) — নিচে টাইপ করে চালান।', true);
+        return;
+      }
+
+      stopVoiceCommandRecognition();
+      const rec = new SpeechRec();
+      rec.lang = 'bn-BD';
+      rec.interimResults = true;
+      rec.continuous = false;
+      rec.maxAlternatives = 1;
+      voiceRecognitionInstance = rec;
+
+      let finalTranscript = '';
+      rec.onstart = () => {
+        if (badge) { badge.textContent = '🔴 শুনছি (বাংলায় বলুন)...'; badge.className = 'inline-flex items-center gap-1.5 rounded-full bg-rose-100 border border-rose-300 px-3 py-1 font-bold text-rose-700 animate-pulse'; }
+        startBtn?.classList.add('hidden');
+        stopBtn?.classList.remove('hidden');
+      };
+      rec.onresult = (event) => {
+        let interim = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const t = event.results[i][0]?.transcript || '';
+          if (event.results[i].isFinal) finalTranscript += t + ' ';
+          else interim += t;
+        }
+        if (inp) inp.value = (finalTranscript + interim).trim();
+      };
+      rec.onerror = (ev) => {
+        if (badge) { badge.textContent = '⚠️ মাইক এরর'; badge.className = 'inline-flex items-center gap-1.5 rounded-full bg-amber-100 border border-amber-300 px-3 py-1 font-bold text-amber-800'; }
+        startBtn?.classList.remove('hidden');
+        stopBtn?.classList.add('hidden');
+        if (ev.error !== 'no-speech' && ev.error !== 'aborted') {
+          showToast('মাইক্রোফোন এরর: ' + ev.error, true);
+        }
+      };
+      rec.onend = () => {
+        if (badge) { badge.textContent = '⚪ প্রস্তুত'; badge.className = 'inline-flex items-center gap-1.5 rounded-full bg-cream border border-warmBorder px-3 py-1 font-bold text-[#143B2B]'; }
+        startBtn?.classList.remove('hidden');
+        stopBtn?.classList.add('hidden');
+        if (finalTranscript.trim()) {
+          if (inp) inp.value = finalTranscript.trim();
+          parseVoiceCommandText();
+        }
+      };
+      try { rec.start(); } catch (e) { showToast('মাইক্রোফোন চালু করা যায়নি।', true); }
+    }
+
+    function stopVoiceCommandRecognition() {
+      try { if (voiceRecognitionInstance) { voiceRecognitionInstance.stop(); voiceRecognitionInstance = null; } } catch (e) {}
+      document.getElementById('voiceStartBtn')?.classList.remove('hidden');
+      document.getElementById('voiceStopBtn')?.classList.add('hidden');
+    }
+
+    function localParseVoiceCommand(rawText) {
+      const normalized = banglaToEnglishDigits(rawText).toLowerCase();
+      // 1. Report intent
+      if (/রিপোর্ট|হিসাব|লাভ|report|profit|summary|ব্যালেন্স|কত টাকা/.test(normalized) && !/(খরচ|যোগ করো|স্টকে|অ্যাড করো)/.test(normalized)) {
+        return { action: 'get_report', note: rawText };
+      }
+      // 2. Stock add intent
+      if (/স্টক|stock|পিস|pcs|piece|কেনা|add stock/.test(normalized) && !/খরচ|expense|ভাড়া|বেতন|অ্যাড খরচ|ads/.test(normalized)) {
+        const matched = STATE.products.find(p => {
+          const tokens = (p.brand + ' ' + p.name).toLowerCase().split(/\s+/).filter(w => w.length > 2);
+          return tokens.some(t => normalized.includes(t)) || normalized.includes(p.sku.toLowerCase());
+        }) || STATE.products[0];
+        const qtyMatch = normalized.match(/(\d+)\s*(পিস|pcs|pc|piece|টা|টি)/i) || normalized.match(/\b(\d{1,3})\b/);
+        const costMatch = normalized.match(/(?:কেনা|ক্রয়|দাম|cost|price|রেট|টাকা)[^\d]*(\d{2,6})/i) || normalized.match(/(\d{3,6})\s*(?:টাকা|tk|bdt)/i);
+        return {
+          action: 'add_stock',
+          productId: matched?.id || '',
+          productName: matched?.name || '',
+          qty: qtyMatch ? Math.max(1, Number(qtyMatch[1])) : 1,
+          costPrice: costMatch ? Number(costMatch[1]) : Number(matched?.costPrice || 0),
+          note: rawText
+        };
+      }
+      // 3. Expense intent
+      const amtMatch = normalized.match(/(\d[\d,]*)\s*(?:টাকা|tk|taka|bdt)?/i);
+      const amount = amtMatch ? Number(amtMatch[1].replace(/,/g, '')) : 0;
+      let category = 'Custom Expense Head';
+      if (/meta|facebook|ফেসবুক|মেটা|অ্যাড|ad|boost|বুস্ট|মার্কেটিং/.test(normalized)) category = 'Facebook/Meta Ads & Marketing';
+      else if (/ভাড়া|ভাড়া|rent|দোকান ভাড়া|অফিস ভাড়া/.test(normalized)) category = 'Shop/Office Rent';
+      else if (/বেতন|স্যালারি|salary|staff|স্টাফ/.test(normalized)) category = 'Staff Salary';
+      else if (/বিদ্যুৎ|কারেন্ট|electricity|utility|ইউটিলিটি|ইন্টারনেট|বিল/.test(normalized)) category = 'Electricity & Utilities';
+      else if (/ভাড়া যাওয়া|যাতায়াত|রিকশা|conveyance|transport|পরিবহন/.test(normalized)) category = 'Conveyance/Transport';
+      else if (/প্যাকেজ|প্যাকিং|বক্স|কুরিয়ার|courier|packaging|স্টিকার/.test(normalized)) category = 'Packaging/Courier';
+      else if (/প্রোডাক্ট কেনা|মাল কেনা|purchase|cogs/.test(normalized)) category = 'Product Purchase/COGS';
+      else if (/অফিস|স্টেশনারি|কলম|কাগজ|supplies/.test(normalized)) category = 'Office Supplies';
+
+      let wallet = 'cash';
+      if (/বিকাশ|bkash/.test(normalized)) wallet = 'bkash';
+      else if (/নগদ|nagad/.test(normalized)) wallet = 'nagad';
+      else if (/ব্যাংক|bank|কার্ড|islami/.test(normalized)) wallet = 'bank';
+
+      return {
+        action: 'add_expense',
+        category,
+        amount: amount || 0,
+        wallet,
+        note: rawText
+      };
+    }
+
+    async function callGeminiParseVoiceCommand(rawText) {
+      const apiKey = (STATE.config.geminiApiKey || '').trim();
+      if (!apiKey) return { ok: false, data: null, error: 'No API Key' };
+
+      const productList = STATE.products.map(p => ({ id: p.id, name: p.name, brand: p.brand, sku: p.sku, costPrice: p.costPrice, stock: p.stock }));
+      const prompt = `You are a Bangla/Banglish/English ERP command parser for ZUKHRUF Skincare Store.
+Parse the user's spoken command into STRICT JSON ONLY (no markdown, no explanation).
+
+Allowed "action" values:
+1. "add_stock" — user wants to add inventory/stock for a product.
+   Schema: {"action":"add_stock","productId":"matching id from list","qty":number,"costPrice":number_or_null,"note":"short Bangla note"}
+2. "add_expense" — user wants to record an expense (Meta/Facebook Ads, Rent, Salary, Electricity, Conveyance, Packaging/Courier, Product Purchase/COGS, Office Supplies, or Custom Expense Head).
+   Schema: {"action":"add_expense","category":"one of: ${ACCT_EXPENSE_HEADS.join(' | ')}","amount":number,"wallet":"cash|bank|bkash|nagad","note":"short description"}
+3. "get_report" — user asks for business summary/report (stock value, sales, due, expenses, net profit).
+   Schema: {"action":"get_report","note":"short Bangla summary request"}
+
+PRODUCTS LIST:
+${JSON.stringify(productList)}
+
+USER SPOKEN COMMAND:
+"${rawText}"`;
+
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      try {
+        const res = await fetch(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: prompt }] }],
+            generationConfig: { responseMimeType: 'application/json', temperature: 0.1, maxOutputTokens: 300 }
+          })
+        });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok) return { ok: false, data: null, error: json?.error?.message || `HTTP ${res.status}` };
+        const txt = json?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const cleaned = txt.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+        const parsed = JSON.parse(cleaned);
+        if (parsed && parsed.action) return { ok: true, data: parsed };
+        return { ok: false, data: null, error: 'Invalid JSON structure' };
+      } catch (e) {
+        return { ok: false, data: null, error: e?.message || 'Parse error' };
+      }
+    }
+
+    async function parseVoiceCommandText() {
+      const inp = document.getElementById('voiceTranscriptInput');
+      const resBox = document.getElementById('voiceCommandResult');
+      const rawText = (inp?.value || '').trim();
+      if (!rawText || !resBox) {
+        showToast('আগে কথা বলুন বা একটি কমান্ড লিখুন।', true);
+        return;
+      }
+
+      resBox.innerHTML = `<div class="rounded-2xl bg-white border border-warmBorder p-4 text-center font-bold text-[#143B2B]">⏳ AI কমান্ড বিশ্লেষণ করছে...</div>`;
+
+      let parsed = null;
+      let sourceLabel = 'Local Smart Parser';
+      if ((STATE.config.geminiApiKey || '').trim()) {
+        const gRes = await callGeminiParseVoiceCommand(rawText);
+        if (gRes.ok && gRes.data) {
+          parsed = gRes.data;
+          sourceLabel = 'Gemini 2.5 Flash AI';
+        }
+      }
+      if (!parsed) {
+        parsed = localParseVoiceCommand(rawText);
+      }
+
+      if (parsed.action === 'get_report') {
+        const fin = computeFinancials('');
+        const speechMsg = `ZUKHRUF লাইভ বিজনেস রিপোর্ট। আপনার বর্তমান স্টকের ক্রয়মূল্য ${Math.round(fin.stockCostValue)} টাকা এবং বাজার মূল্য ${Math.round(fin.stockSellValue)} টাকা। মোট বিক্রি ${Math.round(fin.totalIncome)} টাকা। কাস্টমার বাকি ${Math.round(fin.customerDueTotal)} টাকা এবং মোট খরচ ${Math.round(fin.totalExpenses)} টাকা। আপনার আসল নিট ${fin.netProfit >= 0 ? 'লাভ' : 'ক্ষতি'} ${Math.abs(Math.round(fin.netProfit))} টাকা।`;
+        resBox.innerHTML = `
+          <div class="rounded-2xl bg-[#143B2B] text-white p-4 space-y-3 shadow-lg">
+            <div class="flex items-center justify-between border-b border-white/15 pb-2">
+              <div class="font-extrabold text-sm">📊 লাইভ বিজনেস রিপোর্ট</div>
+              <span class="rounded-full bg-[#B95017] px-2.5 py-0.5 text-[10px] font-bold">${sourceLabel}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="rounded-xl bg-white/10 p-2.5"><div class="text-[10px] text-[#F3EDE1]/80">স্টক ভ্যালু (Cost)</div><div class="font-en text-base font-extrabold">${formatBDT(fin.stockCostValue)}</div></div>
+              <div class="rounded-xl bg-white/10 p-2.5"><div class="text-[10px] text-[#F3EDE1]/80">স্টক ভ্যালু (Market)</div><div class="font-en text-base font-extrabold text-amber-300">${formatBDT(fin.stockSellValue)}</div></div>
+              <div class="rounded-xl bg-white/10 p-2.5"><div class="text-[10px] text-[#F3EDE1]/80">মোট বিক্রি ও আয়</div><div class="font-en text-base font-extrabold text-emerald-300">${formatBDT(fin.totalIncome)}</div></div>
+              <div class="rounded-xl bg-white/10 p-2.5"><div class="text-[10px] text-[#F3EDE1]/80">কাস্টমার বাকি (Due)</div><div class="font-en text-base font-extrabold text-amber-200">${formatBDT(fin.customerDueTotal)}</div></div>
+              <div class="rounded-xl bg-white/10 p-2.5"><div class="text-[10px] text-[#F3EDE1]/80">মোট খরচ (Expenses)</div><div class="font-en text-base font-extrabold text-rose-300">${formatBDT(fin.totalExpenses)}</div></div>
+              <div class="rounded-xl bg-[#B95017] p-2.5"><div class="text-[10px] text-white/90">আসল নিট লাভ/ক্ষতি</div><div class="font-en text-base font-extrabold">${formatBDT(fin.netProfit)}</div></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button type="button" onclick="speakBanglaText(lastVoiceReportSpeechText)" class="rounded-xl bg-[#F3EDE1] text-[#143B2B] py-2 font-extrabold">🔊 আবার শুনুন</button>
+              <button type="button" onclick="stopBanglaSpeech()" class="rounded-xl bg-white/15 hover:bg-white/25 text-white py-2 font-bold">🔇 থামান</button>
+            </div>
+          </div>`;
+        speakBanglaText(speechMsg);
+        return;
+      }
+
+      if (parsed.action === 'add_stock') {
+        const prod = STATE.products.find(p => p.id === parsed.productId) || STATE.products[0];
+        const qty = Math.max(1, Number(parsed.qty || 1));
+        const costVal = (parsed.costPrice !== null && parsed.costPrice !== undefined && Number(parsed.costPrice) > 0) ? Number(parsed.costPrice) : Number(prod?.costPrice || 0);
+        resBox.innerHTML = `
+          <div class="rounded-2xl bg-white border-2 border-[#143B2B]/30 p-4 space-y-3 shadow-md">
+            <div class="flex items-center justify-between gap-2">
+              <div class="font-extrabold text-[#143B2B] text-sm">📦 কনফার্ম করুন: স্টক যোগ (add_stock)</div>
+              <span class="rounded-full bg-[#F3EDE1] text-[#B95017] px-2.5 py-0.5 text-[10px] font-bold">${sourceLabel}</span>
+            </div>
+            <div class="space-y-2">
+              <label class="font-bold text-[#143B2B] block">প্রোডাক্ট নির্বাচন করুন:</label>
+              <select id="vcStockProdId" class="w-full rounded-xl border border-warmBorder bg-[#F6F4EF] px-3 py-2 font-bold">
+                ${STATE.products.map(p => `<option value="${p.id}" ${p.id === prod?.id ? 'selected' : ''}>${escapeHtmlSafe(p.name)} (বর্তমান স্টক: ${p.stock})</option>`).join('')}
+              </select>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="font-bold text-[#143B2B] block mb-1">যোগ করার পরিমাণ (Qty)</label>
+                  <input id="vcStockQty" type="number" min="1" value="${qty}" class="w-full rounded-xl border border-warmBorder px-3 py-2 font-en font-bold" />
+                </div>
+                <div>
+                  <label class="font-bold text-[#143B2B] block mb-1">নতুন কেনা দাম (Cost ৳)</label>
+                  <input id="vcStockCost" type="number" min="0" value="${costVal}" class="w-full rounded-xl border border-warmBorder px-3 py-2 font-en font-bold" />
+                </div>
+              </div>
+              <div class="text-[11px] text-slate-500">কমান্ড: "${escapeHtmlSafe(rawText)}"</div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button type="button" onclick="confirmVoiceStockSave()" class="rounded-xl bg-[#143B2B] hover:bg-forestDark text-white py-2.5 font-extrabold shadow">✅ কনফার্ম ও সেভ</button>
+              <button type="button" onclick="cancelVoicePendingCard()" class="rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 py-2.5 font-extrabold">❌ বাতিল</button>
+            </div>
+          </div>`;
+        return;
+      }
+
+      // Default: add_expense confirmation card
+      const matchedCat = ACCT_EXPENSE_HEADS.includes(parsed.category) ? parsed.category : 'Custom Expense Head';
+      const customNote = matchedCat === 'Custom Expense Head' && parsed.category && parsed.category !== 'Custom Expense Head' ? parsed.category : '';
+      const wallet = ['cash', 'bank', 'bkash', 'nagad'].includes((parsed.wallet || '').toLowerCase()) ? parsed.wallet.toLowerCase() : 'cash';
+      resBox.innerHTML = `
+        <div class="rounded-2xl bg-white border-2 border-[#B95017]/40 p-4 space-y-3 shadow-md">
+          <div class="flex items-center justify-between gap-2">
+            <div class="font-extrabold text-[#143B2B] text-sm">💸 কনফার্ম করুন: খরচ এন্ট্রি (add_expense)</div>
+            <span class="rounded-full bg-[#F3EDE1] text-[#B95017] px-2.5 py-0.5 text-[10px] font-bold">${sourceLabel}</span>
+          </div>
+          <div class="space-y-2">
+            <label class="font-bold text-[#143B2B] block">খরচের খাত (Head):</label>
+            <select id="vcExpCat" class="w-full rounded-xl border border-warmBorder bg-[#F6F4EF] px-3 py-2 font-bold">
+              ${ACCT_EXPENSE_HEADS.map(h => `<option value="${h}" ${h === matchedCat ? 'selected' : ''}>${h}</option>`).join('')}
+            </select>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="font-bold text-[#143B2B] block mb-1">টাকা (৳)</label>
+                <input id="vcExpAmt" type="number" min="1" value="${Number(parsed.amount || 0)}" class="w-full rounded-xl border border-warmBorder px-3 py-2 font-en font-bold" />
+              </div>
+              <div>
+                <label class="font-bold text-[#143B2B] block mb-1">ওয়ালেট</label>
+                <select id="vcExpWallet" class="w-full rounded-xl border border-warmBorder px-3 py-2 bg-white font-bold">
+                  <option value="cash" ${wallet === 'cash' ? 'selected' : ''}>💵 Cash</option>
+                  <option value="bank" ${wallet === 'bank' ? 'selected' : ''}>🏦 Bank</option>
+                  <option value="bkash" ${wallet === 'bkash' ? 'selected' : ''}>📱 bKash</option>
+                  <option value="nagad" ${wallet === 'nagad' ? 'selected' : ''}>📲 Nagad</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="font-bold text-[#143B2B] block mb-1">বিবরণ / নোট</label>
+              <input id="vcExpNote" value="${escapeHtmlSafe(customNote ? (customNote + ' — ' + (parsed.note || rawText)) : (parsed.note || rawText))}" class="w-full rounded-xl border border-warmBorder px-3 py-2" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" onclick="confirmVoiceExpenseSave()" class="rounded-xl bg-[#143B2B] hover:bg-forestDark text-white py-2.5 font-extrabold shadow">✅ কনফার্ম ও সেভ</button>
+            <button type="button" onclick="cancelVoicePendingCard()" class="rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 py-2.5 font-extrabold">❌ বাতিল</button>
+          </div>
+        </div>`;
+    }
+
+    function cancelVoicePendingCard() {
+      const resBox = document.getElementById('voiceCommandResult');
+      if (resBox) resBox.innerHTML = `<div class="rounded-xl bg-white border border-warmBorder p-3 text-center font-bold text-slate-500">❌ এন্ট্রি বাতিল করা হয়েছে — কোনো ডাটা পরিবর্তন হয়নি।</div>`;
+    }
+
+    function confirmVoiceStockSave() {
+      const prodId = document.getElementById('vcStockProdId')?.value;
+      const qty = Math.max(1, Number(document.getElementById('vcStockQty')?.value || 0));
+      const newCost = Number(document.getElementById('vcStockCost')?.value || 0);
+      const prod = STATE.products.find(p => p.id === prodId);
+      if (!prod) { showToast('সঠিক প্রোডাক্ট নির্বাচন করুন।', true); return; }
+      prod.stock = Math.max(0, Number(prod.stock || 0)) + qty;
+      if (newCost > 0) prod.costPrice = Math.round(newCost);
+      saveFullStateToSupabaseSilent();
+      renderCatalog();
+      if (STATE.adminUnlocked) renderErpDashboard();
+      const resBox = document.getElementById('voiceCommandResult');
+      if (resBox) resBox.innerHTML = `<div class="rounded-2xl bg-emerald-50 border border-emerald-300 p-4 text-emerald-900 font-bold text-center">✅ সেভ হয়েছে! ${escapeHtmlSafe(prod.name)} — নতুন স্টক: ${prod.stock} পিস (Cost: ${formatBDT(prod.costPrice)})</div>`;
+      showToast(`✅ ভয়েস স্টক আপডেট: ${prod.brand} +${qty} পিস!`);
+    }
+
+    function confirmVoiceExpenseSave() {
+      ensureAccountingDefaults();
+      const category = document.getElementById('vcExpCat')?.value || 'Custom Expense Head';
+      const amount = Number(document.getElementById('vcExpAmt')?.value || 0);
+      const wallet = document.getElementById('vcExpWallet')?.value || 'cash';
+      const note = (document.getElementById('vcExpNote')?.value || '').trim() || 'Voice Expense Entry';
+      if (amount <= 0) { showToast('সঠিক খরচের পরিমাণ (৳) দিন।', true); return; }
+      STATE.expenses.unshift({
+        id: 'EX-' + String(Date.now()).slice(-6),
+        date: new Date().toISOString().slice(0, 10),
+        category, note, amount, wallet
+      });
+      adjustWalletBalance(wallet, -amount);
+      saveFullStateToSupabaseSilent();
+      if (STATE.adminUnlocked) renderErpDashboard();
+      const resBox = document.getElementById('voiceCommandResult');
+      if (resBox) resBox.innerHTML = `<div class="rounded-2xl bg-emerald-50 border border-emerald-300 p-4 text-emerald-900 font-bold text-center">✅ খরচ সেভ হয়েছে! ${escapeHtmlSafe(category)} — ${formatBDT(amount)} (${wallet.toUpperCase()})</div>`;
+      showToast(`✅ ভয়েস খরচ সেভ: ${formatBDT(amount)} (${category})!`);
     }
 
     // -----------------------------------------------------------------------
@@ -4146,9 +5527,16 @@ RULES:
             </div>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
               <div class="rounded-xl bg-offwhite border border-warmBorder p-3 space-y-2">
-                <label class="font-bold text-forest block">✨ Google Gemini API Key (ঐচ্ছিক — লাইভ অ্যাডভান্সড AI-এর জন্য)</label>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label class="font-bold text-forest block">✨ Google Gemini API Key (gemini-2.5-flash)</label>
+                  ${getGeminiStatusBadgeHtml()}
+                </div>
                 <input id="cfgGeminiKey" type="text" autocomplete="off" style="-webkit-text-security: disc;" value="${STATE.config.geminiApiKey || ''}" placeholder="খালি রাখলেও ZUKHRUF বিল্ট-ইন স্মার্ট AI ২৪/৭ কাজ করবে" class="w-full rounded-lg border border-warmBorder px-3 py-2 bg-white font-en text-[11px]" />
-                <button onclick="saveGuardSettings()" class="w-full rounded-lg bg-forest text-white py-2 font-bold">💾 AI সেটিংস সেভ করুন</button>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" onclick="saveGuardSettings()" class="rounded-lg bg-forest hover:bg-forestDark text-white py-2 font-bold">💾 AI সেটিংস সেভ করুন</button>
+                  <button type="button" id="btnTestGemini" onclick="testGeminiApiKey()" class="rounded-lg bg-burnt hover:bg-burntDark text-white py-2 font-bold">🧪 API টেস্ট করুন</button>
+                </div>
+                <div id="geminiTestResultBox" class="${isGeminiLiveVerified() ? 'rounded-lg bg-emerald-50 border border-emerald-300 p-2.5 text-[11px] font-bold text-emerald-800' : (STATE.geminiLastError ? 'rounded-lg bg-rose-50 border border-rose-200 p-2.5 text-[11px] font-bold text-rose-700 break-words' : 'hidden')}">${isGeminiLiveVerified() ? '✅ Live Gemini 2.5 Flash ভেরিফায়েড ও সক্রিয়!' : (STATE.geminiLastError ? '❌ সর্বশেষ এরর: ' + escapeHtmlSafe(STATE.geminiLastError) : '')}</div>
               </div>
               <div class="rounded-xl bg-offwhite border border-warmBorder p-3 space-y-2">
                 <div class="font-bold text-forest">🔥 Facebook Ad Comment (“Price?” / “দাম কত?”) অটো-রিপ্লাই স্ক্রিপ্ট</div>
@@ -4180,7 +5568,14 @@ RULES:
       STATE.config.capiAccessToken = document.getElementById('cfgCapiToken')?.value.trim() ?? STATE.config.capiAccessToken;
       STATE.config.capiTestEventCode = document.getElementById('cfgCapiTestCode')?.value.trim() ?? STATE.config.capiTestEventCode;
       STATE.config.capiEndpointUrl = document.getElementById('cfgCapiEndpoint')?.value.trim() ?? STATE.config.capiEndpointUrl;
+      const prevGemKey = (STATE.config.geminiApiKey || '').trim();
       STATE.config.geminiApiKey = document.getElementById('cfgGeminiKey')?.value.trim() ?? STATE.config.geminiApiKey;
+      if ((STATE.config.geminiApiKey || '').trim() !== prevGemKey) {
+        STATE.geminiVerified = false;
+        STATE.geminiVerifiedKey = '';
+        STATE.geminiLastError = '';
+        try { localStorage.removeItem('zuk_gemini_verified_key'); } catch (e) {}
+      }
       STATE.config.ga4Id = document.getElementById('cfgGa4Id')?.value.trim() || STATE.config.ga4Id;
       STATE.config.supabaseUrl = document.getElementById('cfgSupaUrl')?.value.trim() || STATE.config.supabaseUrl;
       STATE.config.supabaseKey = document.getElementById('cfgSupaKey')?.value.trim() || STATE.config.supabaseKey;
@@ -4250,20 +5645,70 @@ RULES:
       return null;
     }
 
+    function ensureAccountingDefaults() {
+      if (!STATE.wallets || typeof STATE.wallets !== 'object') {
+        STATE.wallets = { cash: 0, bkash: 0, nagad: 0, bank: 0, codPending: 0 };
+      }
+      if (STATE.wallets.nagad === undefined || STATE.wallets.nagad === null) STATE.wallets.nagad = 0;
+      if (STATE.wallets.cash === undefined || STATE.wallets.cash === null) STATE.wallets.cash = 0;
+      if (STATE.wallets.bkash === undefined || STATE.wallets.bkash === null) STATE.wallets.bkash = 0;
+      if (STATE.wallets.bank === undefined || STATE.wallets.bank === null) STATE.wallets.bank = 0;
+      if (STATE.wallets.codPending === undefined || STATE.wallets.codPending === null) STATE.wallets.codPending = 0;
+
+      if (!Array.isArray(STATE.expenses)) STATE.expenses = [];
+      if (!STATE.accounting || typeof STATE.accounting !== 'object') {
+        STATE.accounting = { incomes: [], assets: [], receivables: [], payables: [], capitalLoans: [] };
+      }
+      if (!Array.isArray(STATE.accounting.incomes)) {
+        // Safely migrate other_incomes if present from a prior partial schema
+        STATE.accounting.incomes = Array.isArray(STATE.accounting.other_incomes)
+          ? STATE.accounting.other_incomes.map(x => ({
+              id: x.id || ('IN-' + String(Date.now()).slice(-4)),
+              date: x.date || new Date().toISOString().slice(0, 10),
+              head: x.head || x.type || 'Other Income',
+              note: x.note || '',
+              amount: Number(x.amount || 0),
+              wallet: x.wallet || 'cash'
+            }))
+          : [];
+      }
+      if (!Array.isArray(STATE.accounting.assets)) STATE.accounting.assets = [];
+      if (!Array.isArray(STATE.accounting.receivables)) STATE.accounting.receivables = [];
+      if (!Array.isArray(STATE.accounting.payables)) STATE.accounting.payables = [];
+      if (!Array.isArray(STATE.accounting.capitalLoans)) {
+        STATE.accounting.capitalLoans = Array.isArray(STATE.accounting.capital_loans)
+          ? STATE.accounting.capital_loans.map(x => ({
+              id: x.id || ('CAP-' + String(Date.now()).slice(-4)),
+              date: x.date || new Date().toISOString().slice(0, 10),
+              type: x.type === 'Loan' ? 'Loan' : 'Capital',
+              party: x.party || (x.type === 'Loan' ? 'Lender' : 'Owner'),
+              note: x.note || '',
+              amount: Number(x.amount || 0),
+              paidAmount: Number(x.paidAmount || 0),
+              status: x.status || 'Active',
+              wallet: x.wallet || 'cash'
+            }))
+          : [];
+      }
+    }
+
     function saveLocalState() {
       try {
+        ensureAccountingDefaults();
         const payload = {
           products: STATE.products,
           orders: STATE.orders,
           customers: STATE.customers,
           branches: STATE.branches,
           expenses: STATE.expenses,
+          accounting: STATE.accounting,
           wallets: STATE.wallets,
           banners: STATE.banners,
           blacklist: STATE.blacklist,
           config: STATE.config,
           adminPin: STATE.adminPin,
           customLogoSrc: STATE.customLogoSrc,
+          geminiVerifiedKey: STATE.geminiVerified ? STATE.geminiVerifiedKey : '',
           updatedAt: Date.now()
         };
         localStorage.setItem('zuk_store_state_v3', JSON.stringify(payload));
@@ -4280,13 +5725,19 @@ RULES:
           if (Array.isArray(p.customers)) STATE.customers = p.customers;
           if (Array.isArray(p.branches) && p.branches.length) STATE.branches = p.branches;
           if (Array.isArray(p.expenses)) STATE.expenses = p.expenses;
-          if (p.wallets) STATE.wallets = p.wallets;
+          if (p.accounting && typeof p.accounting === 'object') STATE.accounting = p.accounting;
+          if (p.wallets) STATE.wallets = { ...STATE.wallets, ...p.wallets };
           if (Array.isArray(p.banners) && p.banners.length) STATE.banners = p.banners;
           if (Array.isArray(p.blacklist)) STATE.blacklist = p.blacklist;
           if (p.config) STATE.config = { ...STATE.config, ...p.config };
           if (p.adminPin) STATE.adminPin = String(p.adminPin);
           if (p.customLogoSrc) STATE.customLogoSrc = p.customLogoSrc;
+          if (p.geminiVerifiedKey && STATE.config.geminiApiKey && p.geminiVerifiedKey === STATE.config.geminiApiKey.trim()) {
+            STATE.geminiVerified = true;
+            STATE.geminiVerifiedKey = p.geminiVerifiedKey;
+          }
         }
+        ensureAccountingDefaults();
         const savedPass = localStorage.getItem('zuk_pos_password') || localStorage.getItem('pos_password');
         if (savedPass) STATE.adminPin = String(savedPass);
       } catch (e) {}
@@ -4302,9 +5753,9 @@ RULES:
           id: 'zukhruf_main',
           payload: {
             products: STATE.products, orders: STATE.orders, customers: STATE.customers,
-            branches: STATE.branches, expenses: STATE.expenses, wallets: STATE.wallets,
-            banners: STATE.banners, blacklist: STATE.blacklist, config: STATE.config,
-            adminPin: STATE.adminPin, customLogoSrc: STATE.customLogoSrc
+            branches: STATE.branches, expenses: STATE.expenses, accounting: STATE.accounting,
+            wallets: STATE.wallets, banners: STATE.banners, blacklist: STATE.blacklist,
+            config: STATE.config, adminPin: STATE.adminPin, customLogoSrc: STATE.customLogoSrc
           },
           updated_at: new Date().toISOString()
         };
@@ -4331,12 +5782,14 @@ RULES:
           if (Array.isArray(p.customers)) STATE.customers = p.customers;
           if (Array.isArray(p.branches) && p.branches.length) STATE.branches = p.branches;
           if (Array.isArray(p.expenses)) STATE.expenses = p.expenses;
-          if (p.wallets) STATE.wallets = p.wallets;
+          if (p.accounting && typeof p.accounting === 'object') STATE.accounting = p.accounting;
+          if (p.wallets) STATE.wallets = { ...STATE.wallets, ...p.wallets };
           if (Array.isArray(p.banners) && p.banners.length) STATE.banners = p.banners;
           if (Array.isArray(p.blacklist)) STATE.blacklist = p.blacklist;
           if (p.config) STATE.config = { ...STATE.config, ...p.config };
           if (p.adminPin) STATE.adminPin = String(p.adminPin);
           if (p.customLogoSrc) STATE.customLogoSrc = p.customLogoSrc;
+          ensureAccountingDefaults();
           saveLocalState();
           if (pill) pill.textContent = 'Supabase Live ✓';
           renderAllLogos();
@@ -4417,7 +5870,7 @@ RULES:
           else if (!src && !txt.includes('tailwind.config') && !txt.includes('initZukhrufApp')) sc.remove();
         });
         clone.querySelector('#storefrontView')?.classList.remove('hidden');
-        ['#adminView', '#landingView', '#pinModal', '#aiCallModal', '#receiptModal', '#stickerModal', '#cameraModal', '#batchModal', '#trackModal', '#cartDrawer', '#wishlistDrawer', '#aiChatModal', '#skinQuizModal', '#productDetailModal', '#policyModal', '#toastBox'].forEach(sel => {
+        ['#adminView', '#landingView', '#pinModal', '#aiCallModal', '#receiptModal', '#stickerModal', '#cameraModal', '#voiceCmdModal', '#batchModal', '#trackModal', '#cartDrawer', '#wishlistDrawer', '#aiChatModal', '#skinQuizModal', '#productDetailModal', '#policyModal', '#toastBox'].forEach(sel => {
           clone.querySelector(sel)?.classList.add('hidden');
         });
         const erpBox = clone.querySelector('#erpTabContent');
@@ -4566,6 +6019,11 @@ RULES:
           if (savedToken && !STATE.config.capiAccessToken) STATE.config.capiAccessToken = savedToken;
           const savedGem = localStorage.getItem('zuk_gemini_key');
           if (savedGem && !STATE.config.geminiApiKey) STATE.config.geminiApiKey = savedGem;
+          const savedGemVer = localStorage.getItem('zuk_gemini_verified_key');
+          if (savedGemVer && STATE.config.geminiApiKey && savedGemVer === STATE.config.geminiApiKey.trim()) {
+            STATE.geminiVerified = true;
+            STATE.geminiVerifiedKey = savedGemVer;
+          }
           const savedLogo = localStorage.getItem('zuk_custom_logo');
           if (savedLogo) STATE.customLogoSrc = savedLogo;
           const savedWish = JSON.parse(localStorage.getItem('zuk_wishlist') || '[]');
